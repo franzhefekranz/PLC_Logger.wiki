@@ -1,0 +1,99 @@
+# CSV-Dateien
+
+## Dateiname und Ort
+
+Für jede Aufzeichnung wird eine neue Datei im CSV-Ordner angelegt: `<CSV-Name>_JJJJMMTT_HHMMSS.csv`, z. B. `log_20261012_080000.csv` (im Demo-Modus `demo_...`).
+
+## Dateigröße begrenzen und archivieren
+
+In der Konfiguration lässt sich die Anzahl der Datensätze je CSV-Datei begrenzen (*Max. Datensätze je Datei*, `0` = unbegrenzt). Wird die Zahl erreicht, geschieht automatisch Folgendes:
+
+1.  Die Datei wird geschlossen und als ZIP gepackt.
+
+2.  Das ZIP wird in der folgenden Verzeichnisstruktur abgelegt:
+
+    ``` text
+    <Archiv-Ordner>/<CSV-Name>/<Jahr>/<Monat>/<Tag>/<Dateiname>.zip
+    ```
+
+    Beispiel: `archiv/log/2026/10/12/log_20261012_080000.zip`
+
+3.  Die ursprüngliche CSV-Datei wird erst gelöscht, nachdem das Archiv erfolgreich geprüft wurde.
+
+4.  Die Aufzeichnung läuft ohne Unterbrechung in einer neuen CSV-Datei weiter.
+
+Hinweise:
+
+- Für **Jahr, Monat und Tag** gilt das Datum des *ersten Datensatzes* der Datei. Der Ordnername `<CSV-Name>` ist der in der Konfiguration eingestellte Name (im Demo-Modus `demo`).
+- Das Packen läuft im Hintergrund und bremst die Aufzeichnung nicht. Das Ergebnis erscheint in der Statuszeile. Schlägt die Archivierung fehl, bleibt die CSV-Datei im CSV-Ordner erhalten.
+- Wird die Aufzeichnung mit **■ Stop** beendet, bleibt die aktuelle Datei ungepackt im CSV-Ordner liegen. Nur volle Dateien werden archiviert.
+- Archivierte Dateien lassen sich mit **CSV laden** direkt als ZIP öffnen.
+- Die Anzeige im Logger arbeitet unabhängig von den Dateien weiter; beim Laden einer Datei wird nur deren Inhalt angezeigt.
+
+Faustformel für die Dateigröße: Datensätze je Datei = Dauer ÷ Abtastintervall. Bei 200 ms Intervall entstehen 5 Datensätze pro Sekunde, also 432 000 pro Tag; ein Limit von 100 000 Datensätzen entspricht dann rund 5,5 Stunden je Datei.
+
+## Format
+
+- Trennzeichen: Semikolon (`;`), Dezimaltrennzeichen: Punkt
+- Zeichensatz: UTF-8
+- Erste Zeile: Spaltenüberschriften
+
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Spalte</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Zeit</code></td>
+<td>Zeitstempel mit Millisekunden, z. B. <code>2026-10-11 10:59:30.927</code></td>
+</tr>
+<tr class="even">
+<td><code>Epoch</code></td>
+<td>Unix-Zeit in Sekunden mit drei Nachkommastellen (Millisekunden),
+<ol start="26" type="a">
+<li><ol start="2" type="A">
+<li><code>1791716370.927</code></li>
+</ol></li>
+</ol></td>
+</tr>
+<tr class="odd">
+<td>Variablen</td>
+<td>Eine Spalte je Variable, benannt nach dem Variablennamen. Ein leeres Feld bedeutet: kein gültiger Wert.</td>
+</tr>
+</tbody>
+</table>
+
+Beispiel:
+
+``` text
+Zeit;Epoch;Temperatur;Pumpe
+2026-10-11 10:59:30.927;1791716370.927;51.234;1
+2026-10-11 10:59:31.127;1791716371.127;51.301;1
+```
+
+<div class="note">
+
+<div class="title">
+
+Note
+
+</div>
+
+Wird die Datei in Excel geöffnet, zeigt Excel Millisekunden nur an, wenn die Spalte entsprechend formatiert ist (benutzerdefiniertes Zahlenformat `TT.MM.JJJJ hh:mm:ss,000`). Die Werte in der Datei selbst enthalten die Millisekunden immer.
+
+</div>
+
+## CSV-Datei laden
+
+**CSV laden** öffnet eine CSV- oder ZIP-Datei (bei ZIP-Archiven die erste CSV im Archiv) und zeigt sie im Offline-Modus an. Eine laufende Aufzeichnung wird dabei beendet. Zur Darstellung wird die Spalte `Epoch` verwendet. Variablen, deren Name in der aktuellen Konfiguration vorhanden ist, übernehmen Farbe und Zuordnung zu Diagramm und Y-Achse; unbekannte Variablen erscheinen auf der ersten Y-Achse des ersten Diagramms.
+
+---
+
+← [Sprache umschalten und übersetzen](Sprache-umschalten-und-übersetzen) · [Treiber entwickeln](Treiber-entwickeln) →
