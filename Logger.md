@@ -189,6 +189,7 @@ Die Tabelle am rechten Rand listet alle Variablen, bei denen in der Konfiguratio
 - Der Name wird in der Variablenfarbe dargestellt. Ein Mauszeiger über dem Namen zeigt die Adresse (bei berechneten Variablen die Formel).
 - Mit dem **Häkchen** vor dem Namen blenden Sie die Kurve der Variable im Diagramm aus oder ein (alternativ per Rechtsklick in der Legende).
 - Die Spalten wechseln je nach Modus (*Aktuell* online, *Lineal 1 / Lineal 2 / Δ* offline).
+- Offline zeigt die Tabelle zusätzlich die **Kennwerte zwischen den Linealen**: *Minimum*, *Maximum*, *Mittelwert* und *Std.-Abw.* (Standardabweichung der Stichprobe, wie `STABW` in Excel). Berücksichtigt werden alle Messpunkte vom Messpunkt an Lineal 1 bis zum Messpunkt an Lineal 2 (einschließlich); fehlende Werte werden übergangen. Bei BOOL-Variablen ist der Mittelwert der Anteil der Zeit, in der das Signal an war (0,25 = 25 %). Die Werte folgen jedem Verschieben der Lineale.
 
 ## Y-Achsen und Skalierung
 

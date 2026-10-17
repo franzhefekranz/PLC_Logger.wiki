@@ -94,6 +94,19 @@ Wird die Datei in Excel geöffnet, zeigt Excel Millisekunden nur an, wenn die Sp
 
 **CSV laden** öffnet eine CSV- oder ZIP-Datei (bei ZIP-Archiven die erste CSV im Archiv) und zeigt sie im Offline-Modus an. Eine laufende Aufzeichnung wird dabei beendet. Zur Darstellung wird die Spalte `Epoch` verwendet. Variablen, deren Name in der aktuellen Konfiguration vorhanden ist, übernehmen Farbe und Zuordnung zu Diagramm und Y-Achse; unbekannte Variablen erscheinen auf der ersten Y-Achse des ersten Diagramms.
 
+## Werte exportieren (CSV/Excel)
+
+**Datei › Werte exportieren (CSV/Excel) …** (`Strg+Umschalt+E`) speichert Messwerte als CSV- oder Excel-Datei (`.xlsx`). Grundlage ist die gesamte Aufzeichnung im Speicher bzw. die geladene CSV-Datei oder der Datenbank-Zeitraum.
+
+- **Zeitbereich:** *Zwischen Lineal 1 und Lineal 2* (nur offline; dieselben Messpunkte wie die Kennwerte der Wertetabelle), *Sichtbarer Ausschnitt* oder *Alle Daten*.
+- **Nur eingeblendete Variablen:** ausgeblendete Kurven werden weggelassen.
+- **Downsampling:** verdichtet die Werte auf ein festes Zeitraster (z. B. 1 s oder 60 s), etwa um lange Aufzeichnungen für Excel oder einen Bericht zu verkleinern. Verfahren je Intervall: *Mittelwert*, *Minimum*, *Maximum*, *Erster Wert* oder *Letzter Wert*. Der Zeitstempel einer Zeile ist der Beginn ihres Intervalls; Intervalle ohne Messpunkt entfallen. BOOL-Variablen bleiben 0/1 (beim Mittelwert gilt 1, wenn das Signal im Intervall an war). Der Dialog zeigt, wie viele Zeilen höchstens entstehen.
+
+Das Format folgt der Dateiendung bzw. dem gewählten Dateityp:
+
+- **CSV:** gleicher Aufbau wie die Aufzeichnung (`Zeit;Epoch;Variablen …`, Semikolon, Dezimalpunkt) – die Datei lässt sich mit **CSV laden** wieder öffnen.
+- **Excel:** Spalte A Datum und Uhrzeit (mit Millisekunden), Spalte B `Epoch`, danach je Variable eine Spalte; fehlende Werte bleiben leer. Ein Tabellenblatt fasst höchstens 1 048 575 Zeilen – bei mehr Messpunkten Downsampling verwenden oder als CSV speichern.
+
 ---
 
 ← [Sprache umschalten und übersetzen](Sprache-umschalten-und-übersetzen) · [Treiber entwickeln](Treiber-entwickeln) →

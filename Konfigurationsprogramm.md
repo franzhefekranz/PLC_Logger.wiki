@@ -352,6 +352,24 @@ Der Logger liest die Konfiguration bei jedem **Start**. Änderungen wirken daher
 
 </div>
 
+## Variablen importieren und exportieren
+
+Der Knopf **Import/Export** unter der Variablentabelle tauscht die Variablenliste mit einer **Excel-** (`.xlsx`) oder **CSV-Datei** aus – praktisch, um lange Listen in Excel zu bearbeiten oder aus einer Adressliste der Steuerung zu übernehmen.
+
+- **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](#blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` und `Formel`.
+- **Variablen importieren (CSV/Excel) …** liest eine solche Datei. Die erste Zeile enthält die Spaltennamen; Pflicht ist nur `Name`, Reihenfolge und Groß-/Kleinschreibung sind egal. CSV-Dateien dürfen Semikolon, Komma oder Tabulator als Trennzeichen haben.
+
+Beim Import gilt:
+
+- Sind schon Variablen vorhanden, fragt das Programm, ob sie **ersetzt** oder die neuen **angehängt** werden sollen. Beim Anhängen werden Variablen mit bereits vorhandenem Namen übersprungen.
+- `Steuerung` ist der Name einer Steuerung aus der Steuerungstabelle; leer oder unbekannt = erste Steuerung (unbekannte Namen werden gemeldet).
+- `Diagramm` und `Y-Achse` sind Namen; fehlende Diagramme und Achsen werden angelegt, leer = erstes Diagramm bzw. erste Achse.
+- `Typ` leer = Standardtyp des Treibers; `Farbe` als `#rrggbb`, leer = Farbe aus der Palette.
+- `Werteanzeige` und `Balken`: `ja`/`nein` (auch `1`/`0`, `x`); leer = ja.
+- Ist `Formel` gefüllt, entsteht eine berechnete Variable (`Adresse` und `Typ` werden dann ignoriert).
+
+Adressen und Formeln werden wie bei der Eingabe von Hand erst beim **Speichern** geprüft.
+
 ## Aufbau der Konfigurationsdatei (JSON)
 
 Die Konfiguration wird als **JSON-Datei** gespeichert (UTF-8, eingerückt) und kann bei Bedarf auch von Hand bearbeitet werden – mit jedem Texteditor, besser mit einem, der JSON prüft (z. B. Notepad++, Visual Studio Code). Beispiel:
