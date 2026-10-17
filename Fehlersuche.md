@@ -37,4 +37,4 @@
 
 ---
 
-← [Linux: AppImage (x86_64 und arm64)](Linux-AppImage-x86_64-und-arm64) · [Bekannte Einschränkungen](Bekannte-Einschränkungen) →
+← [Hilfe und Kontexthilfe (F1)](Hilfe-und-Kontexthilfe-F1) · [Bekannte Einschränkungen](Bekannte-Einschränkungen) →

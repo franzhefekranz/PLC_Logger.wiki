@@ -39,7 +39,7 @@ Regeln:
 
 Gesucht wird zuerst im Ordner `sprachen` des Datenordners (eigene Dateien, bleiben bei Updates erhalten), dann im Programmordner (mitgelieferte Dateien). Eine eigene `en.txt` im Datenordner ersetzt also die mitgelieferte.
 
-Für Entwickler: Texte im Programm stehen als `tr("…")` bzw. `tr("… {0} …").format(wert)` (Modul `plc_i18n.py`). Nach Programmänderungen bringt `python tools/extract_tr.py clx .` alle Sprachdateien auf den neuesten Stand (neue Texte mit leerer Übersetzung, vorhandene Übersetzungen bleiben).
+Für Entwickler: Texte im Programm stehen als `tr("…")` bzw. `tr("… {0} …").format(wert)` (Modul `plc_i18n.py`). Nach Programmänderungen bringt `python tools/extract_tr.py plc .` alle Sprachdateien auf den neuesten Stand (neue Texte mit leerer Übersetzung, vorhandene Übersetzungen bleiben).
 
 ---
 

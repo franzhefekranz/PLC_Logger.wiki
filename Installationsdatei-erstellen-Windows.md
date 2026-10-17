@@ -2,20 +2,20 @@
 
 Aus den Python-Dateien lassen sich zwei eigenständige Programme (`PLCLogger.exe` und `PLCKonfiguration.exe`) und eine Setup-Datei erzeugen. Dazu dienen:
 
-| Datei              | Aufgabe                                                                                                                                           |
-|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| `build.bat`        | Baut mit **PyInstaller** beide Programme in *einen* gemeinsamen Ordner (`dist\PLCDatenlogger`) und anschließend mit **Inno Setup** den Installer. |
-| `installer.iss`    | Inno-Setup-Skript (Programmordner, Startmenü, optionale Desktop-Symbole, Deinstallation, Anleitung).                                              |
-| `make_icon.py`     | Erzeugt fehlende Symboldateien (`app.ico` aus dem Standard-Symbol, `app.png` für das AppImage aus `app.ico`); vorhandene bleiben unverändert.     |
-| `requirements.txt` | Benötigte Python-Pakete (inkl. PyInstaller und docutils für den Build).                                                                           |
+| Datei                | Aufgabe                                                                                                                                           |
+|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| `build.bat`          | Baut mit **PyInstaller** beide Programme in *einen* gemeinsamen Ordner (`dist\PLCDatenlogger`) und anschließend mit **Inno Setup** den Installer. |
+| `installer.iss`      | Inno-Setup-Skript (Programmordner, Startmenü, optionale Desktop-Symbole, Deinstallation, Anleitung).                                              |
+| `tools/make_icon.py` | Erzeugt fehlende Symboldateien (`app.ico` aus dem Standard-Symbol, `app.png` für das AppImage aus `app.ico`); vorhandene bleiben unverändert.     |
+| `requirements.txt`   | Benötigte Python-Pakete (inkl. PyInstaller und docutils für den Build).                                                                           |
 
-**Voraussetzungen:** Python 3.9 oder neuer (64 Bit), Internetzugang beim ersten Lauf (pip) und für den Installer **Inno Setup 6** (`https://jrsoftware.org/isinfo.php`).
+**Voraussetzungen:** Python 3.9 oder neuer (64 Bit), Internetzugang beim ersten Lauf (pip) und für den Installer **Inno Setup 7 oder 6** (`https://jrsoftware.org/isinfo.php`).
 
 **Ablauf:**
 
-1.  Alle Programmdateien (siehe Überblick) und die vier Build-Dateien liegen im selben Ordner.
+1.  Die Ordnerstruktur des Projekts bleibt erhalten (Programmdateien in `src`, Anleitung in `doc`, Build-Dateien im Projektordner; siehe Überblick).
 
-2.  In diesem Ordner `build.bat` starten (Doppelklick oder Eingabeaufforderung).
+2.  Im Projektordner `build.bat` starten (Doppelklick oder Eingabeaufforderung).
 
     ``` console
     build.bat              alles: Umgebung, Programme, Installer
@@ -25,7 +25,7 @@ Aus den Python-Dateien lassen sich zwei eigenständige Programme (`PLCLogger.exe
 
 3.  Ergebnis: `dist\PLCDatenlogger` (lauffähig ohne Installation) und `installer\PLCDatenlogger_Setup_<Version>.exe`.
 
-Das Skript legt eine virtuelle Umgebung `.venv` an, installiert die Pakete, erzeugt bei Bedarf das Icon und baut beide Programme. Die Versionsnummer wird oben in `build.bat` bei `VERSION` eingestellt. Icon und Logo sind die Dateien `app.ico` und `logo.png` im Programmordner; zum Austauschen einfach ersetzen (Icon am besten mit 256×256 Pixeln, für ein scharfes Symbol in Explorer und Taskleiste).
+Das Skript legt eine virtuelle Umgebung `.venv` an, installiert die Pakete, erzeugt bei Bedarf das Icon und baut beide Programme. Die Versionsnummer wird oben in `build.bat` bei `VERSION` eingestellt. Icon und Logo sind die Dateien `app.ico` und `logo.png` im Projektordner; zum Austauschen einfach ersetzen (Icon am besten mit 256×256 Pixeln, für ein scharfes Symbol in Explorer und Taskleiste).
 
 **Speicherort der Daten:** Die installierten Programme schreiben Konfiguration (`plc_config.json`), CSV-Dateien und Archiv **nicht** in den Programmordner (dieser ist meist schreibgeschützt), sondern nach `%APPDATA%\\PLCDatenlogger`. Die Daten bleiben beim Deinstallieren und bei Updates erhalten. Soll alles neben den Programmen liegen (portabler Betrieb auf einem USB-Stick), legen Sie eine leere Datei `portable.txt` neben die `.exe`-Dateien.
 
@@ -69,7 +69,17 @@ Liegt das Projekt in einem GitHub-Repository, baut der Workflow `.github/workflo
 - **Von Hand:** *Actions › Windows › Run workflow*. Die Dateien liegen danach in der Zusammenfassung des Laufs unter *Artifacts* (`windows-portable` und `windows-setup`).
 - **Mit einem Tag** `v*` (z. B. `v2.1.0`): zusätzlich als Dateien eines GitHub-Release, zusammen mit den AppImages.
 
-Gebaut wird mit `build.bat` wie auf dem eigenen PC; die Versionsnummer kommt aus `VERSION` in `build.bat`. Bilder der Anleitung (Ordner `images`) werden mitgenommen, wenn sie im Repository liegen.
+Gebaut wird mit `build.bat` wie auf dem eigenen PC; die Versionsnummer kommt aus `VERSION` in `build.bat`. Bilder der Anleitung (Ordner `doc/images`) werden mitgenommen, wenn sie im Repository liegen.
+
+**Anleitung als PDF:** Diese Anleitung lässt sich mit Sphinx als PDF erzeugen – ohne LaTeX, über rinohtype:
+
+``` console
+pip install -r doc/requirements.txt
+python tools/build_doc.py            # -> dist\PLC_Datenlogger_Bedienungsanleitung_<Version>.pdf
+python tools/build_doc.py --html     # zusätzlich HTML-Vorschau in build\doc\html
+```
+
+Die Einstellungen stehen in `doc/conf.py`, das Layout in `doc/pdf.rtt` (Vorlage) und `doc/pdf.rts` (Schriften, Seitenumbrüche). Die Versionsnummer kommt aus `APP_VERSION` in `src/plc_common.py`. `build.bat` erzeugt das PDF automatisch und legt es zusätzlich zur HTML-Anleitung in den Installer (Startmenü-Eintrag *Bedienungsanleitung (PDF)*) und in das portable ZIP (Ordner `Doku`). Gelingt das PDF nicht, meldet `build.bat` einen Hinweis und baut ohne PDF weiter.
 
 **Wiki:** Der Workflow `.github/workflows/wiki.yml` erzeugt bei jeder Änderung dieser Anleitung (oder der Bilder) das GitHub-Wiki neu: eine Seite je Kapitel, mit Seitenleiste und Bildern (Werkzeug `tools/make_wiki.py`, benötigt pandoc). Einmalig vorher im Repository das Wiki einschalten und die erste Seite anlegen. Die Wiki-Seiten nicht von Hand bearbeiten – sie werden beim nächsten Lauf überschrieben.
 

@@ -66,7 +66,7 @@ Jede Steuerung wird im Logger von einem **eigenen Thread** gelesen. Das Interval
 
 | Feld                     | Bedeutung                                                                                                                                                                                                   |
 |--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CSV-Datei schreiben      | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank (SQLite, MariaDB, TimescaleDB)](Datenbank-SQLite-MariaDB-TimescaleDB)).                                        |
+| CSV-Datei schreiben      | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)).                                                          |
 | CSV-Ordner               | Zielordner für die Protokolldateien. Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                                |
 | CSV-Name                 | Name der Aufzeichnung. Er ist Präfix der Dateinamen und Name des Archiv-Unterordners (Standard: `log`). Die Zeichen `\ / : * ? " < > |` sind nicht erlaubt.                                                 |
 | Max. Datensätze je Datei | Obergrenze für die Anzahl der Datensätze (Zeilen) je CSV-Datei. `0` = unbegrenzt. Ist die Zahl erreicht, wird die Datei gepackt und archiviert (siehe [Dateigröße begrenzen und archivieren](CSV-Dateien#dateigröße-begrenzen-und-archivieren)). |
@@ -97,7 +97,7 @@ Jede Steuerung wird im Logger von einem **eigenen Thread** gelesen. Das Interval
 <figcaption>Reiter „Datenbank“.</figcaption>
 </figure>
 
-Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-Datei aufgezeichnet wird (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL), mit dem Knopf **Datenbank testen**. Einzelheiten im Kapitel [Datenbank (SQLite, MariaDB, TimescaleDB)](Datenbank-SQLite-MariaDB-TimescaleDB).
+Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-Datei aufgezeichnet wird (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL, QuestDB, InfluxDB 3, VictoriaMetrics), mit dem Knopf **Datenbank testen**. Einzelheiten im Kapitel [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung).
 
 **Reiter „Trigger & Ereignisse“**
 

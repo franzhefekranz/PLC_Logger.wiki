@@ -65,7 +65,7 @@ DRIVER = MeinTreiber()
 
 ## Schnittstelle
 
-Alle Einzelheiten stehen in `plc_treiber/base.py`. Die wichtigsten Teile:
+Alle Einzelheiten stehen in `src/plc_treiber/base.py`. Die wichtigsten Teile:
 
 | Attribut                                      | Bedeutung                                                                                                                                                                                                               |
 |-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -113,7 +113,7 @@ Regeln:
 - `read()` sollte deutlich kürzer dauern als das Intervall der Steuerung.
 - Texte für die Oberfläche können mit `from plc_i18n import tr` übersetzbar gemacht werden (`tools/extract_tr.py` nimmt Treiber im Paket mit auf).
 
-Für fertige Beispiele lohnt ein Blick in `plc_treiber/modbus.py` (eigenes Protokoll über Sockets, Zusammenfassen von Anfragen, eigene Adressschreibweise) und `plc_treiber/s7.py` (Bibliothek, Blöcke, Auswahldialog).
+Für fertige Beispiele lohnt ein Blick in `src/plc_treiber/modbus.py` (eigenes Protokoll über Sockets, Zusammenfassen von Anfragen, eigene Adressschreibweise) und `src/plc_treiber/s7.py` (Bibliothek, Blöcke, Auswahldialog).
 
 ## Testen ohne Oberfläche
 
@@ -131,7 +131,7 @@ print(werte, fehler)
 
 ## Treiber in die `.exe` aufnehmen
 
-Eigene Treiber im Ordner `treiber` brauchen keinen Neubau. Soll ein Treiber fest eingebaut werden, die Datei in `plc_treiber/` legen, ihr Kürzel in `BUILTIN` in `plc_treiber/__init__.py` eintragen (optional, legt nur die Reihenfolge fest) und benötigte Bibliotheken in `requirements.txt` sowie – falls PyInstaller sie nicht findet – als `--collect-all` in `build.bat` bzw. `build_appimage.sh` ergänzen. `build.bat` nimmt alle Module von `plc_treiber` automatisch auf (`--collect-submodules plc_treiber`).
+Eigene Treiber im Ordner `treiber` brauchen keinen Neubau. Soll ein Treiber fest eingebaut werden, die Datei in `plc_treiber/` legen, ihr Kürzel in `BUILTIN` in `src/plc_treiber/__init__.py` eintragen (optional, legt nur die Reihenfolge fest) und benötigte Bibliotheken in `requirements.txt` sowie – falls PyInstaller sie nicht findet – als `--collect-all` in `build.bat` bzw. `build_appimage.sh` ergänzen. `build.bat` nimmt alle Module von `plc_treiber` automatisch auf (`--collect-submodules plc_treiber`).
 
 ---
 

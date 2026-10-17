@@ -18,4 +18,4 @@
 
 ---
 
-← [Fehlersuche](Fehlersuche)
+← [Fehlersuche](Fehlersuche) · [Lizenz](Lizenz) →

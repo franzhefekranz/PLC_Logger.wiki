@@ -67,6 +67,8 @@ Der Tooltip der LED zeigt die Statusmeldung (bei Fehlern den Fehlertext) und die
 
 Im Online-Modus läuft die Zeitachse mit den neuesten Daten mit. Es werden immer die letzten *N* Sekunden angezeigt (Einstellung **Fenster \[s\]**). Die Wertetabelle zeigt in der Spalte *Aktuell* den jeweils letzten Messwert. Die Aufzeichnung läuft unabhängig von der Anzeige weiter.
 
+**Werte am Mauszeiger:** Steht die Maus über einem Diagramm, erscheint eine gestrichelte senkrechte Linie am nächstgelegenen Messpunkt. Ein Kästchen daneben zeigt dessen Uhrzeit und die Werte aller eingeblendeten Variablen dieses Diagramms (auch der BOOL-Variablen); Punkte markieren die Werte auf den Kurven. Bleibt die Maus stehen, laufen Linie und Werte mit den neuen Messungen mit. Verlässt die Maus das Diagramm, verschwindet die Anzeige. Abschalten: **Ansicht › Werte am Mauszeiger (online)** (die Einstellung bleibt gespeichert). Im Offline-Modus übernehmen die Lineale diese Aufgabe.
+
 ## Offline-Modus
 
 <figure>

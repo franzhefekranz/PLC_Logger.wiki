@@ -13,24 +13,24 @@
   bzw. einzeln:
 
   ``` console
-  pip install PyQt6 pyqtgraph numpy Flask          # Oberfläche, Webserver
-  pip install python-snap7                         # Treiber s7
-  pip install s7commplus                           # Treiber tia
-  pip install pycomm3                              # Treiber clx (Tag-Liste)
-  pip install pymodbus pyserial                    # Treiber modbus_rtu
-  pip install asyncua                              # Treiber opcua
-  pip install pyserial                             # Treiber s5as511
+  pip install PySide6-Essentials pyqtgraph numpy Flask    # Oberfläche, Webserver
+  pip install python-snap7                                # Treiber s7
+  pip install s7commplus                                  # Treiber tia
+  pip install pycomm3                                     # Treiber clx (Tag-Liste)
+  pip install pymodbus pyserial                           # Treiber modbus_rtu
+  pip install asyncua                                     # Treiber opcua
+  pip install pyserial                                    # Treiber s5as511
   ```
 
-  Benötigt werden nur die Bibliotheken der Treiber, die Sie tatsächlich verwenden. Fehlt eine, wird der Treiber trotzdem angezeigt; der Einstellungsdialog der Steuerung und **Treiber › Installierte Treiber …** zeigen dann „✗ Bibliothek fehlt“. Die Treiber `modbus`, `slmp`, `kvhostlink` und `toyopuc` brauchen keine Bibliothek. Der Headless-Betrieb braucht kein PyQt6 und kein pyqtgraph.
+  Benötigt werden nur die Bibliotheken der Treiber, die Sie tatsächlich verwenden. Fehlt eine, wird der Treiber trotzdem angezeigt; der Einstellungsdialog der Steuerung und **Treiber › Installierte Treiber …** zeigen dann „✗ Bibliothek fehlt“. Die Treiber `modbus`, `slmp`, `kvhostlink` und `toyopuc` brauchen keine Bibliothek. Der Headless-Betrieb braucht kein PySide6 und kein pyqtgraph.
 
 - **libplctag** (nur Treiber `clx`) ist kein pip-Paket. Benötigt wird `plctag.dll` (Windows, 64 Bit); sie liegt dem Programm bei. Sonst aus <https://github.com/libplctag/libplctag/releases> das Paket `libplctag_<Version>_windows_x64.zip` laden und `plctag.dll` **neben die Programmdateien** legen, oder ihren Pfad in der Umgebungsvariablen `CLX_PLCTAG_LIB` angeben. Unter Linux wird `libplctag.so` verwendet. libplctag steht unter MPL 2.0 bzw. LGPL 2; bei Weitergabe die Lizenzhinweise beachten.
 
 ## Programme starten
 
 ``` console
-python plc_config.py [datei.json]     # Konfiguration
-python plc_logger.py [datei.json]     # Logger (Oberfläche oder Headless)
+python src/plc_config.py [datei.json]     # Konfiguration
+python src/plc_logger.py [datei.json]     # Logger (Oberfläche oder Headless)
 ```
 
 Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (Standard: `plc_config.json`). Der Name der Datei ist beliebig. Weitere Parameter des Loggers:

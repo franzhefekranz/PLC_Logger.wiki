@@ -30,9 +30,9 @@ sudo apt install python3-venv cmake build-essential file libxkbcommon-x11-0 libx
 - **x86_64** auf einem x86_64-Rechner bauen, **arm64** auf einem arm64-Rechner (Raspberry Pi 4/5 mit 64-Bit-System, Ubuntu arm64 …). PyInstaller kann nicht für eine andere Architektur übersetzen.
 - Ohne arm64-Rechner: `./build_appimage.sh --docker arm64` baut in einem Docker-Container per QEMU-Emulation (langsam, aber auf jedem x86_64-PC mit Docker möglich).
 - Das AppImage läuft auf Systemen mit **gleicher oder neuerer** glibc als das Build-System. Für möglichst viele Zielsysteme auf einem älteren System bauen (z. B. Ubuntu 22.04).
-- Gibt es für PyQt6 auf einem älteren arm64-System kein passendes Paket, die Qt-Pakete des Systems verwenden: `sudo apt install python3-pyqt6 python3-pyqt6.qtsvg` und `VENV_SYSTEM=1 ./build_appimage.sh`.
+- Gibt es für PySide6 auf einem älteren arm64-System kein passendes Paket, die Qt-Pakete des Systems verwenden: `sudo apt install python3-pyside6.qtwidgets python3-pyside6.qtsvg` und `VENV_SYSTEM=1 ./build_appimage.sh`.
 - **GitHub Actions**: Der Workflow `.github/workflows/appimage.yml` baut die AppImages für x86_64 und arm64 automatisch, wenn das Projekt in einem GitHub-Repository liegt (Actions › AppImages › Run workflow, oder bei einem Tag `v*`).
 
 ---
 
-← [Installationsdatei erstellen (Windows)](Installationsdatei-erstellen-Windows) · [Fehlersuche](Fehlersuche) →
+← [Installationsdatei erstellen (Windows)](Installationsdatei-erstellen-Windows) · [Hilfe und Kontexthilfe (F1)](Hilfe-und-Kontexthilfe-F1) →
