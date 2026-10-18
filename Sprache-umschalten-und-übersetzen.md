@@ -43,4 +43,4 @@ Für Entwickler: Texte im Programm stehen als `tr("…")` bzw. `tr("… {0} …"
 
 ---
 
-← [PID-Regler-Optimierung](PID-Regler-Optimierung) · [CSV-Dateien](CSV-Dateien) →
+← [PDF-Berichte](PDF-Berichte) · [CSV-Dateien](CSV-Dateien) →

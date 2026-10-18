@@ -37,7 +37,7 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 <td><p>Eine Zeile je Steuerung mit den Spalten:</p>
 <ul>
 <li><strong>Name</strong> – eindeutig, auch für die Status-LED.</li>
-<li><strong>Treiber</strong> – Auswahl aus allen geladenen Treibern (<code>s7</code>, <code>tia</code>, <code>clx</code>, <code>modbus</code> und eigene). Beim Wechsel des Treibers werden die Verbindungsparameter auf dessen Standardwerte gesetzt; die IP-Adresse bleibt erhalten. Die Typlisten der Variablen dieser Steuerung passen sich an.</li>
+<li><strong>Treiber</strong> – Auswahl aus allen geladenen Treibern (<code>s7</code>, <code>tia</code>, <code>logo</code>, <code>clx</code>, <code>pccc</code>, <code>modbus</code>, <code>opcua</code>, <code>ads</code>, <code>fins</code> … und eigene). Beim Wechsel des Treibers werden die Verbindungsparameter auf dessen Standardwerte gesetzt; die IP-Adresse bleibt erhalten. Die Typlisten der Variablen dieser Steuerung passen sich an.</li>
 <li><strong>Verbindung</strong> – Kurzbeschreibung der Verbindung, z. B. <code>192.168.0.1, Rack 0/Slot 1</code> oder <code>192.168.0.10:502, Unit 1</code>.</li>
 <li><strong>…</strong> – öffnet den <strong>Einstellungsdialog</strong> der Verbindung (siehe unten). Doppelklick auf <em>Verbindung</em> hat dieselbe Wirkung.</li>
 <li><strong>Intervall</strong> – Zeit zwischen zwei Messungen dieser Steuerung, 10 bis 60000 ms.</li>
@@ -64,14 +64,17 @@ Jede Steuerung wird im Logger von einem **eigenen Thread** gelesen. Das Interval
 <figcaption>Reiter „Aufzeichnung“.</figcaption>
 </figure>
 
-| Feld                     | Bedeutung                                                                                                                                                                                                   |
-|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CSV-Datei schreiben      | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)).                                                          |
-| CSV-Ordner               | Zielordner für die Protokolldateien. Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                                |
-| CSV-Name                 | Name der Aufzeichnung. Er ist Präfix der Dateinamen und Name des Archiv-Unterordners (Standard: `log`). Die Zeichen `\ / : * ? " < > |` sind nicht erlaubt.                                                 |
-| Max. Datensätze je Datei | Obergrenze für die Anzahl der Datensätze (Zeilen) je CSV-Datei. `0` = unbegrenzt. Ist die Zahl erreicht, wird die Datei gepackt und archiviert (siehe [Dateigröße begrenzen und archivieren](CSV-Dateien#dateigröße-begrenzen-und-archivieren)). |
-| Archiv-Ordner            | Basisordner des Archivs (Standard: `archiv`). Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                       |
-| Beim Beenden archivieren | Ist das Häkchen gesetzt (Standard), wird beim Beenden des Loggers auch die aktuelle, noch nicht volle CSV-Datei gepackt und archiviert.                                                                     |
+| Feld                     | Bedeutung                                                                                                                                                                                                    |
+|--------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| CSV-Datei schreiben      | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)).                                                           |
+| CSV-Ordner               | Zielordner für die Protokolldateien. Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                                 |
+| CSV-Name                 | Name der Aufzeichnung. Er ist Präfix der Dateinamen und Name des Archiv-Unterordners (Standard: `log`). Die Zeichen `\ / : * ? " < > |` sind nicht erlaubt.                                                  |
+| Max. Datensätze je Datei | Obergrenze für die Anzahl der Datensätze (Zeilen) je CSV-Datei. `0` = unbegrenzt. Ist die Zahl erreicht, wird die Datei gepackt und archiviert (siehe [Dateigröße begrenzen und archivieren](CSV-Dateien#dateigröße-begrenzen-und-archivieren)).  |
+| Archiv-Ordner            | Basisordner des Archivs (Standard: `archiv`). Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                        |
+| Beim Beenden archivieren | Ist das Häkchen gesetzt (Standard), wird beim Beenden des Loggers auch die aktuelle, noch nicht volle CSV-Datei gepackt und archiviert.                                                                      |
+| Aufzeichnung             | *Dauernd* (Standard) oder *Per Trigger mit Vor- und Nachlauf*: dann wird nur gespeichert, wenn die Startbedingung erfüllt ist (siehe [Aufzeichnung per Trigger (Vor- und Nachlauf)](Aufzeichnung-per-Trigger-Vor--und-Nachlauf)). |
+| Startbedingung           | Bedingung wie bei Triggern, z. B. `{Druck} > 5 or {Störung} == 1`; **…** öffnet den Formeleditor.                                                                                                            |
+| Vorlauf, Nachlauf, max.  | Sekunden vor dem Trigger (Ringspeicher), nach dem Ende der Bedingung, und die Höchstdauer einer Aufnahme (*unbegrenzt* = 0).                                                                                 |
 
 **Reiter „Anzeige“**
 
@@ -108,6 +111,18 @@ Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-
 
 Zeigt die Zahl der angelegten Trigger. **Trigger bearbeiten …** öffnet den Trigger-Editor, **Ereignisprotokoll anzeigen …** den Ereignis-Viewer, und unter *Ereignisdatei* lässt sich der Speicherort des Ereignisprotokolls wählen (leer = neben der CSV-Datei). Einzelheiten im Kapitel [Trigger und Ereignisprotokoll](Trigger-und-Ereignisprotokoll).
 
+**Reiter „Berichte (PDF)“**
+
+| Feld                              | Bedeutung                                                                                                                    |
+|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| PDF-Bericht automatisch erstellen | Am Ende jedes Zeitraums schreibt der Logger einen Bericht (auch im Headless-Betrieb); beim Stoppen entsteht ein Teilbericht. |
+| Zeitraum                          | *Schicht*, *Tag*, *Woche* (ab Montag) oder *Monat*.                                                                          |
+| Schichtbeginne                    | Uhrzeiten, durch Komma getrennt, z. B. `06:00,14:00,22:00`.                                                                  |
+| Tagesbeginn                       | Uhrzeit, zu der Tag, Woche und Monat beginnen (z. B. `06:00` für einen Produktionstag).                                      |
+| Ordner                            | Zielordner (Standard `berichte` im Datenordner).                                                                             |
+
+Einzelheiten im Kapitel [PDF-Berichte](PDF-Berichte).
+
 **Reiter „Webserver & Headless“**
 
 <figure>
@@ -115,13 +130,16 @@ Zeigt die Zahl der angelegten Trigger. **Trigger bearbeiten …** öffnet den Tr
 <figcaption>Reiter „Webserver &amp; Headless“.</figcaption>
 </figure>
 
-| Feld                      | Bedeutung                                                                                                               |
-|---------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Webserver starten         | Startet mit dem Logger einen Webserver (siehe [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser)).                          |
-| Adresse (Host) / Port     | `0.0.0.0` macht den Server im ganzen Netzwerk erreichbar, `127.0.0.1` nur auf dem eigenen Rechner. Standard-Port: 8080. |
-| Zugriffscode              | Optional. Ist ein Code gesetzt, muss er beim Aufruf mit `?token=CODE` angegeben werden.                                 |
-| Aktualisierung im Browser | Wie oft die Browserseite neue Daten abholt (200 bis 60000 ms).                                                          |
-| Headless-Modus            | Der Logger startet ohne Oberfläche und zeichnet nur auf (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).       |
+| Feld                         | Bedeutung                                                                                                                                                             |
+|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Webserver starten            | Startet mit dem Logger einen Webserver (siehe [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser)).                                                                        |
+| Adresse (Host) / Port        | `0.0.0.0` macht den Server im ganzen Netzwerk erreichbar, `127.0.0.1` nur auf dem eigenen Rechner. Standard-Port: 8080.                                               |
+| Zugriffscode                 | Optional. Ist ein Code gesetzt, muss er beim Aufruf mit `?token=CODE` angegeben werden.                                                                               |
+| Aktualisierung im Browser    | Wie oft die Browserseite neue Daten abholt (200 bis 60000 ms).                                                                                                        |
+| Headless-Modus               | Der Logger startet ohne Oberfläche und zeichnet nur auf (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).                                                     |
+| HTTPS (verschlüsselt)        | Verschlüsselte Verbindung. Ohne eigenes Zertifikat erzeugt das Programm einmalig ein selbstsigniertes (Ordner `web_tls`).                                             |
+| Zertifikat / Schlüssel (PEM) | Optional eigenes Zertifikat und Schlüssel (z. B. von der Firmen-CA).                                                                                                  |
+| Anmeldung                    | **Benutzer …** legt Benutzer mit Passwort an (gespeichert wird nur ein Hash). Ohne Benutzer ist keine Anmeldung nötig. Siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung). |
 
 ## Aufbau: Diagramme, Y-Achsen und Variablen
 
@@ -186,6 +204,16 @@ Jede Zeile der Variablentabelle beschreibt einen Wert einer Steuerung:
 | Balken             | Aktiv: Für die Variable wird ein schmaler Balken neben dem Diagramm angezeigt.                                                                                                                                                                                                                               |
 | Testwert           | Ergebnis von **Verbindung testen**.                                                                                                                                                                                                                                                                          |
 | Formel             | Nur bei berechneten Variablen: die Formel (Doppelklick öffnet den Editor).                                                                                                                                                                                                                                   |
+
+## Variablen suchen und filtern
+
+Über der Variablentabelle stehen ein **Suchfeld** und zwei Auswahllisten (`Strg+F` springt ins Suchfeld):
+
+- **Suchtext** – durchsucht Name, Adresse, Formel, Zuordnung (Diagramm › Y-Achse), Typ und Steuerung; Groß-/Kleinschreibung egal. Mehrere Wörter müssen alle vorkommen (`temp db10`), `*` und `?` sind Platzhalter (`DB?.DBD*`), ein Wort mit vorangestelltem `-` schließt aus (`temp -soll`).
+- **Steuerung** – nur Variablen einer Steuerung (berechnete Variablen bleiben sichtbar).
+- **Art** – *nur gelesene*, *nur berechnete* oder *ohne Adresse* (noch unvollständige Zeilen).
+
+Rechts steht, wie viele Variablen gerade zu sehen sind (*12 von 340*); das Suchfeld ist gelb hinterlegt, solange ein Filter wirkt. Ausgeblendete Variablen bleiben in der Konfiguration und werden mitgespeichert. **Entfernen** löscht nur markierte, sichtbare Zeilen. Eine neu angelegte Variable, die nicht zum Filter passt, setzt den Filter zurück.
 
 ## Zuordnung per Drag & Drop
 

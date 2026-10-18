@@ -92,7 +92,18 @@ Wird die Datei in Excel geöffnet, zeigt Excel Millisekunden nur an, wenn die Sp
 
 ## CSV-Datei laden
 
-**CSV laden** öffnet eine CSV- oder ZIP-Datei (bei ZIP-Archiven die erste CSV im Archiv) und zeigt sie im Offline-Modus an. Eine laufende Aufzeichnung wird dabei beendet. Zur Darstellung wird die Spalte `Epoch` verwendet. Variablen, deren Name in der aktuellen Konfiguration vorhanden ist, übernehmen Farbe und Zuordnung zu Diagramm und Y-Achse; unbekannte Variablen erscheinen auf der ersten Y-Achse des ersten Diagramms.
+**CSV laden** öffnet eine oder mehrere CSV- oder ZIP-Dateien (bei ZIP-Archiven die erste CSV im Archiv) und zeigt sie im Offline-Modus an; mehrere Dateien werden dabei nach der Zeit aneinandergehängt (siehe unten). Eine laufende Aufzeichnung wird dabei beendet. Zur Darstellung wird die Spalte `Epoch` verwendet. Variablen, deren Name in der aktuellen Konfiguration vorhanden ist, übernehmen Farbe und Zuordnung zu Diagramm und Y-Achse; unbekannte Variablen erscheinen auf der ersten Y-Achse des ersten Diagramms.
+
+## Mehrere CSV-Dateien aneinanderhängen
+
+**Datei › CSV-Dateien aneinanderhängen und speichern …** wählt mehrere Aufzeichnungen (CSV oder archivierte ZIP-Dateien, auch aus verschiedenen Archiv-Ordnern) und fügt sie zu einer zusammen; das Ergebnis wird als **neue CSV-Datei** gespeichert (Vorschlag: `<CSV-Name>_<Beginn>-<Ende>.csv`) und offline angezeigt. Die gewählten Dateien bleiben unverändert.
+
+- Die Reihenfolge der Auswahl spielt keine Rolle: alle Zeilen werden nach der Zeit sortiert.
+- Spalten werden über den Variablennamen zugeordnet. Fehlt eine Variable in einer Datei (z. B. später hinzugefügt), bleibt sie dort leer.
+- Doppelte Zeitpunkte (überlappende Dateien) werden nur einmal übernommen.
+- An Lücken zwischen den Dateien (z. B. zwischen zwei Aufnahmen per Trigger) wird eine leere Zeile eingefügt, damit die Kurven dort unterbrochen sind.
+
+Wer die Dateien nur ansehen will, wählt sie einfach zusammen in **CSV laden** – dann ohne Speichern.
 
 ## Werte exportieren (CSV/Excel)
 

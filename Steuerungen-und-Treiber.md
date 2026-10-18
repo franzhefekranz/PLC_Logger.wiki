@@ -86,6 +86,22 @@ Warning
 
 </div>
 
+## Treiber `logo` – Siemens LOGO! (0BA7/0BA8)
+
+Für LOGO! 7 (0BA7) und LOGO! 8 (0BA8, 8.FS4, 8.3, 8.4) über S7-Kommunikation; Bibliothek `python-snap7` (wie beim Treiber `s7`).
+
+**In der LOGO! einrichten:** In LOGO!Soft Comfort unter *Extras › Ethernet-Verbindungen* (LOGO! 8: *Online-Einstellungen › Zugriffskontrolle*) den Zugriff für HMI bzw. eine **Server-Verbindung (S7)** anlegen. Die TSAP-Werte dieser Verbindung müssen zu den Parametern hier passen: *Lokaler TSAP* der LOGO! = **TSAP der LOGO!**, *Entfernter TSAP* = **TSAP des Loggers**. LOGO! 8 mit freigegebenem HMI-Zugriff: `02.00` und `01.00` (Vorgabe).
+
+| Parameter                         | Bedeutung                                                                                     |
+|-----------------------------------|-----------------------------------------------------------------------------------------------|
+| IP-Adresse                        | Adresse der LOGO!.                                                                            |
+| Gerät                             | *LOGO! 8* oder *LOGO! 7* – bestimmt, wo I, Q, M, AI, AQ, AM im Variablenspeicher (VM) liegen. |
+| TSAP der LOGO! / TSAP des Loggers | Als `hh.hh` (z. B. `02.00`, `20.00`) oder Zahl (`0x0200`).                                    |
+
+Verbindungsparameter
+
+**Adressen:** Variablenspeicher direkt (`V10` bzw. `VB10` = Byte, `VW12` = Wort, `VD20` = Doppelwort, `V10.3` = Bit) oder die LOGO!-Operanden `I1` … `I24`, `Q1` … `Q20`, `M1` … `M64`, `NI`, `NQ` (BOOL) und `AI1` … `AI8`, `AQ`, `AM1` … `AM64`, `NAI`, `NAQ` (INT). Werte im VM sind wie bei S7 „Big Endian“. Benachbarte Adressen werden zu einer Anfrage zusammengefasst; Blöcke: Startadresse im VM (z. B. `VW100`), die Elemente folgen lückenlos.
+
 ## Treiber `clx` – Allen-Bradley Logix (EtherNet/IP)
 
 Für ControlLogix, CompactLogix und Micro800. Gelesen wird mit **libplctag** (`plctag.dll` / `libplctag.so`); alle Tags einer Steuerung werden je Zyklus gleichzeitig angestoßen und zu gemeinsamen CIP-Anfragen zusammengefasst. Die Tag-Liste liefert **pycomm3**.
@@ -108,6 +124,19 @@ Verbindungsparameter
 **Blöcke:** Array-Tag ohne Index + erster Index + Anzahl; libplctag teilt große Bereiche selbst auf. BOOL-Arrays nicht als Block.
 
 **Auswahldialog „Aus Tag-Liste wählen…“:** Controller-Tags und (Häkchen *Programm-Tags*) die Tags aller Programme, mit UDTs, Arrays (höchstens 500 Elemente einzeln) und Filter; Zwischenspeicher im Ordner `taglisten`.
+
+## Treiber `pccc` – Allen-Bradley MicroLogix / SLC 500 (PCCC)
+
+Für die älteren Allen-Bradley-Steuerungen mit Dateiadressen (RSLogix 500): MicroLogix 1100/1400, SLC 5/05 sowie SLC 5/03/04 über ein Ethernet-Brückenmodul. Bibliothek `pycomm3` (SLCDriver, EtherNet/IP mit PCCC-Befehlen). ControlLogix, CompactLogix und Micro800 laufen über den Treiber `clx`.
+
+| Parameter            | Bedeutung                                                |
+|----------------------|----------------------------------------------------------|
+| IP-Adresse           | Adresse der Steuerung bzw. des Ethernet-Moduls.          |
+| CIP-Pfad (Erweitert) | Nur hinter einem Brückenmodul, z. B. `bp/1`; sonst leer. |
+
+Verbindungsparameter
+
+**Adressen** in RSLogix-500-Schreibweise: `N7:0` (INT), `F8:2` (REAL), `L9:0` (DINT, MicroLogix 1100/1400), `B3:2` (Wort) bzw. `B3:0/5` und `N7:10/3` (Bits, Typ BOOL), `T4:0.ACC`/`T4:0.PRE`/`C5:1.ACC` (Ist-/Vorgabewerte), `T4:0.DN` (Statusbit), `I:0/1`, `O:0/2`, `S:1/5`. Nahe beieinander liegende Elemente derselben N-, F-, L- oder B-Datei werden mit **einer** Anfrage gelesen; Blöcke: erstes Element, z. B. `N7:0`.
 
 ## Treiber `modbus` – Modbus TCP
 
@@ -166,13 +195,15 @@ Antwortet ein Gerät nicht, wird nur dessen Steuerung als gestört gemeldet (LED
 
 Für alle Steuerungen und Server mit OPC UA – z. B. Beckhoff TwinCAT, B&R, Codesys-Steuerungen (Wago, Festo, Schneider, Eaton …), Siemens S7-1500 und WinCC, Omron NX/NJ, Rockwell über FactoryTalk Linx Gateway, Mitsubishi iQ-R mit OPC-UA-Modul, Kepware/KEPServerEX. Bibliothek: `asyncua`.
 
-| Parameter                                         | Bedeutung                                                                                                                                                         |
-|---------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Endpunkt                                          | z\. B. `opc.tcp://192.168.0.10:4840` (Codesys, TwinCAT, S7-1500: Port 4840; Kepware: 49320). Ein Pfad nach dem Port gehört dazu, falls der Server ihn verlangt.   |
-| Sicherheit                                        | *Keine*, oder *Basic256Sha256*, *Aes128Sha256RsaOaep*, *Aes256Sha256RsaPss* jeweils mit *Signieren* bzw. *Signieren und verschlüsseln* – was der Server anbietet. |
-| Benutzer, Passwort                                | Leer = anonym. Das Passwort steht im Klartext in der Konfigurationsdatei.                                                                                         |
-| Client-Zertifikat, privater Schlüssel (Erweitert) | Nur mit Sicherheit. Leer = der Treiber erzeugt beim ersten Verbinden ein selbstsigniertes Zertifikat (Ordner `opcua` im Datenordner, gültig ein Jahr).            |
-| Zeitlimit, Knoten je Anfrage (Erweitert)          | Standard 4 s und 500 Knoten je Read-Anfrage (manche Server erlauben weniger, dann z. B. 100 einstellen).                                                          |
+| Parameter                                                | Bedeutung                                                                                                                                                         |
+|----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Endpunkt                                                 | z\. B. `opc.tcp://192.168.0.10:4840` (Codesys, TwinCAT, S7-1500: Port 4840; Kepware: 49320). Ein Pfad nach dem Port gehört dazu, falls der Server ihn verlangt.   |
+| Betriebsart                                              | *Zyklisch lesen (Read)* (Standard) oder *Subscription* – der Server meldet nur Änderungen (siehe unten).                                                          |
+| Meldeintervall, Abtastrate (Erweitert, nur Subscription) | Wie oft der Server gesammelte Änderungen schickt bzw. die Werte prüft; `0` = Intervall der Steuerung.                                                             |
+| Sicherheit                                               | *Keine*, oder *Basic256Sha256*, *Aes128Sha256RsaOaep*, *Aes256Sha256RsaPss* jeweils mit *Signieren* bzw. *Signieren und verschlüsseln* – was der Server anbietet. |
+| Benutzer, Passwort                                       | Leer = anonym. Das Passwort steht im Klartext in der Konfigurationsdatei.                                                                                         |
+| Client-Zertifikat, privater Schlüssel (Erweitert)        | Nur mit Sicherheit. Leer = der Treiber erzeugt beim ersten Verbinden ein selbstsigniertes Zertifikat (Ordner `opcua` im Datenordner, gültig ein Jahr).            |
+| Zeitlimit, Knoten je Anfrage (Erweitert)                 | Standard 4 s und 500 Knoten je Read-Anfrage (manche Server erlauben weniger, dann z. B. 100 einstellen).                                                          |
 
 Verbindungsparameter
 
@@ -195,6 +226,62 @@ Der Server liefert jeden Wert mit seinem eigenen OPC-UA-Datentyp; die Spalte *Ty
 **Auswahldialog „Aus OPC-UA-Server wählen…“:** verbindet sich mit dem Server und zeigt den Adressraum ab *Objects*; Ordner werden beim Aufklappen nachgeladen. Lesbare Variablen (Zahlen, BOOL) anhaken, Arrays per Doppelklick bzw. **Markiertes Array als Block …** übernehmen. Das Filterfeld durchsucht die bereits geladenen Knoten. Name der neuen Variable ist der Pfad aus den Anzeigenamen.
 
 Alle Knoten einer Steuerung werden je Zyklus mit möglichst wenigen Read-Anfragen gelesen. Ein ungültiger Knoten (z. B. *BadNodeIdUnknown*) betrifft nur seine eigene Variable.
+
+**Subscription:** Statt in jedem Zyklus alle Knoten zu lesen, richtet der Treiber beim Verbinden ein Abonnement ein; der Server meldet nur noch geänderte Werte. Der Logger zeichnet weiterhin im Intervall der Steuerung auf (mit dem zuletzt gemeldeten Wert). Das spart bei vielen, selten wechselnden Werten Netzlast und Serverleistung. Die Anfangswerte werden einmal gelesen; die Verbindung prüft der Treiber alle paar Sekunden mit einer kleinen Leseanfrage und verbindet bei Bedarf neu. Arrays (Blöcke) werden mit Indexbereich abonniert.
+
+## Treiber `ads` – Beckhoff TwinCAT (ADS)
+
+Für TwinCAT 2 und 3 über das Beckhoff-Protokoll ADS (AMS/TCP, Port 48898) – ohne Zusatzbibliothek und ohne TwinCAT auf dem Logger-Rechner. (Alternativ funktioniert TwinCAT auch über den Treiber `opcua`, wenn der TF6100-Server lizenziert ist.)
+
+**Route anlegen:** Die Steuerung beantwortet ADS-Anfragen nur von Rechnern, für die eine **Route** eingetragen ist: im TwinCAT-System-Manager bzw. XAE unter *SYSTEM › Routes* (oder im TwinCAT-Symbol der Steuerung) eine statische Route mit der **AMS-Net-ID dieses Rechners** (Parameter *Eigene AMS-Net-ID*, Standard: IP-Adresse + `.1.1`) und seiner IP-Adresse anlegen. Ohne Route meldet der Treiber „ADS-Fehler 0x7: Zielrechner nicht gefunden“.
+
+<table>
+<caption>Verbindungsparameter</caption>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IP-Adresse</td>
+<td>Adresse der Steuerung.</td>
+</tr>
+<tr class="even">
+<td>AMS-Net-ID der Steuerung</td>
+<td><ol start="26" type="a">
+<li><ol start="2" type="A">
+<li><code>5.12.34.56.1.1</code> (TwinCAT zeigt sie im Router an); leer = IP + <code>.1.1</code>.</li>
+</ol></li>
+</ol></td>
+</tr>
+<tr class="odd">
+<td>AMS-Port</td>
+<td><code>851</code> = erste SPS-Laufzeit von TwinCAT 3 (<code>852</code> … weitere), <code>801</code> = TwinCAT 2.</td>
+</tr>
+<tr class="even">
+<td>Eigene AMS-Net-ID, eigener AMS-Port (Erweitert)</td>
+<td>Muss zur Route passen; leer = eigene IP-Adresse + <code>.1.1</code>.</td>
+</tr>
+<tr class="odd">
+<td>Variablen je Anfrage (Erweitert)</td>
+<td>Höchstzahl Teile einer Summenanfrage (TwinCAT: 500).</td>
+</tr>
+</tbody>
+</table>
+
+Verbindungsparameter
+
+**Adressen:** symbolisch wie im SPS-Projekt – `MAIN.fTemperatur`, `GVL.aWerte[3]`, `MAIN.stMotor.nDrehzahl`, TwinCAT 2 global `.gWert` – oder Merker/E/A `%MW10`, `%MD4`, `%MX2.3`, `%IW0`, `%QX0.1` bzw. Indexgruppe:Offset (`0x4020:16`). Symbolnamen werden beim Verbinden einmal aufgelöst; danach werden alle Variablen mit Summenanfragen gelesen (bis zu 500 je Anfrage). Nach einem Download in die Steuerung verbindet der Treiber neu und löst die Namen erneut auf.
+
+**Blöcke:** Array-Name ohne Index (`MAIN.aWerte`) + erster Index + Anzahl – der Ausschnitt wird am Stück gelesen.
+
+**Auswahldialog „Aus TwinCAT wählen…“:** liest die Symboltabelle der Steuerung und zeigt sie als Baum (`MAIN` › `Pumpe` › `fDruck`) mit Typ und Kommentar; Filterfeld, Variablen anhaken, Arrays aus Zahlen per Doppelklick als Block übernehmen.
 
 ## Treiber `slmp` – Mitsubishi MELSEC (SLMP / MC-Protokoll)
 
@@ -226,6 +313,21 @@ Verbindungsparameter
 **Blöcke:** Startgerät + Anzahl (z. B. `D100`, `REAL`, 10 → `D100`, `D102` … `D118`). Unabhängig davon fasst der Treiber benachbarte Adressen zu möglichst wenigen Anfragen zusammen; Bitgeräte werden wortweise (16 Bits je Wort) gelesen.
 
 Fehlerantworten der Steuerung erscheinen mit Code, z. B. *SLMP-Fehler 0xC056: Adresse außerhalb des Bereichs*; betroffen ist nur die jeweilige Anfrage.
+
+## Treiber `fins` – Omron (FINS)
+
+Für Omron CJ1/CJ2, CS1, CP1L/CP1H (Ethernet), CP2E und NJ/NX (mit FINS-Freigabe) über FINS/TCP oder FINS/UDP, Port 9600 – ohne Zusatzbibliothek.
+
+| Parameter                                      | Bedeutung                                                                                                                                                                                                              |
+|------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| IP-Adresse, Port                               | Adresse der Steuerung bzw. der Ethernet-Einheit; Port 9600.                                                                                                                                                            |
+| Protokoll                                      | *FINS/TCP* (empfohlen; die Steuerung vergibt die Knotennummern) oder *FINS/UDP*.                                                                                                                                       |
+| Ziel-/Quellknoten, Ziel-/Quellnetz (Erweitert) | FINS-Adressen. `0` = automatisch: bei TCP von der Steuerung, bei UDP das letzte Byte der IP-Adresse (Steuerung bzw. eigener Rechner). Bei UDP muss die Knotentabelle der Steuerung zur Adresse dieses Rechners passen. |
+| Wörter je Anfrage (Erweitert)                  | Höchstens 999 (ältere CPUs über UDP ggf. weniger).                                                                                                                                                                     |
+
+Verbindungsparameter
+
+**Adressen** in Omron-Schreibweise (dezimal): `D100`/`DM100`, `W10`, `H20`, `A300`, `CIO100` (oder nur `100`), erweiterter Datenspeicher `E0_100` (Bank 0 … 24), Timer-/Zähler-Istwerte `T5`, `C3`; Bits mit Punkt und Bitnummer 00 … 15: `D100.05`, `CIO0.01`, `W3.15` (Typ BOOL). DINT/REAL/LREAL belegen 2 bzw. 4 Wörter, niederwertiges Wort zuerst (wie CX-Programmer). Benachbarte Adressen ergeben eine Anfrage; Blöcke: Startadresse, Elemente lückenlos.
 
 ## Treiber `kvhostlink` – KEYENCE KV (Host Link)
 

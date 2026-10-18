@@ -69,6 +69,8 @@ Im Online-Modus läuft die Zeitachse mit den neuesten Daten mit. Es werden immer
 
 **Werte am Mauszeiger:** Steht die Maus über einem Diagramm, erscheint eine gestrichelte senkrechte Linie am nächstgelegenen Messpunkt. Ein Kästchen daneben zeigt dessen Uhrzeit und die Werte aller eingeblendeten Variablen dieses Diagramms (auch der BOOL-Variablen); Punkte markieren die Werte auf den Kurven. Bleibt die Maus stehen, laufen Linie und Werte mit den neuen Messungen mit. Verlässt die Maus das Diagramm, verschwindet die Anzeige. Abschalten: **Ansicht › Werte am Mauszeiger (online)** (die Einstellung bleibt gespeichert). Im Offline-Modus übernehmen die Lineale diese Aufgabe.
 
+**Zoomen mit der Maus (nur Zeitachse):** Auch online lässt sich die Zeitachse mit dem **Mausrad** (bzw. Ziehen mit der rechten Maustaste) zoomen; die Y-Achsen bleiben unverändert. Die neue Breite wird als **Fenster \[s\]** übernommen, das rechte Ende folgt weiter den neuesten Werten.
+
 ## Offline-Modus
 
 <figure>
@@ -114,6 +116,10 @@ Die Wertetabelle zeigt dann:
 | Δ (L2 − L1) | Differenz der beiden Werte.              |
 
 Über der Tabelle werden die Zeitpunkte von L1 und L2 sowie die Zeitdifferenz **Δt** in Sekunden angezeigt. Verwendet wird jeweils der zeitlich nächste Messwert (ohne Interpolation).
+
+## Trigger-Marken an der Zeitachse
+
+Ereignisse aus dem Ereignisprotokoll erscheinen in allen Diagrammen als **senkrechte gestrichelte Linie** mit einem Kurztext unten an der Zeitachse (▲ Name des Triggers): rot = *Alarm*, orange = *Warnung*, blau = *Info*, grün = Beginn einer [Aufzeichnung per Trigger](Aufzeichnung-per-Trigger-Vor--und-Nachlauf), grau = Notiz. Der Tooltip zeigt Zeit, Text sowie Gehen- und Quittierzeit. Die Marken gibt es online und offline, auch beim Anzeigen einer geladenen CSV-Datei oder eines Datenbank-Zeitraums (aus dem Ereignisprotokoll der Konfiguration). Bei sehr vielen Ereignissen im sichtbaren Bereich werden höchstens 150 gezeigt. Abschalten: **Ansicht › Trigger-Marken an der Zeitachse**.
 
 ## Seiten, Diagramme und Anordnung
 

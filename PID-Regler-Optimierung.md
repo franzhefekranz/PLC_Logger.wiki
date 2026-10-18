@@ -74,4 +74,4 @@ Menü **Analyse → PID-Optimierung: \<Diagramm\> …** oder Rechtsklick in das 
 
 ---
 
-← [Trigger und Ereignisprotokoll](Trigger-und-Ereignisprotokoll) · [Sprache umschalten und übersetzen](Sprache-umschalten-und-übersetzen) →
+← [Aufzeichnung per Trigger (Vor- und Nachlauf)](Aufzeichnung-per-Trigger-Vor--und-Nachlauf) · [Analyse: XY-Diagramm und Frequenzanalyse](Analyse-XY-Diagramm-und-Frequenzanalyse) →

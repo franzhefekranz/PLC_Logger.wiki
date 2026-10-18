@@ -89,4 +89,4 @@ Zeit (Standard: jetzt), Text (auch mehrzeilig) und Verfasser (Standard: Windows-
 
 ---
 
-← [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) · [PID-Regler-Optimierung](PID-Regler-Optimierung) →
+← [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) · [Aufzeichnung per Trigger (Vor- und Nachlauf)](Aufzeichnung-per-Trigger-Vor--und-Nachlauf) →
