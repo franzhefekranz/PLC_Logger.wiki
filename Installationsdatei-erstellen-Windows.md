@@ -67,9 +67,18 @@ Beim ersten Start einer heruntergeladenen `.exe` kann Windows SmartScreen warnen
 Liegt das Projekt in einem GitHub-Repository, baut der Workflow `.github/workflows/windows.yml` das **portable ZIP** und den **Installer** auf einem Windows-Rechner von GitHub:
 
 - **Von Hand:** *Actions › Windows › Run workflow*. Die Dateien liegen danach in der Zusammenfassung des Laufs unter *Artifacts* (`windows-portable` und `windows-setup`).
-- **Mit einem Tag** `v*` (z. B. `v2.1.0`): zusätzlich als Dateien eines GitHub-Release, zusammen mit den AppImages.
+- **Mit einem Tag** `v*` (z. B. `v3.0.0`): zusätzlich als Dateien eines GitHub-Release, zusammen mit den AppImages. Der Text des Release kommt aus `CHANGELOG.md`.
 
-Gebaut wird mit `build.bat` wie auf dem eigenen PC; die Versionsnummer kommt aus `VERSION` in `build.bat`. Bilder der Anleitung (Ordner `doc/images`) werden mitgenommen, wenn sie im Repository liegen.
+Gebaut wird mit `build.bat` wie auf dem eigenen PC. Bilder der Anleitung (Ordner `doc/images`) werden mitgenommen, wenn sie im Repository liegen.
+
+**Versionsnummer:** Sie steht an genau einer Stelle, `APP_VERSION` in `src/plc_common.py`; `build.bat`, `build_appimage.sh`, Installer, PDF-Anleitung und der Dialog *Über …* lesen sie von dort. Die Nummer folgt dem Schema `HAUPT.NEBEN.FEHLER` (inkompatible Änderung / neue Funktionen / Fehlerbehebung); was sich geändert hat, steht in `CHANGELOG.md`. Neue Version und Release:
+
+``` console
+python tools/bump_version.py neben --tag    # z. B. 3.0.0 -> 3.1.0: Nummer, CHANGELOG, Commit, Tag
+git push && git push origin v3.1.0          # Tag hochladen: GitHub baut Installer, ZIP und AppImages
+```
+
+Passt der Tag nicht zu `APP_VERSION`, bricht der Workflow ab.
 
 **Anleitung als PDF:** Diese Anleitung lässt sich mit Sphinx als PDF erzeugen – ohne LaTeX, über rinohtype:
 

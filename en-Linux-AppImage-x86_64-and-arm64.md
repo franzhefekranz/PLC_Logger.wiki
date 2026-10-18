@@ -5,11 +5,11 @@ For Linux the program is available as **AppImage**: a single file that runs with
 ## Usage
 
 ``` console
-chmod +x PLCDatenlogger-2.1.0-x86_64.AppImage        # once: make executable
-./PLCDatenlogger-2.1.0-x86_64.AppImage               # logger (with start screen)
-./PLCDatenlogger-2.1.0-x86_64.AppImage --konfig      # configuration program
-./PLCDatenlogger-2.1.0-x86_64.AppImage --ereignisse  # event viewer
-./PLCDatenlogger-2.1.0-x86_64.AppImage --headless plant.json   # recording only (e.g. as service)
+chmod +x PLCDatenlogger-3.0.0-x86_64.AppImage        # once: make executable
+./PLCDatenlogger-3.0.0-x86_64.AppImage               # logger (with start screen)
+./PLCDatenlogger-3.0.0-x86_64.AppImage --konfig      # configuration program
+./PLCDatenlogger-3.0.0-x86_64.AppImage --ereignisse  # event viewer
+./PLCDatenlogger-3.0.0-x86_64.AppImage --headless plant.json   # recording only (e.g. as service)
 ```
 
 On Raspberry Pi (64-bit system) and other arm64 computers use the file `…-aarch64.AppImage` accordingly. The data (configuration, CSV, archive, events, language files) is stored in `~/PLCDatenlogger`; if a file `portable.txt` is next to the AppImage, it stays in the folder of the AppImage. Some systems need the package `libfuse2` for AppImages (Ubuntu 22.04: `sudo apt install libfuse2`, Ubuntu 24.04: `libfuse2t64`); without FUSE it also starts with `--appimage-extract-and-run`.
@@ -24,7 +24,7 @@ The library **libplctag** (`libplctag.so`) is compiled from source during the bu
 sudo apt install python3-venv cmake build-essential file libxkbcommon-x11-0 libxcb-cursor0 \
      libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libegl1 libfontconfig1 libdbus-1-3
 ./build_appimage.sh
-# result: dist/PLCDatenlogger-2.1.0-x86_64.AppImage (or -aarch64)
+# result: dist/PLCDatenlogger-3.0.0-x86_64.AppImage (or -aarch64)
 ```
 
 - Build **x86_64** on an x86_64 computer, **arm64** on an arm64 computer (Raspberry Pi 4/5 with 64-bit system, Ubuntu arm64 …). PyInstaller cannot compile for another architecture.

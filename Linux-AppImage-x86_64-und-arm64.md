@@ -5,11 +5,11 @@ Für Linux gibt es das Programm als **AppImage**: eine einzelne Datei, die ohne 
 ## Benutzen
 
 ``` console
-chmod +x PLCDatenlogger-2.1.0-x86_64.AppImage        # einmalig: ausführbar machen
-./PLCDatenlogger-2.1.0-x86_64.AppImage               # Logger (mit Startbild)
-./PLCDatenlogger-2.1.0-x86_64.AppImage --konfig      # Konfigurationsprogramm
-./PLCDatenlogger-2.1.0-x86_64.AppImage --ereignisse  # Ereignis-Viewer
-./PLCDatenlogger-2.1.0-x86_64.AppImage --headless anlage.json   # nur Aufzeichnung (z. B. als Dienst)
+chmod +x PLCDatenlogger-3.0.0-x86_64.AppImage        # einmalig: ausführbar machen
+./PLCDatenlogger-3.0.0-x86_64.AppImage               # Logger (mit Startbild)
+./PLCDatenlogger-3.0.0-x86_64.AppImage --konfig      # Konfigurationsprogramm
+./PLCDatenlogger-3.0.0-x86_64.AppImage --ereignisse  # Ereignis-Viewer
+./PLCDatenlogger-3.0.0-x86_64.AppImage --headless anlage.json   # nur Aufzeichnung (z. B. als Dienst)
 ```
 
 Auf Raspberry Pi (64-Bit-System) und anderen arm64-Rechnern entsprechend die Datei `…-aarch64.AppImage`. Die Daten (Konfiguration, CSV, Archiv, Ereignisse, Sprachdateien) liegen in `~/PLCDatenlogger`; liegt neben dem AppImage eine Datei `portable.txt`, bleiben sie im Ordner des AppImage. Manche Systeme brauchen für AppImages das Paket `libfuse2` (Ubuntu 22.04: `sudo apt install libfuse2`, Ubuntu 24.04: `libfuse2t64`); ohne FUSE startet es auch mit `--appimage-extract-and-run`.
@@ -24,7 +24,7 @@ Die Bibliothek **libplctag** (`libplctag.so`) wird beim Bauen aus dem Quelltext 
 sudo apt install python3-venv cmake build-essential file libxkbcommon-x11-0 libxcb-cursor0 \
      libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libegl1 libfontconfig1 libdbus-1-3
 ./build_appimage.sh
-# Ergebnis: dist/PLCDatenlogger-2.1.0-x86_64.AppImage (bzw. -aarch64)
+# Ergebnis: dist/PLCDatenlogger-3.0.0-x86_64.AppImage (bzw. -aarch64)
 ```
 
 - **x86_64** auf einem x86_64-Rechner bauen, **arm64** auf einem arm64-Rechner (Raspberry Pi 4/5 mit 64-Bit-System, Ubuntu arm64 …). PyInstaller kann nicht für eine andere Architektur übersetzen.

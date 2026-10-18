@@ -67,9 +67,18 @@ On the first start of a downloaded `.exe` Windows SmartScreen may warn (*More in
 If the project is in a GitHub repository, the workflow `.github/workflows/windows.yml` builds the **portable ZIP** and the **installer** on a Windows machine of GitHub:
 
 - **Manually:** *Actions › Windows › Run workflow*. The files are then in the summary of the run under *Artifacts* (`windows-portable` and `windows-setup`).
-- **With a tag** `v*` (e.g. `v2.1.0`): additionally as files of a GitHub release, together with the AppImages.
+- **With a tag** `v*` (e.g. `v3.0.0`): additionally as files of a GitHub release, together with the AppImages. The text of the release comes from `CHANGELOG.md`.
 
-The build uses `build.bat` as on your own PC; the version number comes from `VERSION` in `build.bat`. Images of the manual (folder `doc/images`) are included if they are in the repository.
+The build uses `build.bat` as on your own PC. Images of the manual (folder `doc/images`) are included if they are in the repository.
+
+**Version number:** It is defined in exactly one place, `APP_VERSION` in `src/plc_common.py`; `build.bat`, `build_appimage.sh`, the installer, the PDF manual and the *About* dialog read it from there. The number follows the scheme `MAJOR.MINOR.PATCH` (incompatible change / new features / bug fixes); the changes are listed in `CHANGELOG.md` (German). New version and release:
+
+``` console
+python tools/bump_version.py minor --tag    # e.g. 3.0.0 -> 3.1.0: number, CHANGELOG, commit, tag
+git push && git push origin v3.1.0          # push the tag: GitHub builds installer, ZIP and AppImages
+```
+
+If the tag does not match `APP_VERSION`, the workflow stops.
 
 **Manual as PDF:** This manual can be created as PDF with Sphinx – without LaTeX, via rinohtype:
 
