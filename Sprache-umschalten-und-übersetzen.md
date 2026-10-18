@@ -4,7 +4,7 @@ Die Oberfläche ist auf Deutsch geschrieben und lässt sich über **Sprachdateie
 
 ## Umschalten
 
-Menü **Sprache** (im Logger und im Konfigurationsprogramm): Sprache wählen und die Frage nach dem Neustart bestätigen. Die Wahl gilt für beide Programme und den Ereignis-Viewer und wird in der Datei `plc_einstellungen.json` im Datenordner gespeichert. Auch die Standardtexte von Qt (Ja/Nein/Abbrechen, Dateidialoge) folgen der gewählten Sprache.
+Menü **Sprache** (im Logger und im Konfigurationsprogramm): Sprache wählen und die Frage nach dem Neustart bestätigen. Die Wahl gilt für beide Programme und den Ereignis-Viewer und wird in der Datei `plc_einstellungen.json` im Datenordner gespeichert. Auch die Standardtexte von Qt (Ja/Nein/Abbrechen, Dateidialoge) folgen der gewählten Sprache, und **Hilfe › Bedienungsanleitung** (F1) öffnet die Anleitung in der gewählten Sprache (für alle Sprachen außer Deutsch die englische Fassung *User Manual*).
 
 Nicht übersetzt werden Daten: Namen von Variablen, Diagrammen und Triggern, die Spalten der CSV-Dateien und des Ereignisprotokolls (`KOMMT`, `GEHT` …), die Webseite des Webservers sowie die Logdatei des Headless-Betriebs (teilweise).
 

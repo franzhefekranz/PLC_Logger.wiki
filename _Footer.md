@@ -1,1 +1,1 @@
-Automatisch erzeugt aus [`doc/bedienungsanleitung.rst`](../blob/main/doc/bedienungsanleitung.rst) – Änderungen bitte dort vornehmen, nicht im Wiki.
+Automatisch erzeugt aus [`doc/bedienungsanleitung.rst`](../blob/main/doc/bedienungsanleitung.rst) bzw. [`doc/user_manual.rst`](../blob/main/doc/user_manual.rst) – Änderungen bitte dort vornehmen, nicht im Wiki. · Generated from the files above – please edit them, not the wiki.

@@ -1,0 +1,18 @@
+# PDF reports
+
+A report summarizes a period on a few pages:
+
+- **Header:** project, period, data basis (number of measurement rows, first and last measurement).
+- **Statistics** per variable: minimum, maximum, mean, standard deviation, latest value and number of valid values; for BOOL variables the share of time with value 1 (on time) and the number of switch-on events.
+- **Trend** of every chart of the configuration with its Y axes; BOOL variables as traces below the chart (height = share of time with value 1). Peaks are preserved (minimum and maximum per time section).
+- **Events and notes** of the period from the event log.
+
+**Automatic** (configuration program, tab *Reports (PDF)*): at the end of every **shift**, **day**, **week** or **month** the logger writes the report to the folder `berichte` (name `<CSV name>_bericht_<period>_<start>.pdf`) – also in headless operation. For this it collects the statistics and a condensed version of the trend during the recording, regardless of how many measurements it keeps in memory. When stopping or exiting, a **partial report** (suffix `_teil`, title “incomplete”) is created for the period begun. Shifts start at the configured times; day, week (Monday) and month at the *day start*.
+
+**Manually:** **Analysis › Create PDF report …** – choose the time range (between the rulers, visible, all), confirm the file name; the report then opens in the PDF viewer.
+
+The PDF files are created without additional programs (standard font Helvetica, vector graphics). The texts in the report follow the language of the program.
+
+---
+
+← [Analysis: XY chart and frequency analysis](en-Analysis-XY-chart-and-frequency-analysis) · [Switching and translating the language](en-Switching-and-translating-the-language) →

@@ -1,0 +1,97 @@
+# CSV files
+
+## File name and location
+
+For each recording a new file is created in the CSV folder: `<CSV name>_YYYYMMDD_HHMMSS.csv`, e.g. `log_20261012_080000.csv` (in demo mode `demo_...`).
+
+## Limiting the file size and archiving
+
+In the configuration the number of records per CSV file can be limited (*Max. records per file*, `0` = unlimited). When the number is reached, the following happens automatically:
+
+1.  The file is closed and zipped.
+
+2.  The ZIP is stored in the following folder structure:
+
+    ``` text
+    <archive folder>/<CSV name>/<year>/<month>/<day>/<file name>.zip
+    ```
+
+    Example: `archiv/log/2026/10/12/log_20261012_080000.zip`
+
+3.  The original CSV file is only deleted after the archive has been checked successfully.
+
+4.  The recording continues without interruption in a new CSV file.
+
+Notes:
+
+- **Year, month and day** are taken from the date of the *first record* of the file. The folder name `<CSV name>` is the name set in the configuration (in demo mode `demo`).
+- Zipping runs in the background and does not slow down the recording. The result appears in the status line. If archiving fails, the CSV file stays in the CSV folder.
+- If the recording is ended with **■ Stop**, the current file stays unzipped in the CSV folder. Only full files are archived.
+- Archived files can be opened directly as ZIP with **Load CSV**.
+- The display in the logger works independently of the files; when a file is loaded, only its content is shown.
+
+Rule of thumb for the file size: records per file = duration ÷ sampling interval. At an interval of 200 ms there are 5 records per second, i.e. 432,000 per day; a limit of 100,000 records then corresponds to about 5.5 hours per file.
+
+## Format
+
+- Separator: semicolon (`;`), decimal separator: point
+- Character set: UTF-8
+- First row: column headers
+
+| Column    | Content                                                                                  |
+|-----------|------------------------------------------------------------------------------------------|
+| `Zeit`    | Timestamp with milliseconds, e.g. `2026-10-11 10:59:30.927`                              |
+| `Epoch`   | Unix time in seconds with three decimals (milliseconds), e.g. `1791716370.927`           |
+| Variables | One column per variable, named after the variable. An empty field means: no valid value. |
+
+Example:
+
+``` text
+Zeit;Epoch;Temperatur;Pumpe
+2026-10-11 10:59:30.927;1791716370.927;51.234;1
+2026-10-11 10:59:31.127;1791716371.127;51.301;1
+```
+
+<div class="note">
+
+<div class="title">
+
+Note
+
+</div>
+
+When the file is opened in Excel, Excel shows milliseconds only if the column is formatted accordingly (custom number format `yyyy-mm-dd hh:mm:ss.000`). The values in the file itself always contain the milliseconds.
+
+</div>
+
+## Loading a CSV file
+
+**Load CSV** opens one or more CSV or ZIP files (for ZIP archives the first CSV in the archive) and shows them in offline mode; several files are joined by time (see below). A running recording is stopped. The column `Epoch` is used for the display. Variables whose name exists in the current configuration take over colour and assignment to chart and Y axis; unknown variables appear on the first Y axis of the first chart.
+
+## Joining several CSV files
+
+**File › Join CSV files and save …** chooses several recordings (CSV or archived ZIP files, also from different archive folders) and joins them into one; the result is saved as a **new CSV file** (suggestion: `<CSV name>_<start>-<end>.csv`) and shown offline. The chosen files stay unchanged.
+
+- The order of the selection does not matter: all rows are sorted by time.
+- Columns are matched by variable name. If a variable is missing in a file (e.g. added later), it stays empty there.
+- Duplicate times (overlapping files) are taken over only once.
+- At gaps between the files (e.g. between two captures by trigger) an empty row is inserted so that the curves are interrupted there.
+
+If you only want to view the files, simply choose them together in **Load CSV** – then without saving.
+
+## Exporting values (CSV/Excel)
+
+**File › Export values (CSV/Excel) …** (`Ctrl+Shift+E`) saves measurements as CSV or Excel file (`.xlsx`). The basis is the whole recording in memory or the loaded CSV file or database time range.
+
+- **Time range:** *Between ruler 1 and ruler 2* (offline only; the same data points as the statistics of the value table), *Visible section* or *All data*.
+- **Only visible variables:** hidden curves are left out.
+- **Downsampling:** reduces the values to a fixed time grid (e.g. 1 s or 60 s), e.g. to make long recordings smaller for Excel or a report. Method per interval: *Mean*, *Minimum*, *Maximum*, *First value* or *Last value*. The timestamp of a row is the start of its interval; intervals without data points are omitted. BOOL variables stay 0/1 (with the mean, 1 applies if the signal was on in the interval). The dialog shows how many rows will be created at most.
+
+The format follows the file extension or the chosen file type:
+
+- **CSV:** same structure as the recording (`Zeit;Epoch;variables …`, semicolon, decimal point) – the file can be opened again with **Load CSV**.
+- **Excel:** column A date and time (with milliseconds), column B `Epoch`, then one column per variable; missing values stay empty. A worksheet holds at most 1,048,575 rows – use downsampling or save as CSV for more data points.
+
+---
+
+← [Switching and translating the language](en-Switching-and-translating-the-language) · [Developing drivers](en-Developing-drivers) →

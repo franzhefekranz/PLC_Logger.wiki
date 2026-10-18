@@ -14,15 +14,16 @@
 
   ``` console
   pip install PySide6-Essentials pyqtgraph numpy Flask    # Oberfläche, Webserver
-  pip install python-snap7                                # Treiber s7
+  pip install python-snap7                                # Treiber s7 und logo
   pip install s7commplus                                  # Treiber tia
-  pip install pycomm3                                     # Treiber clx (Tag-Liste)
+  pip install pycomm3                                     # Treiber clx (Tag-Liste), Treiber pccc
   pip install pymodbus pyserial                           # Treiber modbus_rtu
   pip install asyncua                                     # Treiber opcua
   pip install pyserial                                    # Treiber s5as511
+  pip install cryptography                                # Webserver mit HTTPS
   ```
 
-  Benötigt werden nur die Bibliotheken der Treiber, die Sie tatsächlich verwenden. Fehlt eine, wird der Treiber trotzdem angezeigt; der Einstellungsdialog der Steuerung und **Treiber › Installierte Treiber …** zeigen dann „✗ Bibliothek fehlt“. Die Treiber `modbus`, `slmp`, `kvhostlink` und `toyopuc` brauchen keine Bibliothek. Der Headless-Betrieb braucht kein PySide6 und kein pyqtgraph.
+  Benötigt werden nur die Bibliotheken der Treiber, die Sie tatsächlich verwenden. Fehlt eine, wird der Treiber trotzdem angezeigt; der Einstellungsdialog der Steuerung und **Treiber › Installierte Treiber …** zeigen dann „✗ Bibliothek fehlt“. Die Treiber `modbus`, `slmp`, `kvhostlink`, `toyopuc`, `fins` und `ads` brauchen keine Bibliothek. Der Headless-Betrieb braucht kein PySide6 und kein pyqtgraph.
 
 - **libplctag** (nur Treiber `clx`) ist kein pip-Paket. Benötigt wird `plctag.dll` (Windows, 64 Bit); sie liegt dem Programm bei. Sonst aus <https://github.com/libplctag/libplctag/releases> das Paket `libplctag_<Version>_windows_x64.zip` laden und `plctag.dll` **neben die Programmdateien** legen, oder ihren Pfad in der Umgebungsvariablen `CLX_PLCTAG_LIB` angeben. Unter Linux wird `libplctag.so` verwendet. libplctag steht unter MPL 2.0 bzw. LGPL 2; bei Weitergabe die Lizenzhinweise beachten.
 
@@ -54,7 +55,11 @@ Der Logger liest nur; er schreibt nichts in die Steuerungen. Was in den Steuerun
 - `modbus`: Modbus TCP im Gerät eingeschaltet, Register laut Gerätehandbuch. TCP-Port 502.
 - `modbus_rtu`: Geräteadresse, Baudrate und Parität laut Gerät; Bus abgeschlossen (120 Ω an beiden Enden).
 - `opcua`: OPC-UA-Server der Steuerung eingeschaltet, Variablen freigegeben; mit Sicherheit das Client-Zertifikat im Server als vertrauenswürdig freigeben. Meist TCP-Port 4840.
+- `ads`: Route auf diesen PC in TwinCAT eintragen. TCP-Port 48898.
 - `slmp`: In GX Works eine SLMP-/MC-Protokoll-Verbindung (binär) mit Port anlegen.
+- `fins`: FINS an der Ethernet-Einheit eingeschaltet. Port 9600.
+- `logo`: Server-Verbindung (S7) bzw. HMI-Zugriff in LOGO!Soft. TCP-Port 102.
+- `pccc`: Nichts einzurichten. TCP-Port 44818.
 - `kvhostlink`: Nichts einzurichten. TCP-Port 8501.
 - `toyopuc`: In PCwin einen Computer-Link-Port einrichten.
 - `s5as511`: PG-Adapter (20 mA) an der PG-Schnittstelle; STEP 5 währenddessen nicht verbinden.

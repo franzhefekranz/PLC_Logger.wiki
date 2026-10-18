@@ -281,16 +281,17 @@ Hinweise:
 
 Viele gleichartige Werte, die in der Steuerung hintereinander liegen, liest der **Blocklesemodus** mit möglichst **einer Anfrage**; die Werte werden danach einzeln zugewiesen. Was ein Block ist, hängt vom Treiber ab:
 
-| Treiber                         | Block                                                                                                                                                                                                                                                                  |
-|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `s7`                            | **Startadresse** (z. B. `DB10.DBD0`, `MW100`) + Anzahl; die Elemente folgen lückenlos (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bei `BOOL` bitweise). Gelesen mit einer Anfrage.                                                                                       |
-| `tia`                           | **Array ohne Index** (z. B. `Mess_DB.Werte`) + **erster Index** (wie in TIA, z. B. 1 bei `Array[1..100]`) + Anzahl.                                                                                                                                                    |
-| `clx`                           | **Array-Tag ohne Index** (z. B. `Messwerte`, `Program:Main.Temp`) + **erster Index** + Anzahl. BOOL-Arrays sind bitweise gepackt und nicht als Block lesbar.                                                                                                           |
-| `modbus`                        | **Startadresse** (z. B. `40001` oder `HR0`) + Anzahl; die Elemente folgen lückenlos (bei `REAL` je 2 Register: `40001`, `40003` …). Der Treiber fasst ohnehin benachbarte Adressen zusammen; ein Block ist hier vor allem eine bequeme Art, viele Variablen anzulegen. |
-| `modbus_rtu`                    | wie `modbus`.                                                                                                                                                                                                                                                          |
-| `opcua`                         | **Array-Knoten** (NodeId ohne Index) + **erster Index** + Anzahl; gelesen mit einem Indexbereich in einer Anfrage.                                                                                                                                                     |
-| `slmp`, `kvhostlink`, `toyopuc` | **Startgerät** (z. B. `D100`, `DM100`, `D0100`) + Anzahl; Elemente lückenlos (bei `REAL` je 2 Wörter), bei `BOOL` fortlaufende Bits.                                                                                                                                   |
-| `s5as511`                       | **Startadresse** (z. B. `DB10.DW0`, `MB0`, `E0.0`) + Anzahl; Elemente lückenlos.                                                                                                                                                                                       |
+| Treiber                                         | Block                                                                                                                                                                                                                                                                  |
+|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `s7`                                            | **Startadresse** (z. B. `DB10.DBD0`, `MW100`) + Anzahl; die Elemente folgen lückenlos (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bei `BOOL` bitweise). Gelesen mit einer Anfrage.                                                                                       |
+| `tia`                                           | **Array ohne Index** (z. B. `Mess_DB.Werte`) + **erster Index** (wie in TIA, z. B. 1 bei `Array[1..100]`) + Anzahl.                                                                                                                                                    |
+| `clx`                                           | **Array-Tag ohne Index** (z. B. `Messwerte`, `Program:Main.Temp`) + **erster Index** + Anzahl. BOOL-Arrays sind bitweise gepackt und nicht als Block lesbar.                                                                                                           |
+| `modbus`                                        | **Startadresse** (z. B. `40001` oder `HR0`) + Anzahl; die Elemente folgen lückenlos (bei `REAL` je 2 Register: `40001`, `40003` …). Der Treiber fasst ohnehin benachbarte Adressen zusammen; ein Block ist hier vor allem eine bequeme Art, viele Variablen anzulegen. |
+| `modbus_rtu`                                    | wie `modbus`.                                                                                                                                                                                                                                                          |
+| `opcua`, `ads`                                  | **Array-Knoten bzw. Array-Name** (ohne Index) + **erster Index** + Anzahl; gelesen in einer Anfrage.                                                                                                                                                                   |
+| `slmp`, `kvhostlink`, `toyopuc`, `fins`, `logo` | **Startgerät bzw. Startadresse** (z. B. `D100`, `DM100`, `D0100`, `VW100`) + Anzahl; Elemente lückenlos (bei `REAL` je 2 Wörter), bei `BOOL` fortlaufende Bits.                                                                                                        |
+| `pccc`                                          | **Erstes Element** einer N-, F-, L- oder B-Datei (z. B. `N7:0`) + Anzahl.                                                                                                                                                                                              |
+| `s5as511`                                       | **Startadresse** (z. B. `DB10.DW0`, `MB0`, `E0.0`) + Anzahl; Elemente lückenlos.                                                                                                                                                                                       |
 
 Mit **Blöcke (Blocklesemodus)…** öffnet sich der Editor. Jede Zeile ist ein Block mit folgenden Angaben:
 
@@ -299,7 +300,7 @@ Mit **Blöcke (Blocklesemodus)…** öffnet sich der Editor. Jede Zeile ist ein 
 | Name                  | Name des Blocks. Jedes Element wird zur Variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Nicht erlaubt: `; { } [ ]`. |
 | Steuerung             | Steuerung, aus der der Block gelesen wird (bestimmt den Treiber).                                                  |
 | Startadresse / Array  | Siehe Tabelle oben; der Tooltip zeigt die Schreibweise des Treibers.                                               |
-| Erster Index          | Nur bei Treibern mit Arrays (`tia`, `clx`); sonst gesperrt.                                                        |
+| Erster Index          | Nur bei Treibern mit Arrays (`tia`, `clx`, `opcua`, `ads`); sonst gesperrt.                                        |
 | Format                | Datentyp der Elemente (Auswahl des Treibers).                                                                      |
 | Anzahl                | Anzahl der Werte (1 bis 1000).                                                                                     |
 | Diagramm › Y-Achse    | Zuordnung aller Elemente des Blocks (einzelne Elemente lassen sich im Baum abweichend zuordnen, siehe unten).      |
@@ -309,7 +310,7 @@ Mit **Blöcke (Blocklesemodus)…** öffnet sich der Editor. Jede Zeile ist ein 
 
 Beispiel (`clx`): Array-Tag `Messwerte` (`REAL[100]`), erster Index 10, Anzahl 20 liest `Messwerte[10]` bis `Messwerte[29]` mit einer Anfrage und erzeugt die Variablen `Block[0]` bis `Block[19]`. Beispiel (`s7`): Startadresse `DB5.DBD0`, Format `REAL`, Anzahl 20 liest die Bytes 0 bis 79 des DB 5.
 
-Arrays lassen sich bei `tia` und `clx` auch direkt im Auswahldialog als Block übernehmen (Array markieren, **Markiertes Array als Block…** oder Doppelklick).
+Arrays lassen sich bei `tia`, `clx`, `opcua` und `ads` auch direkt im Auswahldialog als Block übernehmen (Array markieren, **Markiertes Array als Block…** oder Doppelklick).
 
 **Markierten Block testen** liest den Block einmal aus der Steuerung und zeigt die ersten Werte sowie die Lesezeit an.
 
@@ -331,20 +332,21 @@ Hinweise:
 
 Der Knopf über der Variablentabelle heißt je nach Treiber der gewählten Steuerung unterschiedlich und öffnet dessen Auswahldialog (bei mehreren Steuerungen wird zuerst gefragt, welche):
 
-| Treiber        | Knopf                      | Herkunft der Variablen                                                                                                              |
-|----------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `tia`          | Aus Variablenliste wählen… | Variablenliste direkt aus der CPU (alle Datenbausteine, Merker, Ein- und Ausgänge mit Struktur und Typ, auch optimierte Bausteine). |
-| `clx`          | Aus Tag-Liste wählen…      | Tag-Liste direkt aus der Steuerung (pycomm3): Controller- und Programm-Tags, UDTs, Arrays.                                          |
-| `s7`           | Aus DB-Quelle wählen…      | Exportierte DB-Quellen aus TIA Portal/STEP 7 (die SPS liefert über PUT/GET keine Namen); Abgleich der DB-Größen mit der SPS.        |
-| `opcua`        | Aus OPC-UA-Server wählen…  | Adressraum des Servers (Ordner, Variablen mit Datentyp, Arrays als Block).                                                          |
-| übrige Treiber | –                          | Modbus, MELSEC, KEYENCE, TOYOPUC und S5 liefern keine Namen; Adressen laut Programm bzw. Gerätehandbuch von Hand eintragen.         |
+| Treiber        | Knopf                      | Herkunft der Variablen                                                                                                                                |
+|----------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `tia`          | Aus Variablenliste wählen… | Variablenliste direkt aus der CPU (alle Datenbausteine, Merker, Ein- und Ausgänge mit Struktur und Typ, auch optimierte Bausteine).                   |
+| `clx`          | Aus Tag-Liste wählen…      | Tag-Liste direkt aus der Steuerung (pycomm3): Controller- und Programm-Tags, UDTs, Arrays.                                                            |
+| `s7`           | Aus DB-Quelle wählen…      | Exportierte DB-Quellen aus TIA Portal/STEP 7 (die SPS liefert über PUT/GET keine Namen); Abgleich der DB-Größen mit der SPS.                          |
+| `opcua`        | Aus OPC-UA-Server wählen…  | Adressraum des Servers (Ordner, Variablen mit Datentyp, Arrays als Block).                                                                            |
+| `ads`          | Aus TwinCAT wählen…        | Symboltabelle der TwinCAT-Steuerung (Baum nach Namensteilen, Typ, Kommentar, Arrays als Block).                                                       |
+| übrige Treiber | –                          | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix und S5 liefern keine Namen; Adressen laut Programm bzw. Gerätehandbuch von Hand eintragen. |
 
 Allgemeines Vorgehen:
 
 1.  **Laden.** Beim ersten Öffnen wird die Liste aus der Steuerung geladen (`tia`, `clx`) bzw. werden die DB-Quellen importiert (`s7`, **DB-Quelle importieren…**). Geladene Listen werden je Steuerung im Ordner `taglisten` des Datenordners zwischengespeichert und beim nächsten Öffnen sofort angezeigt, auch ohne Verbindung. Die Pfade der S7-DB-Quellen werden in der Konfiguration gespeichert.
 2.  **Suchen.** Strukturen und Arrays lassen sich aufklappen; das **Filter**-Feld sucht nach Namen.
 3.  **Auswählen.** Lesbare Werte anhaken. Bereits angelegte Variablen sind angehakt und ausgegraut. Nicht aufzeichenbare Typen (z. B. `STRING`) sind grau dargestellt.
-4.  **Arrays als Block** (`tia`, `clx`): Array markieren, **Markiertes Array als Block…**, ersten Index und Anzahl festlegen.
+4.  **Arrays als Block** (`tia`, `clx`, `opcua`, `ads`): Array markieren, **Markiertes Array als Block…**, ersten Index und Anzahl festlegen.
 5.  **Übernehmen.** Unter *Neue Variablen anlegen in* das Diagramm bzw. die Y-Achse wählen und **Auswahl übernehmen** drücken. Adresse und Typ kommen aus der Steuerung bzw. Quelle.
 6.  **Prüfen.** Mit **Verbindung testen** die gelesenen Werte kontrollieren.
 
@@ -577,9 +579,9 @@ Erläuterungen:
 
 ## Ältere INI-Dateien umwandeln
 
-Frühere Versionen speicherten die Konfiguration als Konfigurationsdatei. Diese werden **nicht mehr direkt geöffnet**, sondern einmalig in eine JSON-Datei umgewandelt; die Konfigurationsdatei selbst bleibt dabei unverändert:
+Frühere Versionen speicherten die Konfiguration als INI-Datei. Diese werden **nicht mehr direkt geöffnet**, sondern einmalig in eine JSON-Datei umgewandelt; die INI-Datei selbst bleibt dabei unverändert:
 
-- **Konfigurationsprogramm › Datei › INI-Datei umwandeln …** – eine oder mehrere Konfigurationsdateien wählen; neben jeder entsteht eine gleichnamige `.json`-Datei. Bei einer einzelnen Datei wird das Ergebnis gleich geöffnet.
+- **Konfigurationsprogramm › Datei › INI-Datei umwandeln …** – eine oder mehrere INI-Dateien wählen; neben jeder entsteht eine gleichnamige `.json`-Datei. Bei einer einzelnen Datei wird das Ergebnis gleich geöffnet.
 
 - Wird im Konfigurationsprogramm (Öffnen, Startbild) eine INI-Datei gewählt, bietet es die Umwandlung direkt an.
 
@@ -590,7 +592,7 @@ Frühere Versionen speicherten die Konfiguration als Konfigurationsdatei. Diese 
   python tools/ini2json.py alt.ini -o neu.json -f        # anderer Name, überschreiben
   ```
 
-Der Logger meldet beim Start mit einer Konfigurationsdatei, dass sie umgewandelt werden muss. War zuletzt eine INI-Datei geöffnet und gibt es daneben bereits die umgewandelte `.json`-Datei, wird diese automatisch verwendet. Alle Inhalte – auch Trigger, PID-Einstellungen und Blöcke – werden übernommen.
+Der Logger meldet beim Start mit einer INI-Datei, dass sie umgewandelt werden muss. War zuletzt eine INI-Datei geöffnet und gibt es daneben bereits die umgewandelte `.json`-Datei, wird diese automatisch verwendet. Alle Inhalte – auch Trigger, PID-Einstellungen und Blöcke – werden übernommen.
 
 ---
 

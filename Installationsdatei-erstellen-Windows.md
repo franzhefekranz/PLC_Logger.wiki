@@ -25,15 +25,15 @@ Aus den Python-Dateien lassen sich zwei eigenständige Programme (`PLCLogger.exe
 
 3.  Ergebnis: `dist\PLCDatenlogger` (lauffähig ohne Installation) und `installer\PLCDatenlogger_Setup_<Version>.exe`.
 
-Das Skript legt eine virtuelle Umgebung `.venv` an, installiert die Pakete, erzeugt bei Bedarf das Icon und baut beide Programme. Die Versionsnummer wird oben in `build.bat` bei `VERSION` eingestellt. Icon und Logo sind die Dateien `app.ico` und `logo.png` im Projektordner; zum Austauschen einfach ersetzen (Icon am besten mit 256×256 Pixeln, für ein scharfes Symbol in Explorer und Taskleiste).
+Das Skript legt eine virtuelle Umgebung `.venv` an, installiert die Pakete, erzeugt bei Bedarf das Icon und baut beide Programme. Dabei entstehen auch die deutsche (`bedienungsanleitung.html`) und die englische Anleitung (`user_manual.html`). Die Versionsnummer wird oben in `build.bat` bei `VERSION` eingestellt. Icon und Logo sind die Dateien `app.ico` und `logo.png` im Projektordner; zum Austauschen einfach ersetzen (Icon am besten mit 256×256 Pixeln, für ein scharfes Symbol in Explorer und Taskleiste).
 
 **Speicherort der Daten:** Die installierten Programme schreiben Konfiguration (`plc_config.json`), CSV-Dateien und Archiv **nicht** in den Programmordner (dieser ist meist schreibgeschützt), sondern nach `%APPDATA%\\PLCDatenlogger`. Die Daten bleiben beim Deinstallieren und bei Updates erhalten. Soll alles neben den Programmen liegen (portabler Betrieb auf einem USB-Stick), legen Sie eine leere Datei `portable.txt` neben die `.exe`-Dateien.
 
 **Hinweise:**
 
-- Die `.exe`-Dateien enthalten Python und alle Bibliotheken (die `plctag.dll` sowie die Bibliotheken aller eingebauten Treiber – python-snap7, s7commplus, pycomm3 – werden mitgenommen; fehlt `plctag.dll` neben `build.bat`, lädt das Skript sie einmalig aus dem GitHub-Release von libplctag); auf dem Zielrechner muss nichts installiert werden.
-- Der Logger startet die Konfiguration über **Konfiguration** in der Werkzeugleiste (`PLCKonfiguration.exe` im selben Ordner).
-- Schlägt der Build fehl, steht die Ursache in den Meldungen des Fensters (häufig: kein Internet für pip, Python nicht im PATH, Virenscanner sperrt `dist`). Mit `build.bat exe` lässt sich der Installer-Schritt getrennt wiederholen.
+- Die `.exe`-Dateien enthalten Python und alle Bibliotheken (die `plctag.dll` sowie die Bibliotheken aller eingebauten Treiber – python-snap7, s7commplus, pycomm3, cryptography – werden mitgenommen; fehlt `plctag.dll` neben `build.bat`, lädt das Skript sie einmalig aus dem GitHub-Release von libplctag); auf dem Zielrechner muss nichts installiert werden.
+- Der Logger startet die Konfiguration über **Konfig-Editor** in der Werkzeugleiste (`PLCKonfiguration.exe` im selben Ordner).
+- Schlägt der Build fehl, steht die Ursache in den Meldungen des Fensters (häufig: kein Internet für pip, Python nicht im PATH, Virenscanner sperrt `dist`). Mit `build.bat exe` bzw. `build.bat installer` lassen sich die Schritte getrennt wiederholen.
 
 ## Portable Version (ohne Installation)
 
@@ -75,13 +75,14 @@ Gebaut wird mit `build.bat` wie auf dem eigenen PC; die Versionsnummer kommt aus
 
 ``` console
 pip install -r doc/requirements.txt
-python tools/build_doc.py            # -> dist\PLC_Datenlogger_Bedienungsanleitung_<Version>.pdf
-python tools/build_doc.py --html     # zusätzlich HTML-Vorschau in build\doc\html
+python tools/build_doc.py              # -> dist\PLC_Datenlogger_Bedienungsanleitung_<Version>.pdf
+python tools/build_doc.py --lang en    # -> dist\PLC_Datenlogger_User_Manual_<Version>.pdf (englisch)
+python tools/build_doc.py --html       # zusätzlich HTML-Vorschau in build\doc\html_de
 ```
 
-Die Einstellungen stehen in `doc/conf.py`, das Layout in `doc/pdf.rtt` (Vorlage) und `doc/pdf.rts` (Schriften, Seitenumbrüche). Die Versionsnummer kommt aus `APP_VERSION` in `src/plc_common.py`. `build.bat` erzeugt das PDF automatisch und legt es zusätzlich zur HTML-Anleitung in den Installer (Startmenü-Eintrag *Bedienungsanleitung (PDF)*) und in das portable ZIP (Ordner `Doku`). Gelingt das PDF nicht, meldet `build.bat` einen Hinweis und baut ohne PDF weiter.
+Die Einstellungen stehen in `doc/conf.py`, das Layout in `doc/pdf.rtt` (Vorlage) und `doc/pdf.rts` (Schriften, Seitenumbrüche). Die deutsche Anleitung ist `doc/bedienungsanleitung.rst`, die englische `doc/user_manual.rst` (gleiche Gliederung; Änderungen bitte in beiden vornehmen). Die Versionsnummer kommt aus `APP_VERSION` in `src/plc_common.py`. `build.bat` erzeugt beide PDFs automatisch und legt sie zusätzlich zu den HTML-Fassungen in den Installer (Startmenü-Einträge *Bedienungsanleitung (PDF)* und *User Manual (English, PDF)*) und in das portable ZIP (Ordner `Doku`). Gelingt ein PDF nicht, meldet `build.bat` einen Hinweis und baut ohne es weiter.
 
-**Wiki:** Der Workflow `.github/workflows/wiki.yml` erzeugt bei jeder Änderung dieser Anleitung (oder der Bilder) das GitHub-Wiki neu: eine Seite je Kapitel, mit Seitenleiste und Bildern (Werkzeug `tools/make_wiki.py`, benötigt pandoc). Einmalig vorher im Repository das Wiki einschalten und die erste Seite anlegen. Die Wiki-Seiten nicht von Hand bearbeiten – sie werden beim nächsten Lauf überschrieben.
+**Wiki:** Der Workflow `.github/workflows/wiki.yml` erzeugt bei jeder Änderung dieser Anleitung (oder der Bilder) das GitHub-Wiki neu: eine Seite je Kapitel, mit Seitenleiste und Bildern, dazu die englischen Seiten mit dem Präfix `en-` (Werkzeug `tools/make_wiki.py`, benötigt pandoc). Einmalig vorher im Repository das Wiki einschalten und die erste Seite anlegen. Die Wiki-Seiten nicht von Hand bearbeiten – sie werden beim nächsten Lauf überschrieben.
 
 ---
 
