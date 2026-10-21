@@ -4,9 +4,19 @@ Beide Auswertungen stehen im Logger im Menü **Analyse** und arbeiten mit den an
 
 ## XY-Diagramm
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/xy_diagramm.png" class="align-center" style="width:90.0%" alt="images/xy_diagramm.png" />
+<figcaption>XY-Diagramm mit Regressionsgerade.</figcaption>
+</figure>
+
 Eine oder mehrere Variablen (Y) über einer anderen Variable (X) – z. B. Druck über Hub, Kraft über Weg oder eine Kennlinie. **X-Achse** wählen, **Y-Achse** in der Liste anhaken (Farben wie in der Konfiguration). Darstellung als *Punkte*, *Linie (zeitliche Reihenfolge)* oder beides. **Ausgleichsgerade und Korrelation** zeichnet je Y-Variable die Regressionsgerade und nennt den Korrelationskoeffizienten *r* sowie die Geradengleichung.
 
 ## Frequenzanalyse (FFT)
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/fft.png" class="align-center" style="width:90.0%" alt="images/fft.png" />
+<figcaption>Amplitudenspektrum mit den stärksten Frequenzen.</figcaption>
+</figure>
 
 Das **Amplitudenspektrum** einer Variable, z. B. um Schwingungen, Pendeln eines Regelkreises oder periodische Störungen zu finden. Die Messwerte werden zuerst auf gleichmäßige Abstände (üblicher Messabstand) umgerechnet; fehlende Werte werden überbrückt.
 

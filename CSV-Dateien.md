@@ -107,6 +107,11 @@ Wer die Dateien nur ansehen will, wählt sie einfach zusammen in **CSV laden** �
 
 ## Werte exportieren (CSV/Excel)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/export_dialog.png" class="align-center" style="width:55.0%" alt="images/export_dialog.png" />
+<figcaption>Dialog „Werte exportieren“.</figcaption>
+</figure>
+
 **Datei › Werte exportieren (CSV/Excel) …** (`Strg+Umschalt+E`) speichert Messwerte als CSV- oder Excel-Datei (`.xlsx`). Grundlage ist die gesamte Aufzeichnung im Speicher bzw. die geladene CSV-Datei oder der Datenbank-Zeitraum.
 
 - **Zeitbereich:** *Zwischen Lineal 1 und Lineal 2* (nur offline; dieselben Messpunkte wie die Kennwerte der Wertetabelle), *Sichtbarer Ausschnitt* oder *Alle Daten*.

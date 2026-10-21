@@ -227,6 +227,11 @@ Der Server liefert jeden Wert mit seinem eigenen OPC-UA-Datentyp; die Spalte *Ty
 
 Alle Knoten einer Steuerung werden je Zyklus mit möglichst wenigen Read-Anfragen gelesen. Ein ungültiger Knoten (z. B. *BadNodeIdUnknown*) betrifft nur seine eigene Variable.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/opcua_subscription.png" class="align-center" style="width:75.0%" alt="images/opcua_subscription.png" />
+<figcaption>Verbindungseinstellungen des Treibers opcua mit Betriebsart Subscription.</figcaption>
+</figure>
+
 **Subscription:** Statt in jedem Zyklus alle Knoten zu lesen, richtet der Treiber beim Verbinden ein Abonnement ein; der Server meldet nur noch geänderte Werte. Der Logger zeichnet weiterhin im Intervall der Steuerung auf (mit dem zuletzt gemeldeten Wert). Das spart bei vielen, selten wechselnden Werten Netzlast und Serverleistung. Die Anfangswerte werden einmal gelesen; die Verbindung prüft der Treiber alle paar Sekunden mit einer kleinen Leseanfrage und verbindet bei Bedarf neu. Arrays (Blöcke) werden mit Indexbereich abonniert.
 
 ## Treiber `ads` – Beckhoff TwinCAT (ADS)
@@ -280,6 +285,11 @@ Verbindungsparameter
 **Adressen:** symbolisch wie im SPS-Projekt – `MAIN.fTemperatur`, `GVL.aWerte[3]`, `MAIN.stMotor.nDrehzahl`, TwinCAT 2 global `.gWert` – oder Merker/E/A `%MW10`, `%MD4`, `%MX2.3`, `%IW0`, `%QX0.1` bzw. Indexgruppe:Offset (`0x4020:16`). Symbolnamen werden beim Verbinden einmal aufgelöst; danach werden alle Variablen mit Summenanfragen gelesen (bis zu 500 je Anfrage). Nach einem Download in die Steuerung verbindet der Treiber neu und löst die Namen erneut auf.
 
 **Blöcke:** Array-Name ohne Index (`MAIN.aWerte`) + erster Index + Anzahl – der Ausschnitt wird am Stück gelesen.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ads_auswahl.png" class="align-center" style="width:90.0%" alt="images/ads_auswahl.png" />
+<figcaption>Symboltabelle einer TwinCAT-Steuerung im Auswahldialog.</figcaption>
+</figure>
 
 **Auswahldialog „Aus TwinCAT wählen…“:** liest die Symboltabelle der Steuerung und zeigt sie als Baum (`MAIN` › `Pumpe` › `fDruck`) mit Typ und Kommentar; Filterfeld, Variablen anhaken, Arrays aus Zahlen per Doppelklick als Block übernehmen.
 

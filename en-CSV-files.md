@@ -81,6 +81,11 @@ If you only want to view the files, simply choose them together in **Load CSV** 
 
 ## Exporting values (CSV/Excel)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/export_dialog.png" class="align-center" style="width:55.0%" alt="images/en/export_dialog.png" />
+<figcaption>Dialog “Export values”.</figcaption>
+</figure>
+
 **File › Export values (CSV/Excel) …** (`Ctrl+Shift+E`) saves measurements as CSV or Excel file (`.xlsx`). The basis is the whole recording in memory or the loaded CSV file or database time range.
 
 - **Time range:** *Between ruler 1 and ruler 2* (offline only; the same data points as the statistics of the value table), *Visible section* or *All data*.

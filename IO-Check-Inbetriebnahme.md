@@ -1,5 +1,10 @@
 # IO-Check (Inbetriebnahme)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_fenster.png" class="align-center" style="width:95.0%" alt="images/iocheck_fenster.png" />
+<figcaption>Das IO-Check-Fenster: Signalliste mit Live-Werten und Status, rechts „Was hat sich bewegt?“.</figcaption>
+</figure>
+
 Der IO-Check hilft bei der Inbetriebnahme, alle Ein- und Ausgänge einer Anlage zu prüfen: Jedes Signal der IO-Liste wird live angezeigt und abgehakt; was sich gerade bewegt hat, steht oben, vertauschte Signale fallen sofort auf. Der IO-Check liest selbst aus den Steuerungen der Konfiguration – eine Aufzeichnung muss nicht laufen.
 
 Öffnen: im Logger **Analyse › IO-Check …**, eigenständig mit `PLCLogger.exe --iocheck` (Startmenü *PLC IO-Check*; AppImage: `--iocheck`), optional mit einer Konfiguration oder einem gespeicherten Prüfstand (`*.iocheck.json`). **▶ Lesen starten** (F5) verbindet sich mit den Steuerungen; mit **Demo** werden die Signale simuliert (zum Ausprobieren ohne Steuerung).
@@ -50,6 +55,11 @@ Das in der Liste oder Matrix **gewählte Signal** gilt als *erwartet*. Wechselt 
 
 ## Analogwerte prüfen
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_analog.png" class="align-center" style="width:90.0%" alt="images/iocheck_analog.png" />
+<figcaption>Analogwert mit Drahtbruchprüfung und optionalen Prüfpunkten.</figcaption>
+</figure>
+
 Ist ein Analogsignal gewählt, zeigt das Feld **Analogwert** den skalierten Wert, den Rohwert und Fehlerwerte. Messbereich (Rohwert bei 0 und 100 %, technischer Bereich, Einheit) lässt sich dort anpassen.
 
 - **Drahtbruchprüfung** (Analogeingänge, üblicher Weg): Verdrahtung des Signals öffnen (Klemme lösen) – die Baugruppe meldet einen Fehlerwert, Schritt 1 wird abgehakt – und wieder schließen – der Wert ist wieder gültig, Schritt 2 wird abgehakt. Danach das Signal mit **✓ OK** bestätigen bzw. bei *Signale automatisch abhaken* automatisch. Wird dabei ein anderer Analogeingang unterbrochen als der gewählte, erscheint die Vertauschungswarnung. Als Unterbrechung gilt ein Fehlerwert (Siemens: über 32511,
@@ -64,11 +74,21 @@ Ist ein Analogsignal gewählt, zeigt das Feld **Analogwert** den skalierten Wert
 
 ## Matrix und Bereiche scannen
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_matrix.png" class="align-center" style="width:90.0%" alt="images/iocheck_matrix.png" />
+<figcaption>Matrix: Ein-/Ausgänge als LEDs, geprüfte grün mit Haken.</figcaption>
+</figure>
+
 Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen nach Byte (Zeile) und Bit (Spalte 0 … 7), getrennt nach Eingängen, Ausgängen und Merkern; andere Adressen der Reihe nach.
 
 - LED grün = Eingang 1, orange = Ausgang 1, grau = 0, rot = nicht lesbar.
 - Hintergrund grün mit ✓ = geprüft, rot mit ✗ = Fehler, grau mit – = übersprungen. Ein blauer Punkt bedeutet: 0→1 gesehen, aber noch nicht wieder 1→0. Ein gelber Rahmen markiert einen eben erfolgten Wechsel, ein blauer Rahmen das gewählte Signal.
 - Klick wählt das Signal (auch in der Liste), Doppelklick schaltet OK ein/aus, Rechtsklick öffnet die Statusauswahl; der Tooltip zeigt Symbol, Kommentar, BMK und Status.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_scan.png" class="align-center" style="width:60.0%" alt="images/iocheck_scan.png" />
+<figcaption>Bereiche ohne IO-Liste scannen.</figcaption>
+</figure>
 
 **Bereiche scannen …** liest zusammenhängende Bits auch ohne IO-Liste, z. B. Startadresse `E0.0` und 256 Bits (= E0.0 … E31.7) oder `A0.0` und 64 Bits – praktisch, wenn es noch keine Liste gibt. Adressen in der Schreibweise des Treibers der gewählten Steuerung; Signale, die in der IO-Liste stehen, behalten deren Symbol und Status. Für `s7` werden benachbarte Adressen mit einer Anfrage je Bereich gelesen.
 
@@ -78,15 +98,31 @@ Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen
 
 ## Auf Smartphone oder Tablet prüfen
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil.png" class="align-center" style="width:45.0%" alt="images/iocheck_mobil.png" />
+<figcaption>IO-Check auf dem Smartphone: Signal gewählt, unten die Statusknöpfe.</figcaption>
+</figure>
+
 Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; mehrere Geräte können gleichzeitig prüfen. **📱 Mobil …** in der Werkzeugleiste zeigt die Adresse (z. B. `https://192.168.0.20:8080/io`) und kopiert sie in die Zwischenablage. Läuft im Logger bereits der Webserver, wird dieser verwendet (Link *IO-Check* oben auf der Diagrammseite); sonst startet der IO-Check einen eigenen mit den Einstellungen der Konfiguration (Reiter *Webserver & headless*: Port, HTTPS, Benutzer, Zugriffscode; ist der Port belegt, der nächste freie).
 
 - Reiter **Liste** (Suche, Filter nach Gruppe und Status), **Matrix** (LEDs wie am PC) und **Bewegt** (letzte Wechsel). Ein Antippen wählt ein Signal; unten erscheinen Wert, **✓ OK**, **✗ Fehler** (mit Bemerkung), **Übersprungen**, **Zurück**, das Bemerkungsfeld und bei Analogeingängen die Drahtbruchprüfung und die Prüfpunkte (automatische Übernahme wie am PC, solange das Signal auf dem Gerät gewählt ist).
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil_matrix.png" class="align-center" style="width:45.0%" alt="images/iocheck_mobil_matrix.png" />
+<figcaption>Matrix und Vertauschungswarnung auf dem Smartphone.</figcaption>
+</figure>
+
 - Das gewählte Signal gilt auf diesem Gerät als *erwartet*: Wechselt ein anderer Digitaleingang, erscheint die Warnung „Vertauschung?“ und das Gerät vibriert.
 - **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen.
 - **PDF** oben rechts öffnet das Abnahmeprotokoll auf dem Gerät.
 - Die Änderungen übernimmt das IO-Check-Fenster am PC und speichert sie; es muss dafür geöffnet bleiben.
 
 ## Abnahmeprotokoll (PDF)
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_protokoll.png" class="align-center" style="width:70.0%" alt="images/iocheck_protokoll.png" />
+<figcaption>Erste Seite eines Abnahmeprotokolls.</figcaption>
+</figure>
 
 **Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es:
 

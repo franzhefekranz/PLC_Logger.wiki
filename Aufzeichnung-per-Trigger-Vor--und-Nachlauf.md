@@ -1,5 +1,10 @@
 # Aufzeichnung per Trigger (Vor- und Nachlauf)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung_trigger.png" class="align-center" style="width:90.0%" alt="images/config_aufzeichnung_trigger.png" />
+<figcaption>Reiter Aufzeichnung: Aufzeichnung per Trigger mit Startbedingung, Vor- und Nachlauf.</figcaption>
+</figure>
+
 Statt dauernd aufzuzeichnen, kann der Logger nur dann in CSV-Datei und Datenbank schreiben, wenn etwas passiert – mit den Werten **vor** dem Ereignis (Vorlauf) und **danach** (Nachlauf). Typische Anwendungen: Störungsanalyse, Prüfzyklen, Chargen.
 
 **Einstellen** (Konfigurationsprogramm, Reiter *Aufzeichnung*):

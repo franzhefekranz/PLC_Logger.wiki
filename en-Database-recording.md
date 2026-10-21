@@ -77,7 +77,7 @@ last_over_time(messwerte_wert{projekt="Anlage 1"}[1h])         # latest value pe
 In the logger, **File › Load from database …** (`Ctrl+D`) loads a freely chosen time range from the database and displays it in **offline mode** – with rulers, value table, screenshots and PID tuning as with a loaded CSV file. It reads from the database of the loaded configuration; the database is only read, a running recording (also of another logger) can continue writing meanwhile.
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/datenbank.png" class="align-center" style="width:85.0%" alt="images/datenbank.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/datenbank.png" class="align-center" style="width:85.0%" alt="images/en/datenbank.png" />
 <figcaption>Dialog “Load from database”: choose variables, time range and resolution.</figcaption>
 </figure>
 

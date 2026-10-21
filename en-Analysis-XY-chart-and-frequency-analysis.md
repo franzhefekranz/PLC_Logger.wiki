@@ -4,9 +4,19 @@ Both evaluations are available in the logger in the **Analysis** menu and work w
 
 ## XY chart
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/xy_diagramm.png" class="align-center" style="width:90.0%" alt="images/en/xy_diagramm.png" />
+<figcaption>XY chart with regression line.</figcaption>
+</figure>
+
 One or more variables (Y) against another variable (X) – e.g. pressure over stroke, force over distance or a characteristic curve. Choose the **X axis**, tick the **Y axis** variables in the list (colours as in the configuration). Display as *Points*, *Line (in time order)* or both. **Regression line and correlation** draws the regression line per Y variable and gives the correlation coefficient *r* and the line equation.
 
 ## Frequency analysis (FFT)
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/fft.png" class="align-center" style="width:90.0%" alt="images/en/fft.png" />
+<figcaption>Amplitude spectrum with the strongest frequencies.</figcaption>
+</figure>
 
 The **amplitude spectrum** of a variable, e.g. to find oscillations, hunting of a control loop or periodic disturbances. The measurements are first resampled to equal intervals (usual sampling interval); missing values are bridged.
 

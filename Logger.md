@@ -119,6 +119,11 @@ Die Wertetabelle zeigt dann:
 
 ## Trigger-Marken an der Zeitachse
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_marken.png" class="align-center" style="width:90.0%" alt="images/trigger_marken.png" />
+<figcaption>Trigger-Marken: Alarm (rot), Warnung (orange), Aufnahme per Trigger (grün), Notiz (grau).</figcaption>
+</figure>
+
 Ereignisse aus dem Ereignisprotokoll erscheinen in allen Diagrammen als **senkrechte gestrichelte Linie** mit einem Kurztext unten an der Zeitachse (▲ Name des Triggers): rot = *Alarm*, orange = *Warnung*, blau = *Info*, grün = Beginn einer [Aufzeichnung per Trigger](Aufzeichnung-per-Trigger-Vor--und-Nachlauf), grau = Notiz. Der Tooltip zeigt Zeit, Text sowie Gehen- und Quittierzeit. Die Marken gibt es online und offline, auch beim Anzeigen einer geladenen CSV-Datei oder eines Datenbank-Zeitraums (aus dem Ereignisprotokoll der Konfiguration). Bei sehr vielen Ereignissen im sichtbaren Bereich werden höchstens 150 gezeigt. Abschalten: **Ansicht › Trigger-Marken an der Zeitachse**.
 
 ## Seiten, Diagramme und Anordnung

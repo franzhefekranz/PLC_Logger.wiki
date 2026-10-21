@@ -4,6 +4,11 @@ The user interface is written in German and can be translated into other languag
 
 ## Switching
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/sprache_menue.png" class="align-center" style="width:50.0%" alt="images/en/sprache_menue.png" />
+<figcaption>Menu Language.</figcaption>
+</figure>
+
 Menu **Language** (in the logger and in the configuration program): choose the language and confirm the restart question. The choice applies to both programs and the event viewer and is stored in the file `plc_einstellungen.json` in the data folder. The standard texts of Qt (Yes/No/Cancel, file dialogs) also follow the chosen language, and **Help › User manual** (F1) opens the manual in the chosen language (English manual for all languages except German).
 
 Data is not translated: names of variables, charts and triggers, the columns of the CSV files and of the event log (`KOMMT`, `GEHT` …), the keys of the configuration file, the web page of the web server and (partly) the log file of headless operation.

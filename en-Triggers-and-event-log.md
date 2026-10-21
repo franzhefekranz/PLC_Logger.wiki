@@ -7,7 +7,7 @@ A **trigger** monitors a condition on the variables, e.g. `{Temperatur} > 80`. A
 Configuration program, tab **Triggers & events** → **Edit triggers …**.
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_editor.png" class="align-center" style="width:90.0%" alt="images/trigger_editor.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/trigger_editor.png" class="align-center" style="width:90.0%" alt="images/en/trigger_editor.png" />
 <figcaption>The trigger editor: one row per trigger, faulty rows are marked red.</figcaption>
 </figure>
 
@@ -40,7 +40,7 @@ ID;Zeit;Art;Trigger;Priorität;Text;Benutzer
 ## Display in the status bar
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_statusleiste.png" class="align-center" alt="images/ereignis_statusleiste.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_statusleiste.png" class="align-center" alt="images/en/ereignis_statusleiste.png" />
 <figcaption>Red background: three events are not yet acknowledged.</figcaption>
 </figure>
 
@@ -49,7 +49,7 @@ On the right of the status bar the button **🔔** shows the number of open (not
 ## Event viewer and acknowledgement
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_viewer.png" class="align-center" style="width:90.0%" alt="images/ereignis_viewer.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_viewer.png" class="align-center" style="width:90.0%" alt="images/en/ereignis_viewer.png" />
 <figcaption>The event viewer: open events coloured by priority, completed ones grey.</figcaption>
 </figure>
 
@@ -77,7 +77,7 @@ Besides the triggers, **notes can be written by hand** to the event log, e.g. �
 - In the event viewer: **Add note …**.
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/notiz.png" class="align-center" alt="images/notiz.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/notiz.png" class="align-center" alt="images/en/notiz.png" />
 <figcaption>Time, text and author of a note.</figcaption>
 </figure>
 

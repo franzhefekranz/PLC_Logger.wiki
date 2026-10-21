@@ -207,6 +207,11 @@ Jede Zeile der Variablentabelle beschreibt einen Wert einer Steuerung:
 
 ## Variablen suchen und filtern
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen_filter.png" class="align-center" style="width:90.0%" alt="images/config_variablen_filter.png" />
+<figcaption>Suchfeld und Filter über der Variablentabelle.</figcaption>
+</figure>
+
 Über der Variablentabelle stehen ein **Suchfeld** und zwei Auswahllisten (`Strg+F` springt ins Suchfeld):
 
 - **Suchtext** – durchsucht Name, Adresse, Formel, Zuordnung (Diagramm › Y-Achse), Typ und Steuerung; Groß-/Kleinschreibung egal. Mehrere Wörter müssen alle vorkommen (`temp db10`), `*` und `?` sind Platzhalter (`DB?.DBD*`), ein Wort mit vorangestelltem `-` schließt aus (`temp -soll`).

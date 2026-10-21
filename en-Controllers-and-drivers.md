@@ -227,6 +227,11 @@ The server delivers each value with its own OPC UA data type; the *Type* column 
 
 All nodes of a controller are read in each cycle with as few read requests as possible. An invalid node (e.g. *BadNodeIdUnknown*) affects only its own variable.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/opcua_subscription.png" class="align-center" style="width:75.0%" alt="images/en/opcua_subscription.png" />
+<figcaption>Connection settings of the opcua driver with mode Subscription.</figcaption>
+</figure>
+
 **Subscription:** Instead of reading all nodes in every cycle, the driver sets up a subscription when connecting; the server then reports only changed values. The logger still records at the interval of the controller (with the last reported value). With many rarely changing values this saves network load and server performance. The initial values are read once; the driver checks the connection every few seconds with a small read request and reconnects if necessary. Arrays (blocks) are subscribed with an index range.
 
 ## Driver `ads` – Beckhoff TwinCAT (ADS)
@@ -248,6 +253,11 @@ Connection parameters
 **Addresses:** symbolic as in the PLC project – `MAIN.fTemperatur`, `GVL.aWerte[3]`, `MAIN.stMotor.nDrehzahl`, TwinCAT 2 global `.gWert` – or memory/I/O `%MW10`, `%MD4`, `%MX2.3`, `%IW0`, `%QX0.1` or index group:offset (`0x4020:16`). Symbol names are resolved once when connecting; afterwards all variables are read with sum requests (up to 500 per request). After a download to the controller the driver reconnects and resolves the names again.
 
 **Blocks:** array name without index (`MAIN.aWerte`) + first index + count – the section is read in one piece.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ads_auswahl.png" class="align-center" style="width:90.0%" alt="images/en/ads_auswahl.png" />
+<figcaption>Symbol table of a TwinCAT controller in the selection dialog.</figcaption>
+</figure>
 
 **Selection dialog “Choose from TwinCAT…”:** reads the symbol table of the controller and shows it as a tree (`MAIN` › `Pumpe` › `fDruck`) with type and comment; filter field, tick variables, take over arrays of numbers as block by double-click.
 

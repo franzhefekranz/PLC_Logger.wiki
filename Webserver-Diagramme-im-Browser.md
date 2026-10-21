@@ -19,7 +19,17 @@ Der Server überträgt nur die sichtbaren Daten, auf die Bildschirmbreite reduzi
 
 ## HTTPS und Anmeldung
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/web_anmeldung.png" class="align-center" style="width:45.0%" alt="images/web_anmeldung.png" />
+<figcaption>Anmeldeseite des Webservers (Smartphone).</figcaption>
+</figure>
+
 **HTTPS** (Reiter *Webserver & Headless*, *HTTPS (verschlüsselt)*): Die Seite ist dann unter `https://<IP>:<Port>/` erreichbar. Ohne eigenes Zertifikat erzeugt der Logger beim ersten Start ein **selbstsigniertes** (RSA 2048, zehn Jahre gültig, für Rechnername, IP-Adresse und `localhost`; Ordner `web_tls` im Datenordner). Der Browser warnt beim ersten Aufruf, weil er den Aussteller nicht kennt: Fingerabdruck vergleichen und die Ausnahme bestätigen. Den **SHA-256-Fingerabdruck** zeigt **Datei › Webserver-Adresse …** (im Headless-Betrieb steht er in der Logdatei). Mit einem Zertifikat der Firmen-CA (PEM-Dateien für Zertifikat und Schlüssel eintragen) entfällt die Warnung. Benötigt das Paket `cryptography` (in der Installation enthalten).
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/web_benutzer.png" class="align-center" style="width:60.0%" alt="images/web_benutzer.png" />
+<figcaption>Benutzer des Webservers anlegen (Konfigurationsprogramm, Reiter Webserver &amp; headless).</figcaption>
+</figure>
 
 **Anmeldung:** Mit **Benutzer …** Benutzer anlegen (Name und Passwort, mindestens 8 Zeichen); gespeichert wird nur ein Hash des Passworts (PBKDF2-SHA256), nicht das Passwort selbst. Ist mindestens ein Benutzer eingetragen, zeigt der Browser zuerst eine Anmeldeseite; die Anmeldung gilt 12 Stunden bzw. bis **⎋ Abmelden** (rechts oben auf der Seite). Nach fünf Fehlversuchen ist die Adresse eine Minute gesperrt. Ein zusätzlich eingetragener Zugriffscode erlaubt weiterhin den Zugriff ohne Anmeldung (`?token=CODE`, z. B. für ein fest installiertes Anzeigegerät).
 

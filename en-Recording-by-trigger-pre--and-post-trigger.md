@@ -1,5 +1,10 @@
 # Recording by trigger (pre- and post-trigger)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung_trigger.png" class="align-center" style="width:90.0%" alt="images/en/config_aufzeichnung_trigger.png" />
+<figcaption>Tab Recording: recording by trigger with start condition, pre- and post-trigger time.</figcaption>
+</figure>
+
 Instead of recording continuously, the logger can write to the CSV file and database only when something happens – with the values **before** the event (pre-trigger) and **after** it (post-trigger). Typical applications: fault analysis, test cycles, batches.
 
 **Settings** (configuration program, tab *Recording*):

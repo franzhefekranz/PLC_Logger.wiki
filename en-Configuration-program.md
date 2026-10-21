@@ -1,7 +1,7 @@
 # Configuration program (`plc_config.py`)
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_gesamt.png" class="align-center" style="width:90.0%" alt="images/config_gesamt.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_gesamt.png" class="align-center" style="width:90.0%" alt="images/en/config_gesamt.png" />
 <figcaption>The configuration program: tabs at the top, assignment tree on the left, variable table on the right.</figcaption>
 </figure>
 
@@ -12,7 +12,7 @@ The upper part of the window is divided into several tabs.
 **Tab “Project & controllers”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_projekt_steuerungen.png" class="align-center" style="width:80.0%" alt="images/config_projekt_steuerungen.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_projekt_steuerungen.png" class="align-center" style="width:80.0%" alt="images/en/config_projekt_steuerungen.png" />
 <figcaption>Tab “Project &amp; controllers”.</figcaption>
 </figure>
 
@@ -60,7 +60,7 @@ In the logger, each controller is read by **its own thread**. The interval appli
 **Tab “Recording”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung.png" class="align-center" style="width:80.0%" alt="images/config_aufzeichnung.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung.png" class="align-center" style="width:80.0%" alt="images/en/config_aufzeichnung.png" />
 <figcaption>Tab “Recording”.</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ In the logger, each controller is read by **its own thread**. The interval appli
 **Tab “Display”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_anzeige.png" class="align-center" style="width:80.0%" alt="images/config_anzeige.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_anzeige.png" class="align-center" style="width:80.0%" alt="images/en/config_anzeige.png" />
 <figcaption>Tab “Display”.</figcaption>
 </figure>
 
@@ -96,7 +96,7 @@ In the logger, each controller is read by **its own thread**. The interval appli
 **Tab “Database”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_datenbank.png" class="align-center" style="width:80.0%" alt="images/config_datenbank.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_datenbank.png" class="align-center" style="width:80.0%" alt="images/en/config_datenbank.png" />
 <figcaption>Tab “Database”.</figcaption>
 </figure>
 
@@ -105,7 +105,7 @@ Choice and access data of a database that is recorded to in addition to or inste
 **Tab “Triggers & events”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_trigger_ereignis.png" class="align-center" style="width:80.0%" alt="images/config_trigger_ereignis.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_trigger_ereignis.png" class="align-center" style="width:80.0%" alt="images/en/config_trigger_ereignis.png" />
 <figcaption>Tab “Triggers &amp; events”.</figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ Details in the chapter [PDF reports](en-PDF-reports).
 **Tab “Web server & headless”**
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_web_headless.png" class="align-center" style="width:80.0%" alt="images/config_web_headless.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_web_headless.png" class="align-center" style="width:80.0%" alt="images/en/config_web_headless.png" />
 <figcaption>Tab “Web server &amp; headless”.</figcaption>
 </figure>
 
@@ -169,7 +169,7 @@ The tree on the left shows this structure. Below it are the buttons:
 ## Properties of chart and Y axis
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_eigenschaften.png" class="align-center" style="width:90.0%" alt="images/config_eigenschaften.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_eigenschaften.png" class="align-center" style="width:90.0%" alt="images/en/config_eigenschaften.png" />
 <figcaption>Properties of the selected chart or Y axis.</figcaption>
 </figure>
 
@@ -186,7 +186,7 @@ Select a chart or a Y axis in the tree. In the *Properties* area below you can c
 ## Creating variables
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen.png" class="align-center" style="width:90.0%" alt="images/config_variablen.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen.png" class="align-center" style="width:90.0%" alt="images/en/config_variablen.png" />
 <figcaption>The variable table with controller, address, type, colour and formula.</figcaption>
 </figure>
 
@@ -206,6 +206,11 @@ Each row of the variable table describes one value of a controller:
 | Formula        | Calculated variables only: the formula (double-click opens the editor).                                                                                                                                                                                                                        |
 
 ## Searching and filtering variables
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen_filter.png" class="align-center" style="width:90.0%" alt="images/en/config_variablen_filter.png" />
+<figcaption>Search field and filters above the variable table.</figcaption>
+</figure>
 
 Above the variable table there are a **search field** and two choice lists (`Ctrl+F` jumps to the search field):
 
@@ -228,7 +233,7 @@ The choice list *Chart › Y axis* in the table and the tree are always in sync.
 ## Calculated variables (formulas)
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/formeleditor.png" class="align-center" style="width:90.0%" alt="images/formeleditor.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/formeleditor.png" class="align-center" style="width:90.0%" alt="images/en/formeleditor.png" />
 <figcaption>The editor for calculated variables.</figcaption>
 </figure>
 
@@ -275,7 +280,7 @@ Notes:
 ## Block read mode
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/blockeditor.png" class="align-center" style="width:90.0%" alt="images/blockeditor.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/blockeditor.png" class="align-center" style="width:90.0%" alt="images/en/blockeditor.png" />
 <figcaption>The block editor with block table and element tree (name and target per element).</figcaption>
 </figure>
 
@@ -326,7 +331,7 @@ Notes:
 ## Selecting variables from the controller
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/symbolbaum.png" class="align-center" style="width:90.0%" alt="images/symbolbaum.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/symbolbaum.png" class="align-center" style="width:90.0%" alt="images/en/symbolbaum.png" />
 <figcaption>Example: tag list of a ControlLogix (driver <code>clx</code>); tags already created are ticked.</figcaption>
 </figure>
 

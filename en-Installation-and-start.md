@@ -72,7 +72,7 @@ The PC firewall must allow the connections on the ports mentioned.
 When the logger and the configuration program start, the **start screen** appears:
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/startbild.png" class="align-center" style="width:80.0%" alt="images/startbild.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/startbild.png" class="align-center" style="width:80.0%" alt="images/en/startbild.png" />
 <figcaption>Start screen of the configuration program: choose or create a configuration.</figcaption>
 </figure>
 

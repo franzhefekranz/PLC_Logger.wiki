@@ -1,5 +1,10 @@
 # IO check (commissioning)
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_fenster.png" class="align-center" style="width:95.0%" alt="images/en/iocheck_fenster.png" />
+<figcaption>The IO check window: signal list with live values and status, on the right “What has moved?”.</figcaption>
+</figure>
+
 The IO check helps to test all inputs and outputs of a plant during commissioning: every signal of the IO list is shown live and checked off; what has just moved is shown at the top, and swapped signals are noticed immediately. The IO check reads from the controllers of the configuration itself – no recording needs to be running.
 
 Opening: in the logger **Analysis › IO check …**, standalone with `PLCLogger.exe --iocheck` (start menu *PLC IO-Check*; AppImage: `--iocheck`), optionally with a configuration or a saved test progress (`*.iocheck.json`). **▶ Start reading** (F5) connects to the controllers; with **Demo** the signals are simulated (to try it out without a controller).
@@ -50,6 +55,11 @@ The **selected signal** in the list or matrix is regarded as *expected*. If anot
 
 ## Checking analog values
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_analog.png" class="align-center" style="width:90.0%" alt="images/en/iocheck_analog.png" />
+<figcaption>Analog value with wire break test and optional test points.</figcaption>
+</figure>
+
 If an analog signal is selected, the **Analog value** box shows the scaled value, the raw value and fault values. The measuring range (raw value at 0 and 100 %, engineering range, unit) can be adjusted there.
 
 - **Wire break test** (analog inputs, the usual way): open the wiring of the signal (loosen the terminal) – the module reports a fault value, step 1 is checked – and close it again – the value is valid again, step 2 is checked. Then confirm the signal with **✓ OK** or automatically with *Check off signals automatically*. If a different analog input than the selected one is interrupted, the swap warning appears. An interruption is a fault value (Siemens: above 32511, e.g. 32767; below −4864 with 4 … 20 mA, e.g. at 0 mA; −32768) or, with other raw ranges, a value more than 17.6 % outside. With 0 … 10 V and 0 … 20 mA an interruption cannot be distinguished from the value 0 – then check off by hand or use the test points.
@@ -58,11 +68,21 @@ If an analog signal is selected, the **Analog value** box shows the scaled value
 
 ## Matrix and scanning ranges
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_matrix.png" class="align-center" style="width:90.0%" alt="images/en/iocheck_matrix.png" />
+<figcaption>Matrix: inputs/outputs as LEDs, checked ones green with tick.</figcaption>
+</figure>
+
 The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses by byte (row) and bit (column 0 … 7), separated into inputs, outputs and memory; other addresses in sequence.
 
 - LED green = input 1, orange = output 1, grey = 0, red = not readable.
 - Background green with ✓ = checked, red with ✗ = fault, grey with – = skipped. A blue dot means: 0→1 seen, but not yet 1→0 again. A yellow frame marks a change that has just happened, a blue frame the selected signal.
 - Click selects the signal (also in the list), double-click switches OK on/off, right-click opens the status selection; the tooltip shows symbol, comment, device tag and status.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_scan.png" class="align-center" style="width:60.0%" alt="images/en/iocheck_scan.png" />
+<figcaption>Scanning ranges without an IO list.</figcaption>
+</figure>
 
 **Scan ranges …** reads contiguous bits also without an IO list, e.g. start address `E0.0` (I0.0) and 256 bits (= E0.0 … E31.7) or `A0.0` (Q0.0) and 64 bits – useful if there is no list yet. Addresses in the notation of the driver of the selected controller; signals that are in the IO list keep their symbol and status. For `s7` neighbouring addresses are read with one request per range.
 
@@ -72,15 +92,31 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 
 ## Checking on a smartphone or tablet
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil.png" class="align-center" style="width:45.0%" alt="images/en/iocheck_mobil.png" />
+<figcaption>IO check on a smartphone: signal selected, status buttons at the bottom.</figcaption>
+</figure>
+
 The technician at the machine sees live what arrives and checks off right there; several devices can test at the same time. **📱 Mobile …** in the toolbar shows the address (e.g. `https://192.168.0.20:8080/io`) and copies it to the clipboard. If the web server is already running in the logger, it is used (link *IO-Check* at the top of the chart page); otherwise the IO check starts its own one with the settings of the configuration (tab *Web server & headless*: port, HTTPS, users, access code; if the port is in use, the next free one).
 
 - Tabs **List** (search, filter by group and status), **Matrix** (LEDs as on the PC) and **Moved** (latest changes). Tapping selects a signal; at the bottom the value, **✓ OK**, **✗ Fault** (with remark), **Skipped**, **Back**, the remark field and for analog inputs the wire break test and the test points appear (automatic take-over as on the PC while the signal is selected on the device).
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil_matrix.png" class="align-center" style="width:45.0%" alt="images/en/iocheck_mobil_matrix.png" />
+<figcaption>Matrix and swap warning on the smartphone.</figcaption>
+</figure>
+
 - The selected signal is *expected* on this device: if another digital input changes, the warning “Swapped?” appears and the device vibrates.
 - The **checker** is the **login name** in the web server (create users in the configuration program, see [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login)); it appears in the list, the result and the protocol. Without login “Web (Zugriffscode)” or “Web (IP address)” is entered – then anybody in the network can change the status, so create users.
 - **PDF** at the top right opens the acceptance protocol on the device.
 - The IO check window on the PC takes over and saves the changes; it must stay open for this.
 
 ## Acceptance protocol (PDF)
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_protokoll.png" class="align-center" style="width:70.0%" alt="images/en/iocheck_protokoll.png" />
+<figcaption>First page of an acceptance protocol.</figcaption>
+</figure>
 
 **Protocol (PDF) …** creates the acceptance protocol and opens it:
 

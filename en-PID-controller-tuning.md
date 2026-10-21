@@ -7,7 +7,7 @@ If a chart shows a control loop – **setpoint**, **process value** and **contro
 Select the chart in the assignment tree and tick **PID controller tuning** under *Properties of the selection*. In the window **Settings …** you define:
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_einstellen.png" class="align-center" alt="images/pid_einstellen.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_einstellen.png" class="align-center" alt="images/en/pid_einstellen.png" />
 <figcaption>Assign setpoint, process value and controller output of the chart.</figcaption>
 </figure>
 
@@ -35,7 +35,7 @@ The range should begin with a steady process and contain no large disturbances.
 Menu **Analysis → PID tuning: \<chart\> …** or right-click into the chart → **Tune PID controller …**.
 
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_optimierung.png" class="align-center" style="width:95.0%" alt="images/pid_optimierung.png" />
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_optimierung.png" class="align-center" style="width:95.0%" alt="images/en/pid_optimierung.png" />
 <figcaption>Left model and parameters, right measurement/model, controller output and simulated setpoint step.</figcaption>
 </figure>
 
