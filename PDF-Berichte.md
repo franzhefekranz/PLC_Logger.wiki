@@ -15,4 +15,4 @@ Die PDF-Dateien entstehen ohne Zusatzprogramm (Standardschrift Helvetica, Vektor
 
 ---
 
-← [Analyse: XY-Diagramm und Frequenzanalyse](Analyse-XY-Diagramm-und-Frequenzanalyse) · [Sprache umschalten und übersetzen](Sprache-umschalten-und-übersetzen) →
+← [Analyse: XY-Diagramm und Frequenzanalyse](Analyse-XY-Diagramm-und-Frequenzanalyse) · [IO-Check (Inbetriebnahme)](IO-Check-Inbetriebnahme) →

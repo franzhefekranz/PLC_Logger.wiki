@@ -43,4 +43,4 @@ For developers: texts in the program are written as `tr("…")` or `tr("… {0} 
 
 ---
 
-← [PDF reports](en-PDF-reports) · [CSV files](en-CSV-files) →
+← [IO check (commissioning)](en-IO-check-commissioning) · [CSV files](en-CSV-files) →

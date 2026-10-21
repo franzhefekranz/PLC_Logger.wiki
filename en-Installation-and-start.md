@@ -42,6 +42,7 @@ Without a file name, the **last used** configuration file is opened (default: `p
 | `--headless`                        | Start without user interface, record only (overrides the configuration).             |
 | `--gui`                             | Open the user interface even if the configuration asks for *headless*.               |
 | `--demo`                            | Simulated values instead of a PLC connection (see [Demo mode](en-Demo-mode)).         |
+| `--iocheck`                         | Open only the [IO check](en-IO-check-commissioning) (commissioning: check the signal list).          |
 
 The logger can open the configuration program itself (**Config editor** in the toolbar), and the configuration program can start the logger (**File › Start logger with this configuration**).
 

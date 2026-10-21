@@ -42,6 +42,7 @@ Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (St
 | `--headless`                            | Ohne Oberfläche starten, nur aufzeichnen (überstimmt die Konfiguration).                            |
 | `--gui`                                 | Oberfläche öffnen, auch wenn die Konfiguration *Headless* verlangt.                                 |
 | `--demo`                                | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](Demo-Modus)).                            |
+| `--iocheck`                             | Nur den [IO-Check](IO-Check-Inbetriebnahme) öffnen (Inbetriebnahme: Signalliste prüfen).                          |
 
 Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger starten (**Datei › Logger mit dieser Konfiguration starten**).
 

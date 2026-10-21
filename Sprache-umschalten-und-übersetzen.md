@@ -43,4 +43,4 @@ Für Entwickler: Texte im Programm stehen als `tr("…")` bzw. `tr("… {0} …"
 
 ---
 
-← [PDF-Berichte](PDF-Berichte) · [CSV-Dateien](CSV-Dateien) →
+← [IO-Check (Inbetriebnahme)](IO-Check-Inbetriebnahme) · [CSV-Dateien](CSV-Dateien) →

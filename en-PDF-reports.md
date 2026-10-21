@@ -15,4 +15,4 @@ The PDF files are created without additional programs (standard font Helvetica, 
 
 ---
 
-← [Analysis: XY chart and frequency analysis](en-Analysis-XY-chart-and-frequency-analysis) · [Switching and translating the language](en-Switching-and-translating-the-language) →
+← [Analysis: XY chart and frequency analysis](en-Analysis-XY-chart-and-frequency-analysis) · [IO check (commissioning)](en-IO-check-commissioning) →
