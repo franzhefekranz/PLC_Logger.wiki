@@ -256,7 +256,7 @@ Connection parameters
 
 <figure>
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ads_auswahl.png" class="align-center" style="width:90.0%" alt="images/en/ads_auswahl.png" />
-<figcaption>Symbol table of a TwinCAT controller in the selection dialog.</figcaption>
+<figcaption>Connection settings of the ads driver (AMS Net ID, ports, advanced).</figcaption>
 </figure>
 
 **Selection dialog “Choose from TwinCAT…”:** reads the symbol table of the controller and shows it as a tree (`MAIN` › `Pumpe` › `fDruck`) with type and comment; filter field, tick variables, take over arrays of numbers as block by double-click.

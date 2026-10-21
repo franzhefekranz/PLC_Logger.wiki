@@ -288,7 +288,7 @@ Verbindungsparameter
 
 <figure>
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ads_auswahl.png" class="align-center" style="width:90.0%" alt="images/ads_auswahl.png" />
-<figcaption>Symboltabelle einer TwinCAT-Steuerung im Auswahldialog.</figcaption>
+<figcaption>Verbindungseinstellungen des Treibers ads (AMS-Net-ID, Ports, Erweitert).</figcaption>
 </figure>
 
 **Auswahldialog „Aus TwinCAT wählen…“:** liest die Symboltabelle der Steuerung und zeigt sie als Baum (`MAIN` › `Pumpe` › `fDruck`) mit Typ und Kommentar; Filterfeld, Variablen anhaken, Arrays aus Zahlen per Doppelklick als Block übernehmen.
