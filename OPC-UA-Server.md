@@ -10,6 +10,11 @@ Der Logger kann seine Werte selbst als **OPC-UA-Server** bereitstellen – für 
 - **Sicherheit** – eine oder mehrere Stufen: *Keine*, *Basic256Sha256* (Signieren bzw. Signieren und verschlüsseln), *Aes128Sha256RsaOaep*, *Aes256Sha256RsaPss*. Für die verschlüsselten Endpunkte erzeugt der Logger beim ersten Start ein selbstsigniertes Zertifikat (Ordner `opcua` im Datenordner, `server_cert.der`); im Client muss es ggf. als vertrauenswürdig angenommen werden. Eigenes Zertifikat: Dateien eintragen.
 - **Zugriff** – *Anonym* und/oder *Anmeldung mit den Benutzern des Webservers* (dieselben Namen und Passwörter wie unter [HTTPS und Anmeldung](#https-und-anmeldung)). Für eine Anmeldung sollte ein verschlüsselter Endpunkt eingeschaltet sein, sonst geht das Passwort im Klartext über das Netz.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/opcua_server.png" class="align-center" style="width:55.0%" alt="images/opcua_server.png" />
+<figcaption>Dialog OPC-UA-Server: Endpunkt, Sicherheitsstufen und Zugriff.</figcaption>
+</figure>
+
 **Adressraum** (Namensraum `urn:plc-datenlogger`):
 
 ``` text

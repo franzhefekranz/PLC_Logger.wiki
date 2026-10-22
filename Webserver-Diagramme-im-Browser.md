@@ -16,6 +16,11 @@ Mit der Option **Webserver starten** (Reiter *Webserver & Headless*) stellt der 
 - **Vollbild:** Der Knopf rechts über einem Diagramm (oder ein Doppelklick ins Diagramm) vergrößert es auf das ganze Fenster; die Kopfzeile mit Zeitfenster, **◀ ▶**, *Live* und *Pause* bleibt sichtbar und bedienbar. Wo der Browser es erlaubt, wird zusätzlich auf echtes Vollbild (ohne Adressleiste) umgeschaltet. Zurück zur normalen Darstellung: derselbe Knopf, Doppelklick, `Esc` oder die Zurück-Taste bzw. -Geste des Browsers. Im Vollbild werden mehr Punkte geladen (passend zur Breite).
 - **Chart.js:** Die Bibliothek wird aus `web_static/chart.umd.js` ausgeliefert (die Installationsdatei enthält sie). Fehlt die Datei, lädt der Browser sie ersatzweise aus dem Internet (jsdelivr); im geschlossenen Netzwerk daher die Datei `chart.umd.js` (Chart.js 4) manuell in den Ordner `web_static` legen.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/webserver_qr.png" class="align-center" style="width:70.0%" alt="images/webserver_qr.png" />
+<figcaption>Datei › Webserver-Adresse …: Adresse mit QR-Code zum Scannen.</figcaption>
+</figure>
+
 Der Server überträgt nur die sichtbaren Daten, auf die Bildschirmbreite reduziert (Minimum und Maximum je Abschnitt bleiben erhalten), und komprimiert sie.
 
 ## HTTPS und Anmeldung

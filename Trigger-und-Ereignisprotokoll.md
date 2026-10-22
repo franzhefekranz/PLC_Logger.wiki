@@ -60,6 +60,11 @@ Rechts in der Statusleiste zeigt der Knopf **🔔** die Zahl der offenen (nicht 
 - **Im Diagramm zeigen** (Knopf oder Rechtsklick auf eine Zeile, nur im Logger): Der Logger wechselt in den Offline-Modus und zeigt den Zeitraum um das Ereignis, **Lineal 1** auf dem Beginn (Kommt), **Lineal 2** auf dem Ende (Geht). Liegen die Werte nicht mehr im Speicher, lädt er die passende CSV-Datei aus dem CSV-Ordner bzw. dem Archiv.
 - **Ordner öffnen** zeigt die Ereignisdatei im Explorer.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_diagramm.png" class="align-center" style="width:95.0%" alt="images/ereignis_diagramm.png" />
+<figcaption>Nach „Im Diagramm zeigen“: Zeitraum um das Ereignis, Lineal 1 auf Kommt, Lineal 2 auf Geht.</figcaption>
+</figure>
+
 Der Viewer lässt sich auch **allein** starten – etwa neben einem Headless-Logger oder an einem anderen Rechner mit Zugriff auf die Datei (Netzlaufwerk):
 
 ``` text
@@ -73,6 +78,11 @@ Die installierte Version hat dafür im Startmenü die Verknüpfung *PLC Ereignis
 ## Benachrichtigungen
 
 Kommt ein Ereignis, kann der Logger es sofort weitermelden – per **E-Mail**, in einen **Microsoft-Teams**- oder **Slack**-Kanal, an einen beliebigen **Webhook** (JSON), als **Push-Nachricht aufs Handy** mit der App *ntfy* oder über **Telegram**. Einstellen im Konfigurationsprogramm, Reiter *Trigger & Ereignisse*, **Benachrichtigungen …**; daneben steht, ob und wohin gemeldet wird.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/benachrichtigungen.png" class="align-center" style="width:60.0%" alt="images/benachrichtigungen.png" />
+<figcaption>Benachrichtigungen: oben wann gemeldet wird, darunter je Kanal ein Reiter.</figcaption>
+</figure>
 
 **Wann gemeldet wird:**
 

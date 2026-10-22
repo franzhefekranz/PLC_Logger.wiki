@@ -60,6 +60,11 @@ On the right of the status bar the button **🔔** shows the number of open (not
 - **Show in chart** (button or right-click on a row, only in the logger): the logger switches to offline mode and shows the time range around the event, **ruler 1** on the start (coming), **ruler 2** on the end (going). If the values are no longer in memory, it loads the matching CSV file from the CSV folder or the archive.
 - **Open folder** shows the event file in the file manager.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_diagramm.png" class="align-center" style="width:95.0%" alt="images/en/ereignis_diagramm.png" />
+<figcaption>After “Show in chart”: time range around the event, ruler 1 on coming, ruler 2 on going.</figcaption>
+</figure>
+
 The viewer can also be started **on its own** – e.g. next to a headless logger or on another computer with access to the file (network drive):
 
 ``` text
@@ -73,6 +78,11 @@ The installed version has the shortcut *PLC Ereignisprotokoll* in the start menu
 ## Notifications
 
 When an event comes, the logger can pass it on immediately – by **e-mail**, into a **Microsoft Teams** or **Slack** channel, to any **webhook** (JSON), as a **push message to the phone** with the app *ntfy* or via **Telegram**. Set it up in the configuration program, tab *Triggers & events*, **Notifications …**; next to it you see whether and where notifications go.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/benachrichtigungen.png" class="align-center" style="width:60.0%" alt="images/en/benachrichtigungen.png" />
+<figcaption>Notifications: at the top when to notify, below one tab per channel.</figcaption>
+</figure>
 
 **When to notify:**
 

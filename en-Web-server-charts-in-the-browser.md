@@ -16,6 +16,11 @@ With the option **Start web server** (tab *Web server & headless*) the logger pr
 - **Full screen:** The button at the top right of a chart (or a double-click into the chart) enlarges it to the whole window; the header with time window, **◀ ▶**, *Live* and *Pause* stays visible and usable. Where the browser allows it, it also switches to real full screen (without address bar). Back to the normal display: the same button, double-click, `Esc` or the browser's back button or gesture. In full screen more points are loaded (to match the width).
 - **Chart.js:** The library is served from `web_static/chart.umd.js` (the installer contains it). If the file is missing, the browser loads it from the internet instead (jsdelivr); in a closed network put the file `chart.umd.js` (Chart.js 4) into the folder `web_static` manually.
 
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/webserver_qr.png" class="align-center" style="width:70.0%" alt="images/en/webserver_qr.png" />
+<figcaption>File › Web server address …: address with QR code for scanning.</figcaption>
+</figure>
+
 The server transfers only the visible data, reduced to the screen width (minimum and maximum per section are kept), and compresses it.
 
 ## HTTPS and login
