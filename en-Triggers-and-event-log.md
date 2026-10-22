@@ -57,7 +57,7 @@ On the right of the status bar the button **🔔** shows the number of open (not
 - Filters: **open only**, priority, search field (trigger or message).
 - **Acknowledge selected** (or double-click a row) acknowledges the selected events, **Acknowledge all** all open ones.
 - The display updates itself as soon as new events arrive (F5 = immediately).
-- **Show in chart** (button or right-click on a row, only in the logger): the logger switches to offline mode and shows the time range around the event, **ruler 1** on the start (coming), **ruler 2** on the end (going). If the values are no longer in memory, it loads the matching CSV file from the CSV folder or the archive.
+- **Show in chart** (button or right-click on a row, only in the logger): the logger switches to offline mode and shows the time range around the event, **ruler 1** on the start (coming), **ruler 2** on the end (going). If the values are no longer in memory, it loads them from the database of the configuration (if one is set; 10 minutes before and after the event), otherwise the matching CSV file from the CSV folder or the archive.
 - **Open folder** shows the event file in the file manager.
 
 <figure>

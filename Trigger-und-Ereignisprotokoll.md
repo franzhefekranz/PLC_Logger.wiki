@@ -57,7 +57,7 @@ Rechts in der Statusleiste zeigt der Knopf **🔔** die Zahl der offenen (nicht 
 - Filter: **nur offene**, Priorität, Suchfeld (Trigger oder Meldung).
 - **Markierte quittieren** (oder Doppelklick auf eine Zeile) quittiert die ausgewählten Ereignisse, **Alle quittieren** alle offenen.
 - Die Anzeige aktualisiert sich selbst, sobald neue Ereignisse kommen (F5 = sofort).
-- **Im Diagramm zeigen** (Knopf oder Rechtsklick auf eine Zeile, nur im Logger): Der Logger wechselt in den Offline-Modus und zeigt den Zeitraum um das Ereignis, **Lineal 1** auf dem Beginn (Kommt), **Lineal 2** auf dem Ende (Geht). Liegen die Werte nicht mehr im Speicher, lädt er die passende CSV-Datei aus dem CSV-Ordner bzw. dem Archiv.
+- **Im Diagramm zeigen** (Knopf oder Rechtsklick auf eine Zeile, nur im Logger): Der Logger wechselt in den Offline-Modus und zeigt den Zeitraum um das Ereignis, **Lineal 1** auf dem Beginn (Kommt), **Lineal 2** auf dem Ende (Geht). Liegen die Werte nicht mehr im Speicher, lädt er sie aus der Datenbank der Konfiguration (falls eine eingestellt ist; 10 Minuten vor und nach dem Ereignis), sonst die passende CSV-Datei aus dem CSV-Ordner bzw. dem Archiv.
 - **Ordner öffnen** zeigt die Ereignisdatei im Explorer.
 
 <figure>

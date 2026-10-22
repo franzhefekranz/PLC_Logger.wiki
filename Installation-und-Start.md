@@ -44,7 +44,7 @@ Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (St
 | `--demo`                                | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](Demo-Modus)).                            |
 | `--iocheck`                             | Nur den [IO-Check](IO-Check-Inbetriebnahme) öffnen (Inbetriebnahme: Signalliste prüfen).                          |
 
-Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger starten (**Datei › Logger mit dieser Konfiguration starten**).
+Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger bzw. den IO-Check starten (**Datei › Logger mit dieser Konfiguration starten**, **Datei › IO-Check mit dieser Konfiguration starten**). Der IO-Check hat außerdem ein eigenes Startprogramm: `python src/plc_iocheck_start.py` (installiert: `PLCIOCheck.exe`).
 
 ## Vorbereitung der Steuerungen
 

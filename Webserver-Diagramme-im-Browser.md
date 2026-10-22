@@ -11,6 +11,8 @@ Mit der Option **Webserver starten** (Reiter *Webserver & Headless*) stellt der 
 - **Zugriffscode:** Ist im Reiter ein Code eingetragen, wird die Seite mit `http://…:8080/?token=CODE` aufgerufen. Ohne Code und ohne Anmeldung kann jeder im Netzwerk zusehen; die Seite ist nur lesend, es gibt keine Steuerfunktion.
 - **HTTPS und Anmeldung:** siehe unten.
 - **Prozessbild:** Kacheln mit Werten, Zeigern und Lampen unter `/prozess`, siehe [Prozessbild](#prozessbild).
+- **Logos:** Kundenlogo und Logo der Konfiguration (Reiter *Anzeige*) stehen in der Kopfzeile der Seiten (Diagramme, Prozessbild, Anmeldung); leere Felder = kein Logo.
+- **Sprache:** Die Seiten (Diagramme, Anmeldung, Prozessbild, IO-Check) erscheinen in der Sprache, die im Programm eingestellt ist (Menü *Sprache*), z. B. Englisch.
 - **Darstellung:** Die Seite zeigt je Seite (Tab) die Diagramme mit Chart.js, mit mehreren Y-Achsen, BOOL-Signalen als Treppenlinie und Status-LEDs der Steuerungen. Die Anzeige passt sich der Bildschirmgröße an.
 - **Bedienung:** *Live* zeigt das letzte Zeitfenster; mit **◀ ▶** blättert man in der Zeit zurück (Verlauf), **Pause** hält die Anzeige an. Antippen eines Legendeneintrags hebt eine Kurve hervor, langes Drücken oder Doppelklick blendet sie aus.
 - **Vollbild:** Der Knopf rechts über einem Diagramm (oder ein Doppelklick ins Diagramm) vergrößert es auf das ganze Fenster; die Kopfzeile mit Zeitfenster, **◀ ▶**, *Live* und *Pause* bleibt sichtbar und bedienbar. Wo der Browser es erlaubt, wird zusätzlich auf echtes Vollbild (ohne Adressleiste) umgeschaltet. Zurück zur normalen Darstellung: derselbe Knopf, Doppelklick, `Esc` oder die Zurück-Taste bzw. -Geste des Browsers. Im Vollbild werden mehr Punkte geladen (passend zur Breite).

@@ -64,17 +64,18 @@ In the logger, each controller is read by **its own thread**. The interval appli
 <figcaption>Tab “Recording”.</figcaption>
 </figure>
 
-| Field                           | Meaning                                                                                                                                                                                                       |
-|---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Write CSV file                  | Switches the CSV file on or off (e.g. off if recording only to a database; see [Database recording](en-Database-recording)).                                                                                             |
-| CSV folder                      | Target folder for the log files. A relative path refers to the program folder.                                                                                                                                |
-| CSV name                        | Name of the recording. It is the prefix of the file names and the name of the archive subfolder (default: `log`). The characters `\ / : * ? " < > |` are not allowed.                                         |
-| Max. records per file           | Upper limit for the number of records (rows) per CSV file. `0` = unlimited. When the number is reached, the file is zipped and archived (see [Limiting the file size and archiving](en-CSV-files#limiting-the-file-size-and-archiving)).            |
-| Archive folder                  | Base folder of the archive (default: `archiv`). A relative path refers to the program folder.                                                                                                                 |
-| Archive when closing            | If ticked (default), the current, not yet full CSV file is also zipped and archived when the logger is closed.                                                                                                |
-| Recording                       | *Continuous* (default) or *By trigger with pre- and post-trigger time*: then data is only saved while the start condition is met (see [Recording by trigger (pre- and post-trigger)](en-Recording-by-trigger-pre--and-post-trigger)). |
-| Start condition                 | Condition as for triggers, e.g. `{Druck} > 5 or {Störung} == 1`; **…** opens the formula editor.                                                                                                              |
-| Pre-trigger, post-trigger, max. | Seconds before the trigger (ring buffer), after the end of the condition, and the maximum duration of a capture (*unlimited* = 0).                                                                            |
+| Field                           | Meaning                                                                                                                                                                                                                                                                                                        |
+|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Write CSV file                  | Switches the CSV file on or off (e.g. off if recording only to a database; see [Database recording](en-Database-recording)).                                                                                                                                                                                              |
+| CSV folder                      | Target folder for the log files. A relative path refers to the program folder.                                                                                                                                                                                                                                 |
+| CSV name                        | Name of the recording. It is the prefix of the file names and the name of the archive subfolder (default: `log`). The characters `\ / : * ? " < > |` are not allowed.                                                                                                                                          |
+| Max. records per file           | Upper limit for the number of records (rows) per CSV file. `0` = unlimited. When the number is reached, the file is zipped and archived (see [Limiting the file size and archiving](en-CSV-files#limiting-the-file-size-and-archiving)).                                                                                                             |
+| Archive folder                  | Base folder of the archive (default: `archiv`). A relative path refers to the program folder.                                                                                                                                                                                                                  |
+| Archive when closing            | If ticked (default), the current, not yet full CSV file is also zipped and archived when the logger is closed.                                                                                                                                                                                                 |
+| Delete after, Use at most       | Clean-up of old recordings of this logger (CSV files and archive ZIPs): files whose last change is more than *n days* ago are deleted; if all together take up more than *n MB*, the oldest are deleted until the limit is met. *never*/ *unlimited* (0) = off. See [Cleaning up old recordings](en-CSV-files#cleaning-up-old-recordings). |
+| Recording                       | *Continuous* (default) or *By trigger with pre- and post-trigger time*: then data is only saved while the start condition is met (see [Recording by trigger (pre- and post-trigger)](en-Recording-by-trigger-pre--and-post-trigger)).                                                                                                  |
+| Start condition                 | Condition as for triggers, e.g. `{Druck} > 5 or {Störung} == 1`; **…** opens the formula editor.                                                                                                                                                                                                               |
+| Pre-trigger, post-trigger, max. | Seconds before the trigger (ring buffer), after the end of the condition, and the maximum duration of a capture (*unlimited* = 0).                                                                                                                                                                             |
 
 **Tab “Display”**
 
@@ -83,15 +84,17 @@ In the logger, each controller is read by **its own thread**. The interval appli
 <figcaption>Tab “Display”.</figcaption>
 </figure>
 
-| Field                        | Meaning                                                                                                                                                                                                                                       |
-|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Display window (online)      | Width of the visible time window in online mode, in seconds.                                                                                                                                                                                  |
-| Default page layout          | Layout at start: *Stacked*, *Side by side* or *Tabs*.                                                                                                                                                                                         |
-| Charts on one page           | *Automatic* (like the default layout), *Stacked*, *Side by side* or *Grid*.                                                                                                                                                                   |
-| Grid columns                 | Number of columns for *Grid*; *automatic* derives it from the number of charts.                                                                                                                                                               |
-| Show bars for current values | Switches the narrow bars next to the charts on by default.                                                                                                                                                                                    |
-| Logo (top right)             | Image file (PNG, SVG, JPG) shown in the logger at the top right of the menu bar (scaled to 28 pixels height). A relative path refers to the program folder. Without an entry the supplied `logo.png` is shown (if missing, a default symbol). |
-| Program icon                 | Icon for windows and taskbar (PNG, ICO or SVG). Without an entry the supplied `app.ico` is used, otherwise the logo or the default symbol.                                                                                                    |
+| Field                        | Meaning                                                                                                                                                                                                                                                                                                                                                             |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Display window (online)      | Width of the visible time window in online mode, in seconds.                                                                                                                                                                                                                                                                                                        |
+| Default page layout          | Layout at start: *Stacked*, *Side by side* or *Tabs*.                                                                                                                                                                                                                                                                                                               |
+| Charts on one page           | *Automatic* (like the default layout), *Stacked*, *Side by side* or *Grid*.                                                                                                                                                                                                                                                                                         |
+| Grid columns                 | Number of columns for *Grid*; *automatic* derives it from the number of charts.                                                                                                                                                                                                                                                                                     |
+| Show bars for current values | Switches the narrow bars next to the charts on by default.                                                                                                                                                                                                                                                                                                          |
+| Bar width                    | Width of a bar in pixels (4 … 40, default 14).                                                                                                                                                                                                                                                                                                                      |
+| Logo                         | Image file, e.g. the company logo. It appears in the logger at the top right of the menu bar (28 pixels high), on the web pages (charts, process view, login) and in the header of PDF reports and IO check protocols. PNG and JPG work everywhere, SVG only in the logger and on the web pages. A relative path refers to the program folder. **Empty = no logo.** |
+| Customer logo                | Second logo (e.g. of the customer or plant), shown in the same places to the left of the logo, in the PDF at the top left. Empty = no customer logo.                                                                                                                                                                                                                |
+| Program icon                 | Icon for windows and taskbar (PNG, ICO or SVG). Without an entry the supplied `app.ico` is used, otherwise the logo or the default symbol.                                                                                                                                                                                                                          |
 
 **Tab “Database”**
 
@@ -315,7 +318,7 @@ Many values of the same kind that lie one after another in the controller are re
 
 Example (`clx`): array tag `Messwerte` (`REAL[100]`), first index 10, count 20 reads `Messwerte[10]` to `Messwerte[29]` with one request and creates the variables `Block[0]` to `Block[19]`. Example (`s7`): start address `DB5.DBD0`, format `REAL`, count 20 reads bytes 0 to 79 of DB 5.
 
-With `tia`, `clx`, `opcua` and `ads`, arrays can also be taken over as a block directly in the selection dialog (select the array, **Selected array as block…** or double-click).
+With `tia`, `clx`, `opcua`, `ads` and `s7` (from the DB source), arrays can also be taken over as a block directly in the selection dialog (select the array, **Selected array as block…** or **Array as block …**, or double-click).
 
 **Test selected block** reads the block once from the controller and shows the first values and the read time.
 
@@ -341,7 +344,7 @@ The button above the variable table has a different name depending on the driver
 |---------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | `tia`         | Select from variable list… | Variable list directly from the CPU (all data blocks, memory, inputs and outputs with structure and type, including optimized blocks).           |
 | `clx`         | Select from tag list…      | Tag list directly from the controller (pycomm3): controller and program tags, UDTs, arrays.                                                      |
-| `s7`          | Select from DB source…     | Exported DB sources from TIA Portal/STEP 7 (the PLC delivers no names via PUT/GET); comparison of the DB sizes with the PLC.                     |
+| `s7`          | Select from DB source…     | Exported DB sources from TIA Portal/STEP 7 (the PLC delivers no names via PUT/GET); comparison of the DB sizes with the PLC, arrays as block.    |
 | `opcua`       | Select from OPC UA server… | Address space of the server (folders, variables with data type, arrays as block).                                                                |
 | `ads`         | Choose from TwinCAT…       | Symbol table of the TwinCAT controller (tree by name parts, type, comment, arrays as block).                                                     |
 | other drivers | –                          | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix and S5 deliver no names; enter the addresses by hand as per program or device manual. |
@@ -351,7 +354,7 @@ General procedure:
 1.  **Load.** When opened for the first time, the list is loaded from the controller (`tia`, `clx`) or the DB sources are imported (`s7`, **Import DB source…**). Loaded lists are cached per controller in the folder `taglisten` of the data folder and are shown immediately the next time, even without a connection. The paths of the S7 DB sources are stored in the configuration.
 2.  **Search.** Structures and arrays can be expanded; the **filter** field searches by name.
 3.  **Select.** Tick readable values. Variables already created are ticked and greyed out. Types that cannot be recorded (e.g. `STRING`) are shown in grey.
-4.  **Arrays as block** (`tia`, `clx`, `opcua`, `ads`): select the array, **Selected array as block…**, set first index and count.
+4.  **Arrays as block** (`tia`, `clx`, `opcua`, `ads`, `s7`): select the array, **Selected array as block…** (`s7`: **Array as block …**) or double-click, set first index and count. With `s7` this applies to one-dimensional arrays of numbers or BOOL; the start address is calculated from the DB source.
 5.  **Take over.** Under *Create new variables in* choose the chart or Y axis and press **Take over selection**. Address and type come from the controller or source.
 6.  **Check.** Check the values read with **Test connection**.
 
@@ -372,6 +375,7 @@ The **File** menu of the configuration program contains:
 - **Save** (`Ctrl+S`) and **Save as…** (`Ctrl+Shift+S`) – write to the current or a new file (the extension is always `.json`). Before saving it is checked that controller and variable names are unique and not empty, the connection parameters and addresses are valid for the respective driver, the formulas are correct and, for fixed Y axes, *Y max* is greater than *Y min*.
 - **Convert INI file …** – convert older INI configurations once to JSON (see [Converting older INI files](#converting-older-ini-files)).
 - **Start logger with this configuration** (`Ctrl+R`) – saves and starts the logger with this file.
+- **Start IO check with this configuration** – saves and starts the [IO check](en-IO-check-commissioning) with the controllers of this file (separate program).
 
 The window title shows project name and file name. The last used file is remembered (file `plc_last.txt`); the logger and the configuration program open it again at the next start without parameters.
 
@@ -389,10 +393,10 @@ The logger reads the configuration at every **start**. Changes therefore only ta
 
 ## Importing and exporting variables
 
-The **Import/Export** button below the variable table exchanges the variable list with an **Excel** (`.xlsx`) or **CSV file** – useful for editing long lists in Excel or for taking over an address list of the controller.
+The **Import/Export** button below the variable table exchanges the variable list with an **Excel** (`.xlsx`) or **CSV file** – useful for editing long lists in Excel or for taking over an address list of the controller. **ODS files** (LibreOffice/OpenOffice Calc, `.ods`) can be read as well.
 
 - **Export variables (CSV/Excel) …** writes all variables of the table (without block elements, see [Block read mode](#block-read-mode)) with the columns `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` and `Formel`. The column names are always German, so files can be exchanged between languages.
-- **Import variables (CSV/Excel) …** reads such a file. The first row contains the column names; only `Name` is mandatory, order and case do not matter. CSV files may use semicolon, comma or tab as separator.
+- **Import variables (CSV/Excel/ODS) …** reads such a file. The first row contains the column names; only `Name` is mandatory, order and case do not matter. CSV files may use semicolon, comma or tab as separator.
 
 When importing:
 

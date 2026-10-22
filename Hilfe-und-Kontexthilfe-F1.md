@@ -3,7 +3,7 @@
 Logger und Konfigurationsprogramm haben ein Menü **Hilfe**:
 
 - **Bedienungsanleitung** öffnet diese Anleitung (PDF bzw. HTML) mit dem Standardprogramm des Systems. Ist die Oberfläche nicht auf Deutsch eingestellt, öffnet sich die englische Fassung (*User Manual*).
-- **Über PLC Datenlogger …** zeigt Version, Copyright, Lizenz, die Lizenzen der Drittkomponenten und die Versionen der verwendeten Bibliotheken.
+- **Über PLC Datenlogger …** zeigt Version, Copyright, Links auf taxis-instruments.de und den Quelltext auf GitHub, die Lizenz, die Lizenzen der Drittkomponenten und die Versionen der verwendeten Bibliotheken.
 
 **F1** öffnet die Anleitung im Browser direkt an der Stelle, die zum aktuellen Fenster passt – auch in Dialogen. Maßgeblich ist das Feld mit dem Eingabefokus:
 

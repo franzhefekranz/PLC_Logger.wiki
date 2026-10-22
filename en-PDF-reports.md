@@ -7,7 +7,7 @@
 
 A report summarizes a period on a few pages:
 
-- **Header:** project, period, data basis (number of measurement rows, first and last measurement).
+- **Header:** project, period, data basis (number of measurement rows, first and last measurement); above it the customer logo and logo from the configuration (tab *Display*), if entered.
 - **Statistics** per variable: minimum, maximum, mean, standard deviation, latest value and number of valid values; for BOOL variables the share of time with value 1 (on time) and the number of switch-on events.
 - **Trend** of every chart of the configuration with its Y axes; BOOL variables as traces below the chart (height = share of time with value 1). Peaks are preserved (minimum and maximum per time section).
 - **Events and notes** of the period from the event log.

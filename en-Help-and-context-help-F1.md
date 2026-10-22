@@ -3,7 +3,7 @@
 Logger and configuration program have a **Help** menu:
 
 - **User manual** opens this manual (PDF or HTML) with the default program of the system. If the user interface is set to German, the German manual is opened, otherwise the English one.
-- **About PLC Datenlogger …** shows version, copyright, licence, the licences of the third-party components and the versions of the libraries used.
+- **About PLC Datenlogger …** shows version, copyright, links to taxis-instruments.de and the source code on GitHub, the licence, the licences of the third-party components and the versions of the libraries used.
 
 **F1** opens the manual in the browser directly at the section that matches the current window – also in dialogs. The field with the input focus decides:
 

@@ -7,7 +7,14 @@
 
 The IO check helps to test all inputs and outputs of a plant during commissioning: every signal of the IO list is shown live and checked off; what has just moved is shown at the top, and swapped signals are noticed immediately. The IO check reads from the controllers of the configuration itself – no recording needs to be running.
 
-Opening: in the logger **Analysis › IO check …**, standalone with `PLCLogger.exe --iocheck` (start menu *PLC IO-Check*; AppImage: `--iocheck`), optionally with a configuration or a saved test progress (`*.iocheck.json`). **▶ Start reading** (F5) connects to the controllers; with **Demo** the signals are simulated (to try it out without a controller).
+Opening:
+
+- as a program of its own, `PLCIOCheck.exe` (start menu *PLC IO-Check*, optionally also on the desktop). The start screen lists the recently used test files (`*.iocheck.json`) and configurations; a configuration starts a new test file with its controllers, **Demo** starts with simulated values;
+- in the configuration program **File › Start IO check with this configuration**;
+- in the logger **Analysis › IO check …**;
+- Linux/AppImage or from the source code: `--iocheck` (`plc_logger.py --iocheck`), optionally with a configuration or a test file.
+
+**▶ Start reading** (F5) connects to the controllers; with **Demo** the signals are simulated (to try it out without a controller).
 
 <div class="note">
 
@@ -23,7 +30,7 @@ The IO check only reads. Outputs are switched as before with the engineering too
 
 ## Importing the IO list
 
-**Import IO list …** reads a CSV or Excel table, e.g. from EPLAN, the TIA Portal tag table (export to Excel) or an own list. The columns are recognized by their heading (case does not matter):
+**Import IO list …** reads a CSV, Excel or ODS table (LibreOffice), e.g. from EPLAN, the TIA Portal tag table (export to Excel) or an own list. The columns are recognized by their heading (case does not matter):
 
 | Field              | Recognized headings (selection)                                                                                                         |
 |--------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
@@ -37,7 +44,9 @@ The IO check only reads. Outputs are switched as before with the engineering too
 | Controller         | Controller, PLC, Steuerung – name of the controller in the configuration; empty = first                                                 |
 | Measuring range    | Range / Messbereich (e.g. `0 … 10 bar`, `4-20 mA`) or separate *Eng min/max*, *Unit*; raw values with *Raw min/max* (default 0 … 27648) |
 
-If type and data type are missing, they are derived from the address: `E0.0`/`%I0.0` = digital input, `A4.0`/`%Q4.0` = digital output, `EW256`/`%IW256`/`PEW256` = analog input, `AW`/`%QW` = analog output. For the driver `s7` `%` and `P` are removed, for `ads` the TwinCAT notation (`%IX0.1`) and for `tia` the symbol name (`IArea.<Name>`) is used. Rows without address (intermediate headings) and duplicate addresses are skipped. On a second import the list can be replaced or extended.
+If type and data type are missing, they are derived from the address: `E0.0`/`%I0.0` = digital input, `A4.0`/`%Q4.0` = digital output, `EW256`/`%IW256`/`PEW256` = analog input, `AW`/`%QW` = analog output. For the driver `s7` `%` and `P` are removed, for `ads` the TwinCAT notation (`%IX0.1`) and for `tia` the symbol name (`IArea.<Name>`) is used. Rows without address (intermediate headings) and duplicate addresses are skipped. On a second import the list can be replaced or extended. The message after the import names the recognized columns.
+
+**Own column headings:** **Columns …** lists per field the headings it is looked for in the list (several separated by commas; case, spaces and special characters do not matter). If a column is called e.g. “I/O” or “Plain text” in your own lists, enter it here once. **An empty field switches the column off:** it is neither imported nor shown in the signal list (e.g. device tag or controller if they do not exist). The address is required. **Default** restores the built-in names. The setting applies to all test files of this user.
 
 ## Signal list and test status
 
@@ -52,6 +61,8 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 On the right the latest changes are listed, the newest in large print at the top (time, signal, e.g. `0 → 1` or `4.98 → 7.51 bar`). This way a signal can be found without knowing its address: trigger it in the field and read which one arrived. Double-click on an entry selects the signal.
 
 The **selected signal** in the list or matrix is regarded as *expected*. If another digital input changes instead (and the expected one does not), a red warning “Swapped? Expected B12, got B13” appears with a beep; the entry is marked red.
+
+The button **What has moved?** in the toolbar hides and shows the side panel (more room for the signal list; the choice is remembered). The swap warning then appears in the status bar.
 
 ## Checking analog values
 
@@ -120,7 +131,7 @@ The technician at the machine sees live what arrives and checks off right there;
 
 **Protocol (PDF) …** creates the acceptance protocol and opens it:
 
-- Header: project, test progress file, controllers, test period and result (checked in %, OK, faults, skipped, open).
+- Header: project, test progress file, controllers, test period and result (checked in %, OK, faults, skipped, open); above it the customer logo and logo of the configuration.
 - **Summary** per signal type and per group, **checkers** with the number of checked signals (PC user or login name in the web server).
 - **Faults and open signals** – the remaining items.
 - **All signals** per group with address, symbol, comment, device tag, type, status, check time, checker and remark or test points of the analog values.

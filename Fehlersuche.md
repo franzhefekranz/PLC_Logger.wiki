@@ -153,7 +153,7 @@
 </tr>
 <tr class="odd">
 <td>Logo oder Icon erscheint nicht</td>
-<td>Pfad in der Konfiguration prüfen (relative Pfade gelten vom Programmordner). Ersatzweise PNG statt SVG verwenden.</td>
+<td>Pfad in der Konfiguration prüfen (relative Pfade gelten vom Programmordner). Ersatzweise PNG statt SVG verwenden (im PDF gehen nur PNG und JPG). Ein leeres Logo-Feld bedeutet „kein Logo“.</td>
 </tr>
 <tr class="even">
 <td>Installierte Version findet die Konfiguration nicht</td>

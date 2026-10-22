@@ -11,6 +11,8 @@ With the option **Start web server** (tab *Web server & headless*) the logger pr
 - **Access code:** If a code is entered in the tab, the page is opened with `http://…:8080/?token=CODE`. Without code and without login anybody in the network can watch; the page is read-only, there is no control function.
 - **HTTPS and login:** see below.
 - **Process view:** tiles with values, gauges and lamps under `/prozess`, see [Process view](#process-view).
+- **Logos:** customer logo and logo of the configuration (tab *Display*) appear in the header of the pages (charts, process view, login); empty fields = no logo.
+- **Language:** the pages (charts, login, process view, IO check) appear in the language set in the program (menu *Language*), e.g. English.
 - **Display:** The page shows the charts per page (tab) with Chart.js, with several Y axes, BOOL signals as step lines and status LEDs of the controllers. The display adapts to the screen size.
 - **Operation:** *Live* shows the latest time window; **◀ ▶** pages back in time (history), **Pause** stops the display. Tapping a legend entry highlights a curve, a long press or double-click hides it.
 - **Full screen:** The button at the top right of a chart (or a double-click into the chart) enlarges it to the whole window; the header with time window, **◀ ▶**, *Live* and *Pause* stays visible and usable. Where the browser allows it, it also switches to real full screen (without address bar). Back to the normal display: the same button, double-click, `Esc` or the browser's back button or gesture. In full screen more points are loaded (to match the width).

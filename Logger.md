@@ -210,7 +210,7 @@ Die Tabelle am rechten Rand listet alle Variablen, bei denen in der Konfiguratio
 
 ## Balken für Aktualwerte
 
-Neben jedem Diagramm zeigt je Variable ein schmaler Balken den aktuellen Wert. Die Skalierung entspricht der Y-Achse der Variable. Im Offline-Modus zeigen die Balken die Werte am Lineal 1. Fahren Sie mit der Maus über die Balken, um Namen und Werte als Tooltip zu sehen.
+Neben jedem Diagramm zeigt je Variable ein schmaler Balken den aktuellen Wert (Breite einstellbar: Konfiguration › Anzeige › *Balkenbreite*). Die Skalierung entspricht der Y-Achse der Variable. Im Offline-Modus zeigen die Balken die Werte am Lineal 1. Fahren Sie mit der Maus über die Balken, um Namen und Werte als Tooltip zu sehen.
 
 ## BOOL-Variablen
 

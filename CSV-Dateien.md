@@ -32,6 +32,27 @@ Hinweise:
 
 Faustformel für die Dateigröße: Datensätze je Datei = Dauer ÷ Abtastintervall. Bei 200 ms Intervall entstehen 5 Datensätze pro Sekunde, also 432 000 pro Tag; ein Limit von 100 000 Datensätzen entspricht dann rund 5,5 Stunden je Datei.
 
+## Alte Aufzeichnungen aufräumen
+
+Damit Platte bzw. Datenbank nicht volllaufen, löscht der Logger alte Aufzeichnungen auf Wunsch selbst – nach **Zeitraum** (*Löschen nach … Tagen*) und/oder nach **Speicherplatz** (*Höchstens belegen … MB*). Beide Grenzen sind voreingestellt aus (*nie* bzw. *unbegrenzt*).
+
+- **CSV und Archiv** (Reiter *Aufzeichnung*): betroffen sind nur die Dateien dieses Loggers – `<CSV-Name>_*.csv` im CSV-Ordner und die ZIP-Dateien unter `<Archiv-Ordner>/<CSV-Name>/`. Maßgeblich ist die letzte Änderung einer Datei (= Ende der Aufzeichnung darin). Die gerade beschriebene CSV-Datei wird nie gelöscht; leer gewordene Archivordner werden entfernt.
+- **Datenbank** (Reiter *Datenbank*): Werte älter als *n Tage* werden gelöscht – bei SQLite und MariaDB zeilenweise (in Portionen), bei TimescaleDB ganze Zeitabschnitte (`drop_chunks`), bei QuestDB ganze Tagespartitionen. Die Speicherplatz-Grenze gibt es nur für SQLite: Belegen die Werte mehr als *n MB*, wird jeweils der älteste Tag gelöscht. Die Datei wird dabei nicht kleiner, der frei gewordene Platz wird für neue Werte genutzt (verkleinern: `VACUUM` mit einem SQLite-Werkzeug). InfluxDB 3 und VictoriaMetrics verwalten die Aufbewahrungsdauer selbst (Einstellung am Server).
+
+Geprüft wird beim Start der Aufzeichnung und danach stündlich, auch im Headless-Betrieb. Was gelöscht wurde, steht in der Statuszeile bzw. im Log („\[Aufräumen\] …“).
+
+<div class="warning">
+
+<div class="title">
+
+Warning
+
+</div>
+
+Gelöschte Aufzeichnungen lassen sich nicht wiederherstellen. Grenzen so wählen, dass die Daten so lange erhalten bleiben, wie sie gebraucht werden (z. B. Aufbewahrungspflichten).
+
+</div>
+
 ## Format
 
 - Trennzeichen: Semikolon (`;`), Dezimaltrennzeichen: Punkt

@@ -1,6 +1,6 @@
 # Installationsdatei erstellen (Windows)
 
-Aus den Python-Dateien lassen sich zwei eigenständige Programme (`PLCLogger.exe` und `PLCKonfiguration.exe`) und eine Setup-Datei erzeugen. Dazu dienen:
+Aus den Python-Dateien lassen sich drei eigenständige Programme (`PLCLogger.exe`, `PLCKonfiguration.exe` und `PLCIOCheck.exe`) und eine Setup-Datei erzeugen. Dazu dienen:
 
 | Datei                | Aufgabe                                                                                                                                           |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -32,7 +32,7 @@ Das Skript legt eine virtuelle Umgebung `.venv` an, installiert die Pakete, erze
 **Hinweise:**
 
 - Die `.exe`-Dateien enthalten Python und alle Bibliotheken (die `plctag.dll` sowie die Bibliotheken aller eingebauten Treiber – python-snap7, s7commplus, pycomm3, cryptography – werden mitgenommen; fehlt `plctag.dll` neben `build.bat`, lädt das Skript sie einmalig aus dem GitHub-Release von libplctag); auf dem Zielrechner muss nichts installiert werden.
-- Der Logger startet die Konfiguration über **Konfig-Editor** in der Werkzeugleiste (`PLCKonfiguration.exe` im selben Ordner).
+- Der Logger startet die Konfiguration über **Konfig-Editor** in der Werkzeugleiste (`PLCKonfiguration.exe` im selben Ordner); `PLCIOCheck.exe` ist der IO-Check als eigenes Programm (Startmenü *PLC IO-Check*).
 - Schlägt der Build fehl, steht die Ursache in den Meldungen des Fensters (häufig: kein Internet für pip, Python nicht im PATH, Virenscanner sperrt `dist`). Mit `build.bat exe` bzw. `build.bat installer` lassen sich die Schritte getrennt wiederholen.
 
 ## Portable Version (ohne Installation)

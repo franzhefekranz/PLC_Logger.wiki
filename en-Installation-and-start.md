@@ -44,7 +44,7 @@ Without a file name, the **last used** configuration file is opened (default: `p
 | `--demo`                            | Simulated values instead of a PLC connection (see [Demo mode](en-Demo-mode)).         |
 | `--iocheck`                         | Open only the [IO check](en-IO-check-commissioning) (commissioning: check the signal list).          |
 
-The logger can open the configuration program itself (**Config editor** in the toolbar), and the configuration program can start the logger (**File › Start logger with this configuration**).
+The logger can open the configuration program itself (**Config editor** in the toolbar), and the configuration program can start the logger or the IO check (**File › Start logger with this configuration**, **File › Start IO check with this configuration**). The IO check also has a start program of its own: `python src/plc_iocheck_start.py` (installed: `PLCIOCheck.exe`).
 
 ## Preparing the controllers
 

@@ -211,7 +211,7 @@ The table on the right lists all variables for which *value display* is enabled 
 
 ## Bars for current values
 
-Next to each chart a narrow bar per variable shows the current value. The scaling corresponds to the variable's Y axis. In offline mode the bars show the values at ruler 1. Move the mouse over the bars to see names and values as tooltip.
+Next to each chart a narrow bar per variable shows the current value (width adjustable: configuration › Display › *Bar width*). The scaling corresponds to the variable's Y axis. In offline mode the bars show the values at ruler 1. Move the mouse over the bars to see names and values as tooltip.
 
 ## BOOL variables
 

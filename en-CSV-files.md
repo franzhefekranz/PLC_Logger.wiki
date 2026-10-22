@@ -32,6 +32,27 @@ Notes:
 
 Rule of thumb for the file size: records per file = duration ÷ sampling interval. At an interval of 200 ms there are 5 records per second, i.e. 432,000 per day; a limit of 100,000 records then corresponds to about 5.5 hours per file.
 
+## Cleaning up old recordings
+
+So that the disk or the database does not fill up, the logger can delete old recordings itself – by **period** (*Delete after … days*) and/or by **storage space** (*Use at most … MB*). Both limits are switched off by default (*never* or *unlimited*).
+
+- **CSV and archive** (tab *Recording*): only the files of this logger are affected – `<CSV name>_*.csv` in the CSV folder and the ZIP files under `<archive folder>/<CSV name>/`. The decisive time is the last change of a file (= end of the recording in it). The CSV file currently being written is never deleted; archive folders that became empty are removed.
+- **Database** (tab *Database*): values older than *n days* are deleted – row by row (in portions) for SQLite and MariaDB, whole chunks for TimescaleDB (`drop_chunks`), whole daily partitions for QuestDB. The storage limit exists for SQLite only: if the values take up more than *n MB*, the oldest day is deleted at a time. The file does not get smaller, the freed space is reused for new values (to shrink it: `VACUUM` with a SQLite tool). InfluxDB 3 and VictoriaMetrics manage the retention period themselves (setting on the server).
+
+The check runs when recording starts and then every hour, also in headless operation. What was deleted is shown in the status bar or the log (“\[Clean-up\] …”).
+
+<div class="warning">
+
+<div class="title">
+
+Warning
+
+</div>
+
+Deleted recordings cannot be restored. Choose the limits so that the data is kept as long as it is needed (e.g. retention obligations).
+
+</div>
+
 ## Format
 
 - Separator: semicolon (`;`), decimal separator: point

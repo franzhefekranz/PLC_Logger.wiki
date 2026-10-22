@@ -7,7 +7,14 @@
 
 Der IO-Check hilft bei der Inbetriebnahme, alle Ein- und Ausgänge einer Anlage zu prüfen: Jedes Signal der IO-Liste wird live angezeigt und abgehakt; was sich gerade bewegt hat, steht oben, vertauschte Signale fallen sofort auf. Der IO-Check liest selbst aus den Steuerungen der Konfiguration – eine Aufzeichnung muss nicht laufen.
 
-Öffnen: im Logger **Analyse › IO-Check …**, eigenständig mit `PLCLogger.exe --iocheck` (Startmenü *PLC IO-Check*; AppImage: `--iocheck`), optional mit einer Konfiguration oder einem gespeicherten Prüfstand (`*.iocheck.json`). **▶ Lesen starten** (F5) verbindet sich mit den Steuerungen; mit **Demo** werden die Signale simuliert (zum Ausprobieren ohne Steuerung).
+Öffnen:
+
+- als eigenes Programm `PLCIOCheck.exe` (Startmenü *PLC IO-Check*, optional auch auf dem Desktop). Das Startbild zeigt die zuletzt benutzten Prüfstände (`*.iocheck.json`) und Konfigurationen; eine Konfiguration beginnt einen neuen Prüfstand mit deren Steuerungen, **Demo** startet mit simulierten Werten;
+- im Konfigurationsprogramm **Datei › IO-Check mit dieser Konfiguration starten**;
+- im Logger **Analyse › IO-Check …**;
+- Linux/AppImage bzw. aus dem Quelltext: `--iocheck` (`plc_logger.py --iocheck`), optional mit einer Konfiguration oder einem Prüfstand.
+
+**▶ Lesen starten** (F5) verbindet sich mit den Steuerungen; mit **Demo** werden die Signale simuliert (zum Ausprobieren ohne Steuerung).
 
 <div class="note">
 
@@ -23,7 +30,7 @@ Der IO-Check liest nur. Ausgänge werden wie bisher über das Engineering-Werkze
 
 ## IO-Liste importieren
 
-**IO-Liste importieren …** übernimmt eine CSV- oder Excel-Tabelle, z. B. aus EPLAN, die Variablentabelle des TIA Portals (Export nach Excel) oder eine eigene Liste. Die Spalten werden an ihrer Überschrift erkannt (Groß-/Kleinschreibung egal):
+**IO-Liste importieren …** übernimmt eine CSV-, Excel- oder ODS-Tabelle (LibreOffice), z. B. aus EPLAN, die Variablentabelle des TIA Portals (Export nach Excel) oder eine eigene Liste. Die Spalten werden an ihrer Überschrift erkannt (Groß-/Kleinschreibung egal):
 
 | Feld              | Erkannte Überschriften (Auswahl)                                                                                                               |
 |-------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -37,7 +44,9 @@ Der IO-Check liest nur. Ausgänge werden wie bisher über das Engineering-Werkze
 | Steuerung         | Steuerung, SPS, PLC – Name der Steuerung in der Konfiguration; leer = erste                                                                    |
 | Messbereich       | Messbereich (z. B. `0 … 10 bar`, `4-20 mA`) oder getrennt *Messbereich von/bis*, *Einheit*; Rohwerte mit *Rohwert min/max* (Vorgabe 0 … 27648) |
 
-Fehlen Typ und Datentyp, werden sie aus der Adresse abgeleitet: `E0.0`/`%I0.0` = Digitaleingang, `A4.0`/`%Q4.0` = Digitalausgang, `EW256`/`%IW256`/`PEW256` = Analogeingang, `AW`/`%QW` = Analogausgang. Für den Treiber `s7` werden `%` und `P` entfernt, für `ads` die TwinCAT-Schreibweise (`%IX0.1`) und für `tia` der Symbolname (`IArea.<Name>`) verwendet. Zeilen ohne Adresse (Zwischenüberschriften) und doppelte Adressen entfallen. Beim zweiten Import lässt sich die Liste ersetzen oder ergänzen.
+Fehlen Typ und Datentyp, werden sie aus der Adresse abgeleitet: `E0.0`/`%I0.0` = Digitaleingang, `A4.0`/`%Q4.0` = Digitalausgang, `EW256`/`%IW256`/`PEW256` = Analogeingang, `AW`/`%QW` = Analogausgang. Für den Treiber `s7` werden `%` und `P` entfernt, für `ads` die TwinCAT-Schreibweise (`%IX0.1`) und für `tia` der Symbolname (`IArea.<Name>`) verwendet. Zeilen ohne Adresse (Zwischenüberschriften) und doppelte Adressen entfallen. Beim zweiten Import lässt sich die Liste ersetzen oder ergänzen. Die Meldung nach dem Import nennt die erkannten Spalten.
+
+**Eigene Spaltenüberschriften:** Unter **Spalten …** steht je Feld, unter welchen Überschriften es in der Liste gesucht wird (mehrere durch Komma getrennt; Groß- und Kleinschreibung, Leer- und Sonderzeichen zählen nicht). Heißt die Spalte in den eigenen Listen z. B. „E/A“ oder „Klartext“, trägt man das hier einmal ein. **Ein leeres Feld schaltet die Spalte ab:** sie wird nicht eingelesen und in der Signalliste nicht angezeigt (z. B. BMK oder Steuerung, wenn es sie nicht gibt). Die Adresse ist Pflicht. **Vorgabe** stellt die eingebauten Namen wieder her. Die Einstellung gilt für alle Prüfstände dieses Benutzers.
 
 ## Signalliste und Prüfstatus
 
@@ -52,6 +61,8 @@ Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wer
 Rechts stehen die letzten Wechsel, der neueste groß oben (Zeit, Signal, z. B. `0 → 1` bzw. `4.98 → 7.51 bar`). So findet man ein Signal, ohne die Adresse zu kennen: im Feld auslösen und ablesen, welches kam. Doppelklick auf einen Eintrag wählt das Signal.
 
 Das in der Liste oder Matrix **gewählte Signal** gilt als *erwartet*. Wechselt stattdessen ein anderer Digitaleingang (und das erwartete nicht), erscheint eine rote Warnung „Vertauschung? Erwartet B12, gekommen B13“ mit Signalton; der Eintrag wird rot markiert.
+
+Der Knopf **Was hat sich bewegt?** in der Werkzeugleiste blendet die Seitenleiste aus und wieder ein (mehr Platz für die Signalliste; die Wahl wird gemerkt). Die Warnung bei einer Vertauschung erscheint dann in der Statuszeile.
 
 ## Analogwerte prüfen
 
@@ -126,7 +137,7 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 
 **Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es:
 
-- Kopf: Projekt, Prüfstand, Steuerungen, Prüfzeitraum und Ergebnis (geprüft in %, OK, Fehler, übersprungen, offen).
+- Kopf: Projekt, Prüfstand, Steuerungen, Prüfzeitraum und Ergebnis (geprüft in %, OK, Fehler, übersprungen, offen); darüber Kundenlogo und Logo der Konfiguration.
 - **Zusammenfassung** je Signalart und je Gruppe, **Prüfer** mit Anzahl der geprüften Signale (PC-Benutzer bzw. Anmeldename im Webserver).
 - **Fehler und offene Signale** – die Restpunkte.
 - **Alle Signale** je Gruppe mit Adresse, Symbol, Kommentar, BMK, Typ, Status, Prüfzeit, Prüfer und Bemerkung bzw. Messpunkten der Analogwerte.
