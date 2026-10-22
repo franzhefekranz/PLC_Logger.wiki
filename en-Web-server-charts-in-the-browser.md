@@ -7,9 +7,10 @@
 
 With the option **Start web server** (tab *Web server & headless*) the logger provides the charts as a web page. It can be opened with any browser in the network, e.g. on a tablet or smartphone – also in headless operation.
 
-- **Address:** `http://<IP address of the computer>:<port>/` (default port 8080). The logger shows the address under **File › Web server address …**; it is also written to the log at startup. The firewall may have to allow the port.
+- **Address:** `http://<IP address of the computer>:<port>/` (default port 8080). The logger shows the address under **File › Web server address …** – together with a **QR code**: scan it with the smartphone camera instead of typing (with the access code if no login is set up). It is also written to the log at startup. The firewall may have to allow the port.
 - **Access code:** If a code is entered in the tab, the page is opened with `http://…:8080/?token=CODE`. Without code and without login anybody in the network can watch; the page is read-only, there is no control function.
 - **HTTPS and login:** see below.
+- **Process view:** tiles with values, gauges and lamps under `/prozess`, see [Process view](#process-view).
 - **Display:** The page shows the charts per page (tab) with Chart.js, with several Y axes, BOOL signals as step lines and status LEDs of the controllers. The display adapts to the screen size.
 - **Operation:** *Live* shows the latest time window; **◀ ▶** pages back in time (history), **Pause** stops the display. Tapping a legend entry highlights a curve, a long press or double-click hides it.
 - **Full screen:** The button at the top right of a chart (or a double-click into the chart) enlarges it to the whole window; the header with time window, **◀ ▶**, *Live* and *Pause* stays visible and usable. Where the browser allows it, it also switches to real full screen (without address bar). Back to the normal display: the same button, double-click, `Esc` or the browser's back button or gesture. In full screen more points are loaded (to match the width).
@@ -45,6 +46,37 @@ Without HTTPS, passwords and measurements are transmitted unencrypted. Therefore
 
 </div>
 
+## Process view
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/prozessbild.png" class="align-center" style="width:95.0%" alt="images/en/prozessbild.png" />
+<figcaption>Process view: text, gauges, numeric values (pressure above the warning limit), status lamp, bars and short trend.</figcaption>
+</figure>
+
+Besides the charts the web server offers a **process view** – an overview with large, easily readable tiles, e.g. for a monitor in the control room or a tablet at the machine. Open it with `http://<IP>:<port>/prozess`, the link **Prozessbild** at the top of the chart page or in the logger with **File › Process view in the browser** (opens the default browser of this computer). The web pages are in German.
+
+Tile types:
+
+- **Zahlenwert** (numeric value) – large value with unit.
+- **Zeigerinstrument** (gauge) – arc from minimum to maximum, warning and alarm ranges in colour.
+- **Balken** (bar) – horizontal or (for a tall, narrow tile) vertical, e.g. a level.
+- **Zustand (Lampe)** (status lamp) – for BOOL signals: lamp with texts and colours for ON and OFF (optionally inverted).
+- **Kurzverlauf** (short trend) – line of the last seconds to hours (*Zeitraum*) with the current value.
+- **Text / Überschrift** (text / heading) – e.g. a plant section or a note.
+
+For value, gauge, bar and trend, **upper and lower warning and alarm limits** can be entered: if one is exceeded, the tile turns yellow or red. Without a measurement (connection lost) **—** is shown. Several **pages** appear as tabs at the top. On a smartphone the tiles are stacked (two per row or a full row).
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/prozessbild_bearbeiten.png" class="align-center" style="width:95.0%" alt="images/en/prozessbild_bearbeiten.png" />
+<figcaption>Editing: tile selected (blue), its properties on the right.</figcaption>
+</figure>
+
+**Editing:** button **✎ Bearbeiten** (on a PC or tablet). Dragging a tile with the mouse moves it on the grid (12 columns), the bottom right corner changes its size; the arrow keys move the selected tile, with `Shift` they change its size, `Del` deletes it. The properties of the selected tile are on the right (type, variable, title, unit, decimals, minimum/maximum, limits, colours, texts). **+ Kachel** (add tile), **Kopie** (copy), **Löschen** (delete), pages are added, deleted and renamed with **+**/**−**; **Vorschlag** (suggestion) fills the page with one tile per variable. **Speichern** (save) stores the layout, **Abbrechen** (cancel) discards the changes.
+
+- The layout is stored in the file `<configuration>.prozessbild.json` next to the configuration file (e.g. `plant.prozessbild.json`); the configuration program does not change it. Tiles refer to the **name** of a variable – if a variable is renamed, the tile shows "Variable fehlt" (variable missing) and has to be assigned again.
+- Without a saved layout the page shows a suggestion (BOOL as lamp, otherwise value).
+- **Who may edit:** if users are set up ([HTTPS and login](#https-and-login)), only logged-in users – whoever opens the page with the access code only can view it but not change it (good for a permanently installed display). Without login anybody with access to the page may edit.
+
 ---
 
-← [Demo mode](en-Demo-mode) · [Headless operation (recording only)](en-Headless-operation-recording-only) →
+← [Demo mode](en-Demo-mode) · [OPC UA server](en-OPC-UA-server) →

@@ -9,4 +9,4 @@ Ohne Oberfläche zeichnet der Logger nur auf: Lesen aus den Steuerungen, Formeln
 
 ---
 
-← [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser) · [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) →
+← [OPC-UA-Server](OPC-UA-Server) · [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) →

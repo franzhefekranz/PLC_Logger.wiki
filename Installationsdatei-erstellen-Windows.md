@@ -80,6 +80,13 @@ git push && git push origin v3.1.0          # Tag hochladen: GitHub baut Install
 
 Passt der Tag nicht zu `APP_VERSION`, bricht der Workflow ab.
 
+**Automatische Tests:** Der Workflow `.github/workflows/tests.yml` läuft bei jedem Push unter Linux und Windows: Programmlogik, Webserver, Benachrichtigungen, OPC-UA-Server, Sprachdateien und Anleitung sowie die Oberfläche mit echtem PySide6 (ohne Bildschirm). Fehler erscheinen als Hinweise am Lauf. Lokal:
+
+``` console
+pip install pytest
+python -m pytest tests
+```
+
 **Anleitung als PDF:** Diese Anleitung lässt sich mit Sphinx als PDF erzeugen – ohne LaTeX, über rinohtype:
 
 ``` console

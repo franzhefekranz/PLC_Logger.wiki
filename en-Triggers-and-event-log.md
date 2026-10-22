@@ -57,6 +57,7 @@ On the right of the status bar the button **🔔** shows the number of open (not
 - Filters: **open only**, priority, search field (trigger or message).
 - **Acknowledge selected** (or double-click a row) acknowledges the selected events, **Acknowledge all** all open ones.
 - The display updates itself as soon as new events arrive (F5 = immediately).
+- **Show in chart** (button or right-click on a row, only in the logger): the logger switches to offline mode and shows the time range around the event, **ruler 1** on the start (coming), **ruler 2** on the end (going). If the values are no longer in memory, it loads the matching CSV file from the CSV folder or the archive.
 - **Open folder** shows the event file in the file manager.
 
 The viewer can also be started **on its own** – e.g. next to a headless logger or on another computer with access to the file (network drive):
@@ -68,6 +69,41 @@ PLCLogger.exe --ereignisse D:\logs\log_ereignisse.csv
 ```
 
 The installed version has the shortcut *PLC Ereignisprotokoll* in the start menu for this. In the configuration program **Show event log …** opens the same viewer.
+
+## Notifications
+
+When an event comes, the logger can pass it on immediately – by **e-mail**, into a **Microsoft Teams** or **Slack** channel, to any **webhook** (JSON), as a **push message to the phone** with the app *ntfy* or via **Telegram**. Set it up in the configuration program, tab *Triggers & events*, **Notifications …**; next to it you see whether and where notifications go.
+
+**When to notify:**
+
+- **Notify on events** – main switch.
+- **Priority** – from *Info*, *Warning* (default) or only *Alarm*.
+- **Only triggers** – empty = all; otherwise the names separated by commas.
+- **Also notify when an event goes** – an additional message when the condition is no longer met (only if the coming was notified).
+- **Lock time per trigger** (default 300 s) – if the same trigger comes again within this time, no further message is sent; the next message states how many were suppressed. Prevents message floods from a fluttering signal.
+
+The message contains priority, trigger, message text, time, project and computer name.
+
+**Channels** (one tab each, can be enabled individually):
+
+- **E-mail:** SMTP server, port (587 with STARTTLS, 465 with SSL/TLS, 25 unencrypted), user and password (empty = without login), sender and recipients (several separated by commas).
+- **Teams / Slack / Webhook:** *Microsoft Teams (Workflows)* – in the Teams channel under *Workflows* create the template "Post to a channel when a webhook request is received" and enter its address; the message appears as a card, alarms in red. *Slack* – address of an *incoming webhook*. *Generic (JSON)* – sends title, text, trigger, priority, type (KOMMT/GEHT), time, project and computer as JSON by POST, e.g. to Node-RED, Home Assistant or your own system.
+- **ntfy (push):** install the app *ntfy* on the phone and subscribe to a topic; enter the address with topic here, e.g. `https://ntfy.sh/plant-4711-xyz`. Alarms arrive with the highest urgency. On `ntfy.sh` anybody who knows the name of the topic can read along – choose a name that is hard to guess or run your own ntfy server (then enter an access token if needed).
+- **Telegram:** create a bot with *@BotFather* (gives the bot token), send the bot a message and enter the chat ID (e.g. via *@userinfobot*).
+
+**Send test message** sends a test via all enabled channels and shows ✓ or the error for each channel. Sending happens in the background, recording does not wait for it; errors (server not reachable, wrong login) are shown in the status bar or the log file. Notifications also work in headless operation – the computer needs access to the mail server or the internet for this.
+
+<div class="note">
+
+<div class="title">
+
+Note
+
+</div>
+
+Passwords and tokens are stored in plain text in the configuration file. Make the file accessible to authorised persons only and use a separate account for e-mail.
+
+</div>
 
 ## Notes (own entries)
 

@@ -97,7 +97,7 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 <figcaption>IO check on a smartphone: signal selected, status buttons at the bottom.</figcaption>
 </figure>
 
-The technician at the machine sees live what arrives and checks off right there; several devices can test at the same time. **📱 Mobile …** in the toolbar shows the address (e.g. `https://192.168.0.20:8080/io`) and copies it to the clipboard. If the web server is already running in the logger, it is used (link *IO-Check* at the top of the chart page); otherwise the IO check starts its own one with the settings of the configuration (tab *Web server & headless*: port, HTTPS, users, access code; if the port is in use, the next free one).
+The technician at the machine sees live what arrives and checks off right there; several devices can test at the same time. **📱 Mobile …** in the toolbar shows the address (e.g. `https://192.168.0.20:8080/io`) with a **QR code** for scanning and copies it to the clipboard. If the web server is already running in the logger, it is used (link *IO-Check* at the top of the chart page); otherwise the IO check starts its own one with the settings of the configuration (tab *Web server & headless*: port, HTTPS, users, access code; if the port is in use, the next free one).
 
 - Tabs **List** (search, filter by group and status), **Matrix** (LEDs as on the PC) and **Moved** (latest changes). Tapping selects a signal; at the bottom the value, **✓ OK**, **✗ Fault** (with remark), **Skipped**, **Back**, the remark field and for analog inputs the wire break test and the test points appear (automatic take-over as on the PC while the signal is selected on the device).
 

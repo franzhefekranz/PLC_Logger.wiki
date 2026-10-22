@@ -9,4 +9,4 @@ Without user interface the logger only records: reading from the controllers, fo
 
 ---
 
-← [Web server (charts in the browser)](en-Web-server-charts-in-the-browser) · [Database recording](en-Database-recording) →
+← [OPC UA server](en-OPC-UA-server) · [Database recording](en-Database-recording) →

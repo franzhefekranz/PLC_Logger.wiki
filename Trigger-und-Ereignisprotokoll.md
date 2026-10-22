@@ -57,6 +57,7 @@ Rechts in der Statusleiste zeigt der Knopf **🔔** die Zahl der offenen (nicht 
 - Filter: **nur offene**, Priorität, Suchfeld (Trigger oder Meldung).
 - **Markierte quittieren** (oder Doppelklick auf eine Zeile) quittiert die ausgewählten Ereignisse, **Alle quittieren** alle offenen.
 - Die Anzeige aktualisiert sich selbst, sobald neue Ereignisse kommen (F5 = sofort).
+- **Im Diagramm zeigen** (Knopf oder Rechtsklick auf eine Zeile, nur im Logger): Der Logger wechselt in den Offline-Modus und zeigt den Zeitraum um das Ereignis, **Lineal 1** auf dem Beginn (Kommt), **Lineal 2** auf dem Ende (Geht). Liegen die Werte nicht mehr im Speicher, lädt er die passende CSV-Datei aus dem CSV-Ordner bzw. dem Archiv.
 - **Ordner öffnen** zeigt die Ereignisdatei im Explorer.
 
 Der Viewer lässt sich auch **allein** starten – etwa neben einem Headless-Logger oder an einem anderen Rechner mit Zugriff auf die Datei (Netzlaufwerk):
@@ -68,6 +69,41 @@ PLCLogger.exe --ereignisse D:\logs\log_ereignisse.csv
 ```
 
 Die installierte Version hat dafür im Startmenü die Verknüpfung *PLC Ereignisprotokoll*. Im Konfigurationsprogramm öffnet **Ereignisprotokoll anzeigen …** denselben Viewer.
+
+## Benachrichtigungen
+
+Kommt ein Ereignis, kann der Logger es sofort weitermelden – per **E-Mail**, in einen **Microsoft-Teams**- oder **Slack**-Kanal, an einen beliebigen **Webhook** (JSON), als **Push-Nachricht aufs Handy** mit der App *ntfy* oder über **Telegram**. Einstellen im Konfigurationsprogramm, Reiter *Trigger & Ereignisse*, **Benachrichtigungen …**; daneben steht, ob und wohin gemeldet wird.
+
+**Wann gemeldet wird:**
+
+- **Bei Ereignissen benachrichtigen** – Hauptschalter.
+- **Priorität** – ab *Info*, *Warnung* (Standard) oder nur *Alarm*.
+- **Nur Trigger** – leer = alle; sonst die Namen, durch Komma getrennt.
+- **Auch melden, wenn ein Ereignis geht** – zusätzlich eine Nachricht, wenn die Bedingung nicht mehr erfüllt ist (nur, wenn das Kommen gemeldet wurde).
+- **Sperrzeit je Trigger** (Standard 300 s) – kommt derselbe Trigger innerhalb dieser Zeit erneut, wird nicht noch einmal gemeldet; die nächste Nachricht nennt die Zahl der unterdrückten. Verhindert Meldungsfluten bei einem flatternden Signal.
+
+Die Nachricht enthält Priorität, Trigger, Meldungstext, Zeit, Projekt und Rechnername.
+
+**Kanäle** (je ein Reiter, einzeln einschaltbar):
+
+- **E-Mail:** SMTP-Server, Port (587 mit STARTTLS, 465 mit SSL/TLS, 25 unverschlüsselt), Benutzer und Passwort (leer = ohne Anmeldung), Absender und Empfänger (mehrere durch Komma getrennt).
+- **Teams / Slack / Webhook:** *Microsoft Teams (Workflows)* – im Teams-Kanal unter *Workflows* die Vorlage „Bei Empfang einer Webhookanforderung in einem Kanal posten“ anlegen und deren Adresse eintragen; die Nachricht erscheint als Karte, Alarme rot. *Slack* – Adresse eines *Incoming Webhook*. *Allgemein (JSON)* – sendet Titel, Text, Trigger, Priorität, Art (KOMMT/GEHT), Zeit, Projekt und Rechner als JSON per POST, z. B. an Node-RED, Home Assistant oder ein eigenes System.
+- **ntfy (Push):** App *ntfy* auf dem Handy installieren und ein Thema abonnieren; hier die Adresse mit Thema eintragen, z. B. `https://ntfy.sh/anlage-4711-xyz`. Alarme kommen mit höchster Dringlichkeit. Bei `ntfy.sh` kann jeder mitlesen, der den Namen des Themas kennt – einen schwer zu erratenden Namen wählen oder einen eigenen ntfy-Server betreiben (dann ggf. Zugriffstoken eintragen).
+- **Telegram:** Bei *@BotFather* einen Bot anlegen (liefert das Bot-Token), dem Bot eine Nachricht schreiben und die Chat-ID eintragen (z. B. über *@userinfobot*).
+
+**Testnachricht senden** schickt über alle eingeschalteten Kanäle eine Probe und zeigt je Kanal ✓ oder den Fehler. Gesendet wird im Hintergrund, die Aufzeichnung wartet nicht darauf; Fehler (Server nicht erreichbar, Anmeldung falsch) stehen in der Statuszeile bzw. der Logdatei. Benachrichtigungen funktionieren auch im Headless-Betrieb – der Rechner braucht dafür Zugang zum Mailserver bzw. zum Internet.
+
+<div class="note">
+
+<div class="title">
+
+Note
+
+</div>
+
+Passwörter und Token stehen im Klartext in der Konfigurationsdatei. Die Datei deshalb nur Berechtigten zugänglich machen und für E-Mail ein eigenes Konto verwenden.
+
+</div>
 
 ## Notizen (eigene Einträge)
 
