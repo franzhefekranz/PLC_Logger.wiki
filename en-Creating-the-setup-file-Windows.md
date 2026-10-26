@@ -102,4 +102,4 @@ The settings are in `doc/conf.py`, the layout in `doc/pdf.rtt` (template) and `d
 
 ---
 
-← [Developing drivers](en-Developing-drivers) · [Linux: AppImage (x86_64 and arm64)](en-Linux-AppImage-x86_64-and-arm64) →
+← [Developing drivers](en-Developing-drivers) · [Linux: AppImage and Debian package (x86_64 and arm64)](en-Linux-AppImage-and-Debian-package-x86_64-and-arm64) →

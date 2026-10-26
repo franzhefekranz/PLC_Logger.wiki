@@ -15,4 +15,4 @@ The context help needs the HTML version `user_manual.html` (German: `bedienungsa
 
 ---
 
-← [Linux: AppImage (x86_64 and arm64)](en-Linux-AppImage-x86_64-and-arm64) · [Troubleshooting](en-Troubleshooting) →
+← [Linux: AppImage and Debian package (x86_64 and arm64)](en-Linux-AppImage-and-Debian-package-x86_64-and-arm64) · [Troubleshooting](en-Troubleshooting) →

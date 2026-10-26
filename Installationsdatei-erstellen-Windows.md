@@ -102,4 +102,4 @@ Die Einstellungen stehen in `doc/conf.py`, das Layout in `doc/pdf.rtt` (Vorlage)
 
 ---
 
-← [Treiber entwickeln](Treiber-entwickeln) · [Linux: AppImage (x86_64 und arm64)](Linux-AppImage-x86_64-und-arm64) →
+← [Treiber entwickeln](Treiber-entwickeln) · [Linux: AppImage und Debian-Paket (x86_64 und arm64)](Linux-AppImage-und-Debian-Paket-x86_64-und-arm64) →
