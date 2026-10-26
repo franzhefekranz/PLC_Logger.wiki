@@ -103,7 +103,7 @@ In the logger, each controller is read by **its own thread**. The interval appli
 <figcaption>Tab “Database”.</figcaption>
 </figure>
 
-Choice and access data of a database that is recorded to in addition to or instead of the CSV file (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL, QuestDB, InfluxDB 3, VictoriaMetrics), with the button **Test database**. Details in the chapter [Database recording](en-Database-recording).
+Choice and access data of a database that is recorded to in addition to or instead of the CSV file (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL, QuestDB, InfluxDB 3, VictoriaMetrics, Prometheus), with the button **Test database**. Details in the chapter [Database recording](en-Database-recording).
 
 **Tab “Triggers & events”**
 
@@ -303,18 +303,19 @@ Many values of the same kind that lie one after another in the controller are re
 
 **Blocks (block read mode)…** opens the editor. Each row is a block with the following data:
 
-| Field                 | Meaning                                                                                                              |
-|-----------------------|----------------------------------------------------------------------------------------------------------------------|
-| Name                  | Name of the block. Each element becomes the variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Not allowed: `; { } [ ]`. |
-| Controller            | Controller the block is read from (determines the driver).                                                           |
-| Start address / array | See the table above; the tooltip shows the driver's notation.                                                        |
-| First index           | Only for drivers with arrays (`tia`, `clx`, `opcua`, `ads`); otherwise disabled.                                     |
-| Format                | Data type of the elements (choice of the driver).                                                                    |
-| Count                 | Number of values (1 to 1000).                                                                                        |
-| Chart › Y axis        | Assignment of all elements of the block (single elements can be assigned differently in the tree, see below).        |
-| Colour                | The first element gets this colour, the others differ in hue.                                                        |
-| Value display / bars  | Apply to all elements of the block (bars are off by default).                                                        |
-| Range                 | Computed display, e.g. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` or `Messwerte[0] … Messwerte[19]`.                        |
+| Field                 | Meaning                                                                                                                        |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| Name                  | Name of the block. Each element becomes the variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Not allowed: `; { } [ ]`.           |
+| Controller            | Controller the block is read from (determines the driver).                                                                     |
+| Start address / array | See the table above; the tooltip shows the driver's notation.                                                                  |
+| First index           | Only for drivers with arrays (`tia`, `clx`, `opcua`, `ads`); otherwise disabled.                                               |
+| Format                | Data type of the elements (choice of the driver).                                                                              |
+| Count                 | Number of values (1 to 1000).                                                                                                  |
+| Ring buffer           | Number of records of a ring buffer (see [Ring buffer](#ring-buffer-cycle-synchronous-recording)); *off* = normal block. Drivers `s7`, `tia` and `clx` only. |
+| Chart › Y axis        | Assignment of all elements of the block (single elements can be assigned differently in the tree, see below).                  |
+| Colour                | The first element gets this colour, the others differ in hue.                                                                  |
+| Value display / bars  | Apply to all elements of the block (bars are off by default).                                                                  |
+| Range                 | Computed display, e.g. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` or `Messwerte[0] … Messwerte[19]`.                                  |
 
 Example (`clx`): array tag `Messwerte` (`REAL[100]`), first index 10, count 20 reads `Messwerte[10]` to `Messwerte[29]` with one request and creates the variables `Block[0]` to `Block[19]`. Example (`s7`): start address `DB5.DBD0`, format `REAL`, count 20 reads bytes 0 to 79 of DB 5.
 
@@ -330,6 +331,58 @@ Notes:
 - In the variable tree of the configuration each block appears as one row (`▦ Block …`) under its Y axis. **Remove** deletes the selected block.
 - The range must exist completely in the controller (array large enough, DB long enough, registers present), otherwise reading the block fails; the other variables are still read.
 - Many elements mean many curves: split large blocks over several charts or Y axes or switch off *value display*.
+
+## Ring buffer (cycle-synchronous recording)
+
+Normally the logger polls the controller at the configured read interval. How long a request takes varies with the network and the load of the controller; cycles in between are missing, and the time stamp is the time on the PC. For **cycle-synchronous, gap-free** recording – e.g. every 10 or 50 ms – the controller collects the values itself: a small block writes one **record** (number, time, values) per cycle or cyclic interrupt into a **ring buffer**. The logger fetches the new records at the read interval (e.g. every 250 ms) and turns each record into a row of its own with the **time stamp of the controller**. The sampling rate thus depends only on the controller, not on the network.
+
+Possible with the drivers `s7` (S7-300/400, S7-1200/1500 with PUT/GET), `tia` (S7-1200/1500 without PUT/GET) and `clx` (ControlLogix, CompactLogix).
+
+**1. Load the block into the controller.** The button **PLC templates …** in the block editor opens the folder `vorlagen` with ready-made blocks:
+
+| File                          | Controller                                                        | Driver        |
+|-------------------------------|-------------------------------------------------------------------|---------------|
+| `Ringpuffer_S7-300_400.scl`   | S7-300/400 (SCL source for STEP 7 V5.x)                           | `s7`          |
+| `Ringpuffer_S7-1200_1500.scl` | S7-1200/1500 (SCL source for TIA Portal: *External source files*) | `tia` or `s7` |
+| `Ringpuffer_ControlLogix.st`  | ControlLogix/CompactLogix (Structured Text, data types described) | `clx`         |
+
+The templates write 10 values of type REAL into a buffer with 100 records; both numbers can be adjusted (notes at the top of each file). Call the block where the values arise regularly: in a cyclic interrupt (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodic task) with e.g. 10 ms or 50 ms.
+
+**2. Create the ring buffer in the block editor.** A block becomes a ring buffer as soon as the column **Ring buffer** contains the number of records (*off* = normal block):
+
+| Field         | Ring buffer                                                                                                                                                                                         |
+|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Start address | `s7`, `tia`: address of the counter at the start of the buffer in a **non-optimized** data block, e.g. `DB100.DBX0.0`. `clx`: tag of the buffer, e.g. `Puffer` or `Program:Main.Puffer`.            |
+| Format        | Data type of the values: `INT`, `DINT`, `REAL` (`s7`/`tia` additionally `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` additionally `UINT`, `UDINT`, `LREAL`). Store binary signals as `INT` 0/1. |
+| Count         | Values per record (as in the controller).                                                                                                                                                           |
+| Ring buffer   | Records in the buffer (as in the controller).                                                                                                                                                       |
+
+As with blocks, the elements are called `Name[0]`, `Name[1]` … and can be renamed and assigned to other charts in the tree. **Test selected block** fetches the buffer once and shows the counter, the number of records, their mean interval and the latest values.
+
+**3. Read interval and buffer size.** The **Interval** of the controller (table of controllers) is the read interval here: it only determines how often the buffer is fetched. The buffer must hold the records of at least three read intervals: *records ≥ 3 × read interval ÷ cycle time*. Example: 10 ms cyclic interrupt and 250 ms read interval → at least 75 records (the templates have 100); 50 ms and 500 ms → at least 30.
+
+**Buffer layout** (S7: non-optimized DB, even start address; Logix: UDT with exactly these names):
+
+``` text
+Zaehler          DINT     number of records written so far (1, 2, 3 …)
+Daten[0..N-1]             N records; record number n is stored in Daten[n MOD N]
+  Seq            DINT     number of the record (= Zaehler when written)
+  Zeit           DINT     time in ms (see below)
+  Werte[0..M-1]           M values in the chosen format
+```
+
+The controller writes in this order: values, time, Seq, finally the counter. The logger reads the counter, then the new records and the counter once more; a record only counts if *Seq* has the expected number and it could not have been overwritten during reading.
+
+**Time:** S7-300/400 `TIME_TCK` (ms since the CPU restart), S7-1200/1500 and Logix ms since midnight from the controller's clock. The logger removes overflows (midnight, 2³¹) and attaches the time to the PC clock: the latest record of the first fetch gets the current time, all others their distance to it according to the controller. The intervals between rows are thus exactly those of the controller; the absolute time is as accurate as the PC clock (a deviating controller clock is followed slowly).
+
+Notes:
+
+- Lost records (buffer too small, connection interrupted for a long time) are reported in the status line: “Ring buffer …: n records lost”. After a short interruption the records are fetched from the buffer as long as it still contains them.
+- A restart of the controller resets the counter; the logger detects this and starts again.
+- Because the records only arrive when they are fetched, charts and value table show all values delayed by about two read intervals when ring buffers are used (the rows are sorted by their time). CSV file and database contain every record with its time.
+- Normal variables of the same or other controllers are read as usual; in the rows of a ring buffer they keep their last value.
+- Formulas, triggers, reports and triggered recording see every record – a trigger thus also fires on a pulse of just one cycle.
+- In demo mode, ring buffer elements deliver simulated values like normal variables.
 
 ## Selecting variables from the controller
 

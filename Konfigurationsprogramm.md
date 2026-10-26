@@ -103,7 +103,7 @@ Jede Steuerung wird im Logger von einem **eigenen Thread** gelesen. Das Interval
 <figcaption>Reiter „Datenbank“.</figcaption>
 </figure>
 
-Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-Datei aufgezeichnet wird (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL, QuestDB, InfluxDB 3, VictoriaMetrics), mit dem Knopf **Datenbank testen**. Einzelheiten im Kapitel [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung).
+Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-Datei aufgezeichnet wird (SQLite, MariaDB/MySQL, TimescaleDB/PostgreSQL, QuestDB, InfluxDB 3, VictoriaMetrics, Prometheus), mit dem Knopf **Datenbank testen**. Einzelheiten im Kapitel [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung).
 
 **Reiter „Trigger & Ereignisse“**
 
@@ -303,18 +303,19 @@ Viele gleichartige Werte, die in der Steuerung hintereinander liegen, liest der 
 
 Mit **Blöcke (Blocklesemodus)…** öffnet sich der Editor. Jede Zeile ist ein Block mit folgenden Angaben:
 
-| Feld                  | Bedeutung                                                                                                          |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------|
-| Name                  | Name des Blocks. Jedes Element wird zur Variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Nicht erlaubt: `; { } [ ]`. |
-| Steuerung             | Steuerung, aus der der Block gelesen wird (bestimmt den Treiber).                                                  |
-| Startadresse / Array  | Siehe Tabelle oben; der Tooltip zeigt die Schreibweise des Treibers.                                               |
-| Erster Index          | Nur bei Treibern mit Arrays (`tia`, `clx`, `opcua`, `ads`); sonst gesperrt.                                        |
-| Format                | Datentyp der Elemente (Auswahl des Treibers).                                                                      |
-| Anzahl                | Anzahl der Werte (1 bis 1000).                                                                                     |
-| Diagramm › Y-Achse    | Zuordnung aller Elemente des Blocks (einzelne Elemente lassen sich im Baum abweichend zuordnen, siehe unten).      |
-| Farbe                 | Das erste Element erhält diese Farbe, die weiteren unterscheiden sich im Farbton.                                  |
-| Werteanzeige / Balken | Gilt für alle Elemente des Blocks (Balken sind standardmäßig aus).                                                 |
-| Bereich               | Berechnete Anzeige, z. B. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` oder `Messwerte[0] … Messwerte[19]`.                 |
+| Feld                  | Bedeutung                                                                                                                                  |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| Name                  | Name des Blocks. Jedes Element wird zur Variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Nicht erlaubt: `; { } [ ]`.                         |
+| Steuerung             | Steuerung, aus der der Block gelesen wird (bestimmt den Treiber).                                                                          |
+| Startadresse / Array  | Siehe Tabelle oben; der Tooltip zeigt die Schreibweise des Treibers.                                                                       |
+| Erster Index          | Nur bei Treibern mit Arrays (`tia`, `clx`, `opcua`, `ads`); sonst gesperrt.                                                                |
+| Format                | Datentyp der Elemente (Auswahl des Treibers).                                                                                              |
+| Anzahl                | Anzahl der Werte (1 bis 1000).                                                                                                             |
+| Ringpuffer            | Anzahl Datensätze eines Ringpuffers (siehe [Ringpuffer](#ringpuffer-zyklussynchrone-aufzeichnung)); *aus* = normaler Block. Nur bei den Treibern `s7`, `tia` und `clx`. |
+| Diagramm › Y-Achse    | Zuordnung aller Elemente des Blocks (einzelne Elemente lassen sich im Baum abweichend zuordnen, siehe unten).                              |
+| Farbe                 | Das erste Element erhält diese Farbe, die weiteren unterscheiden sich im Farbton.                                                          |
+| Werteanzeige / Balken | Gilt für alle Elemente des Blocks (Balken sind standardmäßig aus).                                                                         |
+| Bereich               | Berechnete Anzeige, z. B. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` oder `Messwerte[0] … Messwerte[19]`.                                         |
 
 Beispiel (`clx`): Array-Tag `Messwerte` (`REAL[100]`), erster Index 10, Anzahl 20 liest `Messwerte[10]` bis `Messwerte[29]` mit einer Anfrage und erzeugt die Variablen `Block[0]` bis `Block[19]`. Beispiel (`s7`): Startadresse `DB5.DBD0`, Format `REAL`, Anzahl 20 liest die Bytes 0 bis 79 des DB 5.
 
@@ -330,6 +331,87 @@ Hinweise:
 - Im Variablenbaum der Konfiguration erscheint jeder Block als eine Zeile (`▦ Block …`) unter seiner Y-Achse. Mit **Entfernen** wird der markierte Block gelöscht.
 - Der Bereich muss vollständig in der Steuerung vorhanden sein (Array groß genug, DB lang genug, Register vorhanden), sonst schlägt das Lesen des Blocks fehl; die übrigen Variablen werden weiter gelesen.
 - Viele Elemente bedeuten viele Kurven: Teilen Sie große Blöcke auf mehrere Diagramme bzw. Y-Achsen auf oder schalten Sie *Werteanzeige* ab.
+
+## Ringpuffer (zyklussynchrone Aufzeichnung)
+
+Normalerweise fragt der Logger die Steuerung im eingestellten Leseintervall ab. Wie lange eine Anfrage dauert, schwankt mit dem Netzwerk und der Auslastung der Steuerung; Zyklen dazwischen fehlen, und der Zeitstempel ist der Zeitpunkt am PC. Für eine **zyklussynchrone, lückenlose** Aufzeichnung – z. B. alle 10 oder 50 ms – sammelt die Steuerung die Werte selbst: Ein kleiner Baustein schreibt in jedem Zyklus bzw. Weckalarm einen **Datensatz** (Nummer, Zeit, Werte) in einen **Ringpuffer**. Der Logger holt die neuen Datensätze im Leseintervall ab (z. B. alle 250 ms) und macht aus jedem Datensatz eine eigene Zeile mit dem **Zeitpunkt aus der Steuerung**. Die Abtastrate hängt so nur von der Steuerung ab, nicht vom Netzwerk.
+
+Möglich mit den Treibern `s7` (S7-300/400, S7-1200/1500 mit PUT/GET), `tia` (S7-1200/1500 ohne PUT/GET) und `clx` (ControlLogix, CompactLogix).
+
+**1. Baustein in die Steuerung laden.** Der Knopf **SPS-Vorlagen …** im Blockeditor öffnet den Ordner `vorlagen` mit fertigen Bausteinen:
+
+| Datei                         | Steuerung                                                           | Treiber         |
+|-------------------------------|---------------------------------------------------------------------|-----------------|
+| `Ringpuffer_S7-300_400.scl`   | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                             | `s7`            |
+| `Ringpuffer_S7-1200_1500.scl` | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)         | `tia` oder `s7` |
+| `Ringpuffer_ControlLogix.st`  | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben) | `clx`           |
+
+Die Vorlagen schreiben 10 Werte vom Typ REAL in einen Puffer mit 100 Datensätzen; beide Zahlen lassen sich anpassen (Hinweise am Anfang jeder Datei). Aufgerufen wird der Baustein dort, wo die Werte gleichmäßig anfallen: im Weckalarm (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodische Task) mit z. B. 10 ms oder 50 ms.
+
+**2. Ringpuffer im Blockeditor anlegen.** Ein Block wird zum Ringpuffer, sobald in der Spalte **Ringpuffer** die Anzahl der Datensätze steht (*aus* = normaler Block):
+
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feld</th>
+<th>Ringpuffer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Startadresse</td>
+<td><code>s7</code>, <code>tia</code>: Adresse des Zählers am Anfang des Puffers in einem <strong>nicht optimierten</strong> Datenbaustein, z. B. <code>DB100.DBX0.0</code>. <code>clx</code>: Tag des Puffers,
+<ol start="26" type="a">
+<li><ol start="2" type="A">
+<li><code>Puffer</code> oder <code>Program:Main.Puffer</code>.</li>
+</ol></li>
+</ol></td>
+</tr>
+<tr class="even">
+<td>Format</td>
+<td>Datentyp der Werte: <code>INT</code>, <code>DINT</code>, <code>REAL</code> (<code>s7</code>/<code>tia</code> zusätzlich <code>WORD</code>, <code>UINT</code>, <code>DWORD</code>, <code>UDINT</code>, <code>LREAL</code>; <code>clx</code> zusätzlich <code>UINT</code>, <code>UDINT</code>, <code>LREAL</code>). Binärsignale als <code>INT</code> 0/1 ablegen.</td>
+</tr>
+<tr class="odd">
+<td>Anzahl</td>
+<td>Werte je Datensatz (wie in der Steuerung).</td>
+</tr>
+<tr class="even">
+<td>Ringpuffer</td>
+<td>Datensätze im Puffer (wie in der Steuerung).</td>
+</tr>
+</tbody>
+</table>
+
+Die Elemente heißen wie bei Blöcken `Name[0]`, `Name[1]` … und lassen sich im Baum umbenennen und anderen Diagrammen zuordnen. **Markierten Block testen** holt den Puffer einmal ab und zeigt Zählerstand, Anzahl der Datensätze, ihren mittleren Abstand und die jüngsten Werte.
+
+**3. Leseintervall und Puffergröße.** Das **Intervall** der Steuerung (Tabelle der Steuerungen) ist hier das Leseintervall: Es bestimmt nur, wie oft abgeholt wird. Der Puffer muss die Datensätze von mindestens drei Leseintervallen fassen: *Datensätze ≥ 3 × Leseintervall ÷ Zykluszeit*. Beispiel: 10-ms-Weckalarm und 250 ms Leseintervall → mindestens 75 Datensätze (die Vorlagen haben 100); 50 ms und 500 ms → mindestens 30.
+
+**Aufbau des Puffers** (S7: nicht optimierter DB, Startadresse gerade; Logix: UDT mit genau diesen Namen):
+
+``` text
+Zaehler          DINT     Anzahl der bisher geschriebenen Datensätze (1, 2, 3 …)
+Daten[0..N-1]             N Datensätze; Datensatz Nummer n steht in Daten[n MOD N]
+  Seq            DINT     Nummer des Datensatzes (= Zaehler beim Schreiben)
+  Zeit           DINT     Zeit in ms (siehe unten)
+  Werte[0..M-1]           M Werte im gewählten Format
+```
+
+Die Steuerung schreibt in dieser Reihenfolge: Werte, Zeit, Seq, zuletzt den Zähler. Der Logger liest den Zähler, dann die neuen Datensätze und noch einmal den Zähler; ein Datensatz zählt nur, wenn *Seq* die erwartete Nummer hat und er während des Lesens nicht überschrieben werden konnte.
+
+**Zeit:** S7-300/400 `TIME_TCK` (ms seit dem Neustart der CPU), S7-1200/1500 und Logix ms seit Mitternacht aus der Uhr der Steuerung. Der Logger rechnet Überläufe (Mitternacht, 2³¹) heraus und hängt die Zeit an die PC-Uhr: Der jüngste Datensatz der ersten Abholung erhält die aktuelle Zeit, alle anderen ihren Abstand dazu laut Steuerung. Die Abstände der Zeilen sind damit genau die der Steuerung; die absolute Zeit ist so genau wie die PC-Uhr (eine abweichende Uhr der Steuerung wird langsam nachgeführt).
+
+Hinweise:
+
+- Verlorene Datensätze (Puffer zu klein, Verbindung lange unterbrochen) meldet die Statuszeile: „Ringpuffer …: n Datensätze verloren“. Nach einer kurzen Unterbrechung werden die Datensätze aus dem Puffer nachgeholt, solange er sie noch enthält.
+- Ein Neustart der Steuerung setzt den Zähler zurück; der Logger erkennt das und beginnt von vorn.
+- Weil die Datensätze erst beim Abholen eintreffen, zeigen Diagramme und Wertetabelle mit Ringpuffern alle Werte um etwa zwei Leseintervalle verzögert (die Zeilen werden nach ihrer Zeit sortiert). CSV-Datei und Datenbank enthalten jeden Datensatz mit seiner Zeit.
+- Normale Variablen derselben oder anderer Steuerungen werden wie gewohnt gelesen; in den Zeilen eines Ringpuffers behalten sie ihren letzten Wert.
+- Formeln, Trigger, Berichte und die Aufzeichnung per Trigger sehen jeden Datensatz – ein Trigger löst also auch auf einen Impuls von nur einem Zyklus aus.
+- Im Demo-Modus liefern Ringpuffer-Elemente simulierte Werte wie normale Variablen.
 
 ## Variablen aus der Steuerung wählen
 
