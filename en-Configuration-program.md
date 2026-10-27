@@ -340,13 +340,12 @@ Possible with the drivers `s7` (S7-300/400, S7-1200/1500 with PUT/GET), `tia` (S
 
 **1. Load the block into the controller.** The button **PLC templates …** in the block editor opens the folder `vorlagen` with ready-made blocks:
 
-| File                             | Controller                                                                                                                                                                                  | Driver        |
-|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL source for STEP 7 V5.x)                                                                                                                                                     | `s7`          |
-| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 as function block with 20 inputs: the buffer is in the instance DB (several instances = several ring buffers). Start address `DBX80.0`, because the inputs occupy bytes 0 to 79. | `s7`          |
-| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL source for TIA Portal: *External source files*)                                                                                                                           | `tia` or `s7` |
-| `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 as function block with 20 inputs, **not optimized**: the buffer is in the instance DB `Cycl_Rec_DB` (several instances = several ring buffers). Start address `DBX80.0`.       | `tia` or `s7` |
-| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, data types described)                                                                                                                           | `clx`         |
+| File                           | Controller                                                                                                                                                                                  | Driver        |
+|--------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `Ringpuffer_S7-300_400.scl`    | S7-300/400 (SCL source for STEP 7 V5.x)                                                                                                                                                     | `s7`          |
+| `Ringpuffer_S7-300_400_FB.scl` | S7-300/400 as function block with 20 inputs: the buffer is in the instance DB (several instances = several ring buffers). Start address `DBX80.0`, because the inputs occupy bytes 0 to 79. | `s7`          |
+| `Ringpuffer_S7-1200_1500.scl`  | S7-1200/1500 (SCL source for TIA Portal: *External source files*)                                                                                                                           | `tia` or `s7` |
+| `Ringpuffer_ControlLogix.st`   | ControlLogix/CompactLogix (Structured Text, data types described)                                                                                                                           | `clx`         |
 
 The templates write 10 values of type REAL into a buffer with 100 records; both numbers can be adjusted (notes at the top of each file). Call the block where the values arise regularly: in a cyclic interrupt (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodic task) with e.g. 10 ms or 50 ms.
 
