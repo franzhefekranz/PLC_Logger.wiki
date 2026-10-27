@@ -14,6 +14,8 @@ chmod +x PLCDatenlogger-3.0.0-x86_64.AppImage        # einmalig: ausführbar mac
 
 Auf Raspberry Pi (64-Bit-System) und anderen arm64-Rechnern entsprechend die Datei `…-aarch64.AppImage`. Die Daten (Konfiguration, CSV, Archiv, Ereignisse, Sprachdateien) liegen in `~/PLCDatenlogger`; liegt neben dem AppImage eine Datei `portable.txt`, bleiben sie im Ordner des AppImage. Manche Systeme brauchen für AppImages das Paket `libfuse2` (Ubuntu 22.04: `sudo apt install libfuse2`, Ubuntu 24.04: `libfuse2t64`); ohne FUSE startet es auch mit `--appimage-extract-and-run`.
 
+**Wayland:** Auf Arbeitsoberflächen mit Wayland (z. B. Ubuntu, Fedora, KDE Plasma) starten alle Programme über **XWayland**. Unter reinem Wayland stürzte Qt beim Ziehen eines Diagramm- oder Wertefensters (Dock) ab; über XWayland lassen sich die Fenster zudem frei verschieben und abtrennen. Ein eigenes `QT_QPA_PLATFORM` gilt weiter; mit `PLC_WAYLAND=1` läuft das Programm unter Wayland, dann lassen sich die Docks nicht ziehen (Anordnung über das Menü *Ansicht*). Fehlt XWayland, gilt dasselbe automatisch.
+
 Die Bibliothek **libplctag** (`libplctag.so`) wird beim Bauen aus dem Quelltext übersetzt und ist im AppImage enthalten.
 
 ## Debian-Paket (.deb)
