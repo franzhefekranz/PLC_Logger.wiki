@@ -15,4 +15,4 @@ Für die Kontexthilfe wird die HTML-Fassung `bedienungsanleitung.html` (englisch
 
 ---
 
-← [Linux: AppImage und Debian-Paket (x86_64 und arm64)](Linux-AppImage-und-Debian-Paket-x86_64-und-arm64) · [Fehlersuche](Fehlersuche) →
+← [macOS (Apple Silicon und Intel)](macOS-Apple-Silicon-und-Intel) · [Fehlersuche](Fehlersuche) →

@@ -61,4 +61,4 @@ sudo apt install python3-venv cmake build-essential file libxkbcommon-x11-0 libx
 
 ---
 
-← [Creating the setup file (Windows)](en-Creating-the-setup-file-Windows) · [Help and context help (F1)](en-Help-and-context-help-F1) →
+← [Creating the setup file (Windows)](en-Creating-the-setup-file-Windows) · [macOS (Apple Silicon and Intel)](en-macOS-Apple-Silicon-and-Intel) →
