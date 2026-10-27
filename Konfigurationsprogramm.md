@@ -340,11 +340,13 @@ Möglich mit den Treibern `s7` (S7-300/400, S7-1200/1500 mit PUT/GET), `tia` (S7
 
 **1. Baustein in die Steuerung laden.** Der Knopf **SPS-Vorlagen …** im Blockeditor öffnet den Ordner `vorlagen` mit fertigen Bausteinen:
 
-| Datei                         | Steuerung                                                           | Treiber         |
-|-------------------------------|---------------------------------------------------------------------|-----------------|
-| `Ringpuffer_S7-300_400.scl`   | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                             | `s7`            |
-| `Ringpuffer_S7-1200_1500.scl` | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)         | `tia` oder `s7` |
-| `Ringpuffer_ControlLogix.st`  | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben) | `clx`           |
+| Datei                            | Steuerung                                                                                                                                                                                         | Treiber         |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
+| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                                                                                                                                                           | `s7`            |
+| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`, weil die Eingänge die Bytes 0 bis 79 belegen. | `s7`            |
+| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)                                                                                                                                       | `tia` oder `s7` |
+| `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 als Funktionsbaustein mit 20 Eingängen, **nicht optimiert**: der Puffer liegt im Instanz-DB `Cycl_Rec_DB` (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`.          | `tia` oder `s7` |
+| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben)                                                                                                                               | `clx`           |
 
 Die Vorlagen schreiben 10 Werte vom Typ REAL in einen Puffer mit 100 Datensätzen; beide Zahlen lassen sich anpassen (Hinweise am Anfang jeder Datei). Aufgerufen wird der Baustein dort, wo die Werte gleichmäßig anfallen: im Weckalarm (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodische Task) mit z. B. 10 ms oder 50 ms.
 
