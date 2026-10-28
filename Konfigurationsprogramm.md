@@ -146,6 +146,7 @@ Einzelheiten im Kapitel [PDF-Berichte](PDF-Berichte).
 | Zugriffscode                 | Optional. Ist ein Code gesetzt, muss er beim Aufruf mit `?token=CODE` angegeben werden.                                                                               |
 | Aktualisierung im Browser    | Wie oft die Browserseite neue Daten abholt (200 bis 60000 ms).                                                                                                        |
 | Headless-Modus               | Der Logger startet ohne Oberfläche und zeichnet nur auf (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).                                                     |
+| Headless-Logger              | **Laufende Logger …** zeigt die laufenden Headless-Logger an und beendet sie auf Wunsch sauber; daneben steht, wie viele laufen.                                      |
 | HTTPS (verschlüsselt)        | Verschlüsselte Verbindung. Ohne eigenes Zertifikat erzeugt das Programm einmalig ein selbstsigniertes (Ordner `web_tls`).                                             |
 | Zertifikat / Schlüssel (PEM) | Optional eigenes Zertifikat und Schlüssel (z. B. von der Firmen-CA).                                                                                                  |
 | Anmeldung                    | **Benutzer …** legt Benutzer mit Passwort an (gespeichert wird nur ein Hash). Ohne Benutzer ist keine Anmeldung nötig. Siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung). |
@@ -466,6 +467,7 @@ Das Menü **Datei** des Konfigurationsprogramms enthält:
 - **INI-Datei umwandeln …** – ältere INI-Konfigurationen einmalig in JSON umwandeln (siehe [Ältere INI-Dateien umwandeln](#ältere-ini-dateien-umwandeln)).
 - **Logger mit dieser Konfiguration starten** (`Strg+R`) – speichert und startet den Logger mit dieser Datei.
 - **IO-Check mit dieser Konfiguration starten** – speichert und startet den [IO-Check](IO-Check-Inbetriebnahme) mit den Steuerungen dieser Datei (eigenes Programm).
+- **Headless-Logger anzeigen/beenden …** – laufende Headless-Logger anzeigen und sauber beenden (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).
 
 Der Titel des Fensters zeigt Projektname und Dateiname. Die zuletzt benutzte Datei wird gemerkt (Datei `plc_last.txt`); Logger und Konfigurationsprogramm öffnen sie beim nächsten Start ohne Parameter wieder.
 

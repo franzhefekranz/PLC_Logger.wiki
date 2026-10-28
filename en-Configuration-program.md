@@ -146,6 +146,7 @@ Details in the chapter [PDF reports](en-PDF-reports).
 | Access code             | Optional. If a code is set, it must be given when opening the page with `?token=CODE`.                                                      |
 | Browser refresh         | How often the browser page fetches new data (200 to 60000 ms).                                                                              |
 | Headless mode           | The logger starts without user interface and only records (see [Headless operation (recording only)](en-Headless-operation-recording-only)).                           |
+| Headless loggers        | **Running loggers …** shows the running headless loggers and stops them cleanly on request; next to it is the number of running loggers.    |
 | HTTPS (encrypted)       | Encrypted connection. Without a certificate of your own, the program creates a self-signed one once (folder `web_tls`).                     |
 | Certificate / key (PEM) | Optionally your own certificate and key (e.g. from the company CA).                                                                         |
 | Login                   | **Users …** creates users with password (only a hash is stored). Without users no login is needed. See [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login). |
@@ -437,6 +438,7 @@ The **File** menu of the configuration program contains:
 - **Convert INI file …** – convert older INI configurations once to JSON (see [Converting older INI files](#converting-older-ini-files)).
 - **Start logger with this configuration** (`Ctrl+R`) – saves and starts the logger with this file.
 - **Start IO check with this configuration** – saves and starts the [IO check](en-IO-check-commissioning) with the controllers of this file (separate program).
+- **Show/stop headless loggers …** – show running headless loggers and stop them cleanly (see [Headless operation (recording only)](en-Headless-operation-recording-only)).
 
 The window title shows project name and file name. The last used file is remembered (file `plc_last.txt`); the logger and the configuration program open it again at the next start without parameters.
 
