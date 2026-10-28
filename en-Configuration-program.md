@@ -44,14 +44,15 @@ The upper part of the window is divided into several tabs.
 <li><strong>Active</strong> – disabled controllers are not read.</li>
 </ul>
 <p>Change the list with <strong>+ Controller</strong> and <strong>Remove controller</strong>; when a controller is removed, its variables and blocks move to the first controller.</p>
-<p><strong>Scan network …</strong> finds reachable controllers: in the <em>range</em> (suggestion: the own network, e.g. <code>192.168.0.0/24</code>; also <code>192.168.0.10-50</code> or single addresses, separated by commas) the scan asks for EtherNet/IP devices by broadcast and tries connections on the ports of S7 (102), Modbus (502), EtherNet/IP (44818), OPC UA (4840), ADS (48898), FINS (9600), SLMP (5007) and Keyence (8501). With <em>Read device identity</em> it shows module, order number, station and slot of S7 CPUs, and product name, vendor and serial number of EtherNet/IP devices. Each hit gets a driver suggestion (S7-1200/1500: <code>tia</code>, other S7: <code>s7</code> with the slot found, Logix: <code>clx</code>, OPC UA with endpoint, ADS with AMS Net ID <em>IP</em>.1.1 …); <strong>Add as controller</strong> adds the ticked hits with their address. Addresses already configured are marked and not preselected. Devices behind routers are only found if their range is given; a firewall can block ports.</p>
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzwerksuche.png" class="align-center" style="width:95.0%" alt="images/en/netzwerksuche.png" />
-<figcaption>Scan network: controllers found with identity and driver suggestion; the address already configured is not preselected.</figcaption>
-</figure></td>
+<p><strong>Scan network …</strong> finds reachable controllers: in the <em>range</em> (suggestion: the own network, e.g. <code>192.168.0.0/24</code>; also <code>192.168.0.10-50</code> or single addresses, separated by commas) the scan asks for EtherNet/IP devices by broadcast and tries connections on the ports of S7 (102), Modbus (502), EtherNet/IP (44818), OPC UA (4840), ADS (48898), FINS (9600), SLMP (5007) and Keyence (8501). With <em>Read device identity</em> it shows module, order number, station and slot of S7 CPUs, and product name, vendor and serial number of EtherNet/IP devices. Each hit gets a driver suggestion (S7-1200/1500: <code>tia</code>, other S7: <code>s7</code> with the slot found, Logix: <code>clx</code>, OPC UA with endpoint, ADS with AMS Net ID <em>IP</em>.1.1 …); <strong>Add as controller</strong> adds the ticked hits with their address. Addresses already configured are marked and not preselected. Devices behind routers are only found if their range is given; a firewall can block ports.</p></td>
 </tr>
 </tbody>
 </table>
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzwerksuche.png" class="align-center" style="width:95.0%" alt="images/en/netzwerksuche.png" />
+<figcaption>Scan network: controllers found with identity and driver suggestion; the address already configured is not preselected.</figcaption>
+</figure>
 
 **Connection settings dialog.** The dialog is built from the driver's parameters (text fields, numbers, choice lists, password fields). Rarely needed parameters are in the *Advanced* section. At the bottom the dialog shows whether the required library is installed (✓ or ✗ with error message). On **OK** the driver checks the input (e.g. an empty IP address). The parameters of the built-in drivers are described in the chapter [Controllers and drivers](en-Controllers-and-drivers).
 
