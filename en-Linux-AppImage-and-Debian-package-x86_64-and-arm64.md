@@ -40,6 +40,8 @@ Which systems are suitable? As with the AppImage, the program needs at least the
 - **amd64** (from the GitHub release): Ubuntu 22.04 and newer, Debian 12 and newer, Linux Mint 21 and newer.
 - **arm64** (from the GitHub release): Raspberry Pi OS Bookworm and Trixie (64-bit), Ubuntu 22.04 and newer, Debian 12 and newer. A 32-bit Raspberry Pi OS is not supported (`dpkg --print-architecture` must show `arm64`). Up to version 3.4.0 the arm64 package needed Ubuntu 24.04 or Raspberry Pi OS Trixie.
 
+**Tried:** Raspberry Pi with Ubuntu 24.04 (arm64, `.deb` from version 3.4.0) – controllers with the drivers `s7` and `clx` at the same time, with web server, with user interface and in headless operation.
+
 ## Building
 
 `build_appimage.sh` in the program folder builds the AppImage for the architecture of the computer it runs on:
