@@ -43,7 +43,8 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 <li><strong>Intervall</strong> – Zeit zwischen zwei Messungen dieser Steuerung, 10 bis 60000 ms.</li>
 <li><strong>Aktiv</strong> – abgeschaltete Steuerungen werden nicht gelesen.</li>
 </ul>
-<p>Mit <strong>+ Steuerung</strong> und <strong>Steuerung entfernen</strong> ändern Sie die Liste; beim Entfernen wandern deren Variablen und Blöcke zur ersten Steuerung.</p></td>
+<p>Mit <strong>+ Steuerung</strong> und <strong>Steuerung entfernen</strong> ändern Sie die Liste; beim Entfernen wandern deren Variablen und Blöcke zur ersten Steuerung.</p>
+<p><strong>Netzwerk durchsuchen …</strong> findet erreichbare Steuerungen: Im <em>Bereich</em> (Vorschlag: das eigene Netz, z. B. <code>192.168.0.0/24</code>; auch <code>192.168.0.10-50</code> oder einzelne Adressen, durch Komma getrennt) fragt die Suche per Rundruf nach EtherNet/IP-Geräten und versucht Verbindungen auf die Ports von S7 (102), Modbus (502), EtherNet/IP (44818), OPC UA (4840), ADS (48898), FINS (9600), SLMP (5007) und Keyence (8501). Mit <em>Gerätekennung lesen</em> zeigt sie bei S7-CPUs Baugruppe, Bestellnummer, Station und Steckplatz, bei EtherNet/IP-Geräten Produktname, Hersteller und Seriennummer. Jeder Treffer bekommt einen Treibervorschlag (S7-1200/1500: <code>tia</code>, übrige S7: <code>s7</code> mit dem gefundenen Steckplatz, Logix: <code>clx</code>, OPC UA mit Endpunkt, ADS mit AMS-Net-ID <em>IP</em>.1.1 …); angehakte Treffer übernimmt <strong>Als Steuerung übernehmen</strong> mit ihrer Adresse. Schon konfigurierte Adressen sind gekennzeichnet und nicht vorgewählt. Geräte hinter Routern werden nur gefunden, wenn ihr Bereich angegeben ist; eine Firewall kann Ports sperren.</p></td>
 </tr>
 </tbody>
 </table>
