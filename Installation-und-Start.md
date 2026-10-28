@@ -46,6 +46,13 @@ Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (St
 
 Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger bzw. den IO-Check starten (**Datei › Logger mit dieser Konfiguration starten**, **Datei › IO-Check mit dieser Konfiguration starten**). Der IO-Check hat außerdem ein eigenes Startprogramm: `python src/plc_iocheck_start.py` (installiert: `PLCIOCheck.exe`).
 
+Jedes Programm hat ein eigenes Icon: das „Ti“ des Logos mit einem farbigen Abzeichen. So lassen sich Logger, Konfiguration, IO-Check, Ereignisprotokoll und Headless-Betrieb in Taskleiste, Startmenü und Dock auseinanderhalten. Ein in der Konfiguration eingetragenes eigenes Icon (Reiter *Anzeige*) gilt für Logger und Ereignisprotokoll.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/programm_icons.png" class="align-center" style="width:90.0%" alt="images/programm_icons.png" />
+<figcaption>Icons der Programme (groß und in den Größen der Taskleiste).</figcaption>
+</figure>
+
 ## Vorbereitung der Steuerungen
 
 Der Logger liest nur; er schreibt nichts in die Steuerungen. Was in den Steuerungen einzurichten ist, hängt vom Treiber ab und steht im Kapitel [Steuerungen und Treiber](Steuerungen-und-Treiber) beim jeweiligen Treiber. Kurz:

@@ -46,6 +46,13 @@ Without a file name, the **last used** configuration file is opened (default: `p
 
 The logger can open the configuration program itself (**Config editor** in the toolbar), and the configuration program can start the logger or the IO check (**File › Start logger with this configuration**, **File › Start IO check with this configuration**). The IO check also has a start program of its own: `python src/plc_iocheck_start.py` (installed: `PLCIOCheck.exe`).
 
+Every program has an icon of its own: the “Ti” of the logo with a coloured badge. This way logger, configuration, IO check, event log and headless operation can be told apart in the taskbar, start menu and dock. A custom icon entered in the configuration (tab *Display*) applies to the logger and the event log.
+
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/programm_icons.png" class="align-center" style="width:90.0%" alt="images/en/programm_icons.png" />
+<figcaption>Icons of the programs (large and in taskbar sizes).</figcaption>
+</figure>
+
 ## Preparing the controllers
 
 The logger only reads; it never writes to the controllers. What has to be set up in the controllers depends on the driver and is described for each driver in the chapter [Controllers and drivers](en-Controllers-and-drivers). In short:
