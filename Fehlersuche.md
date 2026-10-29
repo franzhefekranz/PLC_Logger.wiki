@@ -34,7 +34,7 @@
 </tr>
 <tr class="even">
 <td><code>tia</code> mit TLS und Passwort: Programm bricht ab mit „OPENSSL_Uplink: no OPENSSL_Applink“ (Windows)</td>
-<td>Eine fremde bzw. unpassende OpenSSL-DLL wird geladen (z. B. bei selbst gebauten Programmen mit einem anderen Python). Mit den Release-Dateien arbeiten oder mit dem Python von python.org bauen; ohne Passwort tritt der Fehler nicht auf.</td>
+<td>Selbst gebautes Programm mit Python 3.14 (z. B. WinPython 3.14, OpenSSL 3.5): Mit den Release-Dateien arbeiten oder mit Python 3.12 bauen (<code>.venv</code> löschen, <code>BUILD_PYTHON</code> auf dessen <code>python.exe</code> setzen); <code>build.bat</code> weist darauf hin. Ohne Passwort tritt der Fehler nicht auf.</td>
 </tr>
 <tr class="odd">
 <td><code>logo</code>: keine Verbindung</td>
