@@ -347,59 +347,30 @@ Möglich mit den Treibern `s7` (S7-300/400, S7-1200/1500 mit PUT/GET), `tia` (S7
 
 **1. Baustein in die Steuerung laden.** Der Knopf **SPS-Vorlagen …** im Blockeditor öffnet den Ordner `vorlagen` mit fertigen Bausteinen:
 
-| Datei                            | Steuerung                                                                                                                                                                                         | Treiber         |
-|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
-| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                                                                                                                                                           | `s7`            |
-| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`, weil die Eingänge die Bytes 0 bis 79 belegen. | `s7`            |
-| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)                                                                                                                                       | `tia` oder `s7` |
-| `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 als Funktionsbaustein mit 20 Eingängen, **nicht optimiert**: der Puffer liegt im Instanz-DB `Cycl_Rec_DB` (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`.          | `tia` oder `s7` |
-| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben)                                                                                                                               | `clx`           |
+| Datei                            | Steuerung                                                                                                                                                                                                                                                      | Treiber         |
+|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
+| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                                                                                                                                                                                                                        | `s7`            |
+| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`, weil die Eingänge die Bytes 0 bis 79 belegen.                                                              | `s7`            |
+| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)                                                                                                                                                                                                    | `tia` oder `s7` |
+| `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB `Cycl_Rec_DB` (mehrere Instanzen = mehrere Ringpuffer). `tia`: Startadresse `Cycl_Rec_DB` (FB darf optimiert sein); absolut `DBX80.0` (FB nicht optimiert, wie geliefert). | `tia` oder `s7` |
+| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben)                                                                                                                                                                                            | `clx`           |
 
 Die Vorlagen schreiben 10 Werte vom Typ REAL in einen Puffer mit 100 Datensätzen; beide Zahlen lassen sich anpassen (Hinweise am Anfang jeder Datei). Aufgerufen wird der Baustein dort, wo die Werte gleichmäßig anfallen: im Weckalarm (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodische Task) mit z. B. 10 ms oder 50 ms.
 
 **2. Ringpuffer im Blockeditor anlegen.** Ein Block wird zum Ringpuffer, sobald in der Spalte **Ringpuffer** die Anzahl der Datensätze steht (*aus* = normaler Block):
 
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 75%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Feld</th>
-<th>Ringpuffer</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Startadresse</td>
-<td><code>s7</code>, <code>tia</code>: Adresse des Zählers am Anfang des Puffers in einem <strong>nicht optimierten</strong> Datenbaustein, z. B. <code>DB100.DBX0.0</code>. <code>clx</code>: Tag des Puffers,
-<ol start="26" type="a">
-<li><ol start="2" type="A">
-<li><code>Puffer</code> oder <code>Program:Main.Puffer</code>.</li>
-</ol></li>
-</ol></td>
-</tr>
-<tr class="even">
-<td>Format</td>
-<td>Datentyp der Werte: <code>INT</code>, <code>DINT</code>, <code>REAL</code> (<code>s7</code>/<code>tia</code> zusätzlich <code>WORD</code>, <code>UINT</code>, <code>DWORD</code>, <code>UDINT</code>, <code>LREAL</code>; <code>clx</code> zusätzlich <code>UINT</code>, <code>UDINT</code>, <code>LREAL</code>). Binärsignale als <code>INT</code> 0/1 ablegen.</td>
-</tr>
-<tr class="odd">
-<td>Anzahl</td>
-<td>Werte je Datensatz (wie in der Steuerung).</td>
-</tr>
-<tr class="even">
-<td>Ringpuffer</td>
-<td>Datensätze im Puffer (wie in der Steuerung).</td>
-</tr>
-</tbody>
-</table>
+| Feld         | Ringpuffer                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Startadresse | `s7`: Adresse des Zählers am Anfang des Puffers in einem **nicht optimierten** Datenbaustein, z. B. `DB100.DBX0.0`. `tia`: **Name des Puffers** – des DB bzw. der Struktur mit `Zaehler` und `Daten`, z. B. `PLC_Ringpuffer`, `Cycl_Rec_DB` oder `Anlage_DB.Puffer`; der Baustein darf **optimiert** sein. Alternativ wie bei `s7` die absolute Adresse (nur nicht optimiert, bei großen Puffern schneller). `clx`: Tag des Puffers, z. B. `Puffer` oder `Program:Main.Puffer`. |
+| Format       | Datentyp der Werte: `INT`, `DINT`, `REAL` (`s7`/`tia` zusätzlich `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` zusätzlich `UINT`, `UDINT`, `LREAL`). Binärsignale als `INT` 0/1 ablegen.                                                                                                                                                                                                                                                                                     |
+| Anzahl       | Werte je Datensatz (wie in der Steuerung).                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Ringpuffer   | Datensätze im Puffer (wie in der Steuerung).                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 Die Elemente heißen wie bei Blöcken `Name[0]`, `Name[1]` … und lassen sich im Baum umbenennen und anderen Diagrammen zuordnen. **Markierten Block testen** holt den Puffer einmal ab und zeigt Zählerstand, Anzahl der Datensätze, ihren mittleren Abstand und die jüngsten Werte.
 
 **3. Leseintervall und Puffergröße.** Das **Intervall** der Steuerung (Tabelle der Steuerungen) ist hier das Leseintervall: Es bestimmt nur, wie oft abgeholt wird. Der Puffer muss die Datensätze von mindestens drei Leseintervallen fassen: *Datensätze ≥ 3 × Leseintervall ÷ Zykluszeit*. Beispiel: 10-ms-Weckalarm und 250 ms Leseintervall → mindestens 75 Datensätze (die Vorlagen haben 100); 50 ms und 500 ms → mindestens 30.
 
-**Aufbau des Puffers** (S7: nicht optimierter DB, Startadresse gerade; Logix: UDT mit genau diesen Namen):
+**Aufbau des Puffers** (S7 mit absoluter Adresse: nicht optimierter DB, Startadresse gerade; `tia` mit Namen und Logix: genau diesen Namen; die Arrays dürfen bei `tia` auch bei 1 beginnen):
 
 ``` text
 Zaehler          DINT     Anzahl der bisher geschriebenen Datensätze (1, 2, 3 …)
