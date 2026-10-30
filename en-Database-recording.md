@@ -15,11 +15,6 @@ The measurements can be written to a database **in addition to or instead of** t
 | Test database | Connects, creates the table and reports the result. |
 | Storage … | Shows the space used by the table and the whole database and the number of values. SQLite: file size, table, exact count. MariaDB and PostgreSQL/TimescaleDB: table and database, count estimated. QuestDB (from 8.2) and InfluxDB 3: table and count (InfluxDB without the values of the last minutes). Prometheus: only the whole database. **VictoriaMetrics:** whole database (space, values, bytes per value, retention, free space), the metric per project (values, variables, oldest value), the growth of the last 24 hours and the space needed at full retention estimated from it. |
 
-<figure class="align-center">
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/speicherplatz.png" style="width:50.0%" alt="images/en/speicherplatz.png" />
-<figcaption><strong>Storage …</strong> with VictoriaMetrics: whole database, per project and space needed.</figcaption>
-</figure>
-
 **Table structure** (one row per value, “narrow” format):
 
 | Column | Type | Content |
@@ -82,11 +77,6 @@ last_over_time(messwerte_wert{projekt="Anlage 1"}[1h])         # latest value pe
 - **Grafana dashboard like in the logger:** **File › Export Grafana dashboard …** in the configuration program saves a dashboard as a JSON file; upload it in Grafana via *Dashboards › New › Import* and choose the data source of the database. Taken over are the pages (as rows; layout *Tabs*: only the first one expanded), the arrangement of the charts (one below the other, side by side, grid), per chart the variables with colours, Y axes (left/right, fixed limits, axis name) and BOOL as a step line, the time range (*Window \[s\]*) and a selection **Project** at the top of the dashboard – so one dashboard serves several plants with the same configuration. Possible with VictoriaMetrics, Prometheus, TimescaleDB/PostgreSQL, MariaDB, QuestDB and InfluxDB 3 (not SQLite). After changes to charts, export again and overwrite on import.
 - **Up-to-dateness in Grafana:** the dashboard queries again every **5 s** (smallest default of Grafana). VictoriaMetrics does not show the **last 30 s** in queries yet. The logger's web server is meant for the live display; if you still want Grafana faster, change it *optionally*: in Grafana `min_refresh_interval = 1s` (`grafana.ini` or `GF_DASHBOARDS_MIN_REFRESH_INTERVAL`) and the refresh of the dashboard at the top right, for VictoriaMetrics the start parameter `-search.latencyOffset=2s`. Both lines are ready (commented out) in `docker/docker-compose.yml`.
 - **Test environment:** in the folder `docker`, `docker compose up -d` starts TimescaleDB, QuestDB, InfluxDB 3 Core, VictoriaMetrics, Prometheus and Grafana with ready-made data sources (access data in `docker/.env`). SQLite files can be read with Grafana's SQLite plugin.
-
-<figure class="align-center">
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/grafana_dashboard.png" style="width:100.0%" alt="images/en/grafana_dashboard.png" />
-<figcaption>Exported Grafana dashboard (VictoriaMetrics): layout, axes and colours as in the logger, at the top the selection <em>Project</em>.</figcaption>
-</figure>
 
 ## Read mode: displaying recordings from the database
 
