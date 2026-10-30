@@ -15,6 +15,11 @@ Die Messwerte lassen sich **zusätzlich oder statt** der CSV-Datei in eine Daten
 | Datenbank testen | Verbindet sich, legt die Tabelle an und meldet das Ergebnis. |
 | Speicherplatz … | Zeigt den belegten Platz der Tabelle und der ganzen Datenbank sowie die Anzahl der Werte. SQLite: Dateigröße, Tabelle, genaue Anzahl. MariaDB und PostgreSQL/TimescaleDB: Tabelle und Datenbank, Anzahl geschätzt. QuestDB (ab 8.2) und InfluxDB 3: Tabelle und Anzahl (InfluxDB ohne die Werte der letzten Minuten). Prometheus: nur die ganze Datenbank. **VictoriaMetrics:** ganze Datenbank (Platz, Werte, Byte je Wert, Aufbewahrung, freier Platz), die Metrik je Projekt (Werte, Variablen, ältester Wert), der Zuwachs der letzten 24 Stunden und der daraus geschätzte Platzbedarf bei voller Aufbewahrung. |
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/speicherplatz.png" style="width:50.0%" alt="images/speicherplatz.png" />
+<figcaption><strong>Speicherplatz …</strong> bei VictoriaMetrics: ganze Datenbank, je Projekt und Platzbedarf.</figcaption>
+</figure>
+
 **Tabellenaufbau** (eine Zeile je Wert, „schmales“ Format):
 
 | Spalte | Typ | Inhalt |
@@ -77,6 +82,11 @@ last_over_time(messwerte_wert{projekt="Anlage 1"}[1h])         # letzter Wert je
 - **Grafana-Dashboard wie im Logger:** **Datei › Grafana-Dashboard exportieren …** im Konfigurationsprogramm speichert ein Dashboard als JSON-Datei; in Grafana über *Dashboards › New › Import* hochladen und die Datenquelle der Datenbank wählen. Übernommen werden Seiten (als Zeilen; Anordnung *Tabs*: nur die erste aufgeklappt), die Anordnung der Diagramme (untereinander, nebeneinander, Raster), je Diagramm die Variablen mit Farben, Y-Achsen (links/rechts, feste Grenzen, Achsenname) und BOOL als Treppenlinie, der Zeitbereich (*Fenster \[s\]*) und eine Auswahl **Projekt** oben im Dashboard – so dient ein Dashboard mehreren Anlagen mit gleicher Konfiguration. Möglich mit VictoriaMetrics, Prometheus, TimescaleDB/PostgreSQL, MariaDB, QuestDB und InfluxDB 3 (nicht SQLite). Nach Änderungen an Diagrammen erneut exportieren und beim Import überschreiben.
 - **Aktualität in Grafana:** Das Dashboard fragt alle **5 s** neu ab (kleinste Vorgabe von Grafana). VictoriaMetrics zeigt in Abfragen die **letzten 30 s** noch nicht an. Für die laufende Anzeige ist der Webserver des Loggers gedacht; wer Grafana trotzdem schneller will, stellt *optional* um: in Grafana `min_refresh_interval = 1s` (`grafana.ini` bzw. `GF_DASHBOARDS_MIN_REFRESH_INTERVAL`) und die Aktualisierung des Dashboards oben rechts, bei VictoriaMetrics den Startparameter `-search.latencyOffset=2s`. In `docker/docker-compose.yml` stehen beide Zeilen auskommentiert bereit.
 - **Testumgebung:** Im Ordner `docker` startet `docker compose up -d` TimescaleDB, QuestDB, InfluxDB 3 Core, VictoriaMetrics, Prometheus und Grafana mit fertig eingerichteten Datenquellen (Zugangsdaten in `docker/.env`). SQLite-Dateien lassen sich mit dem SQLite-Plugin von Grafana lesen.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/grafana_dashboard.png" style="width:100.0%" alt="images/grafana_dashboard.png" />
+<figcaption>Exportiertes Grafana-Dashboard (VictoriaMetrics): Anordnung, Achsen und Farben wie im Logger, oben die Auswahl <em>Projekt</em>.</figcaption>
+</figure>
 
 ## Lesemodus: Aufzeichnungen aus der Datenbank anzeigen
 
