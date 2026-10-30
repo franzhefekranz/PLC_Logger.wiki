@@ -1,7 +1,7 @@
 # IO-Check (Inbetriebnahme)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_fenster.png" class="align-center" style="width:95.0%" alt="images/iocheck_fenster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_fenster.png" style="width:95.0%" alt="images/iocheck_fenster.png" />
 <figcaption>Das IO-Check-Fenster: Signalliste mit Live-Werten und Status, rechts „Was hat sich bewegt?“.</figcaption>
 </figure>
 
@@ -16,33 +16,24 @@ Der IO-Check hilft bei der Inbetriebnahme, alle Ein- und Ausgänge einer Anlage 
 
 **▶ Lesen starten** (F5) verbindet sich mit den Steuerungen; mit **Demo** werden die Signale simuliert (zum Ausprobieren ohne Steuerung).
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Der IO-Check liest nur. Ausgänge werden wie bisher über das Engineering-Werkzeug (Beobachtungs-/Forcetabelle) bzw. das Programm geschaltet und im IO-Check abgehakt.
-
-</div>
+> [!NOTE]
+> Der IO-Check liest nur. Ausgänge werden wie bisher über das Engineering-Werkzeug (Beobachtungs-/Forcetabelle) bzw. das Programm geschaltet und im IO-Check abgehakt.
 
 ## IO-Liste importieren
 
 **IO-Liste importieren …** übernimmt eine CSV-, Excel- oder ODS-Tabelle (LibreOffice), z. B. aus EPLAN, die Variablentabelle des TIA Portals (Export nach Excel) oder eine eigene Liste. Die Spalten werden an ihrer Überschrift erkannt (Groß-/Kleinschreibung egal):
 
-| Feld              | Erkannte Überschriften (Auswahl)                                                                                                               |
-|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| Adresse (Pflicht) | Adresse, Address, Logische Adresse / Logical Address, Operand, Tag-Name, NodeId                                                                |
-| Symbol            | Symbol, Name, Variable, Signal                                                                                                                 |
-| Kommentar         | Kommentar, Comment, Beschreibung, Funktion, Bezeichnung                                                                                        |
-| BMK               | BMK, Betriebsmittelkennzeichen, Kennzeichen, AKZ                                                                                               |
-| Gruppe            | Gruppe, Schrank, Baugruppe, Ort, Station, Modul                                                                                                |
-| Typ               | Typ, Art, Signalart (DI/DO/AI/AO, DE/DA/AE/AA, Eingang/Ausgang …)                                                                              |
-| Datentyp          | Datentyp, Data Type (Bool, Int, Word, Real …)                                                                                                  |
-| Steuerung         | Steuerung, SPS, PLC – Name der Steuerung in der Konfiguration; leer = erste                                                                    |
-| Messbereich       | Messbereich (z. B. `0 … 10 bar`, `4-20 mA`) oder getrennt *Messbereich von/bis*, *Einheit*; Rohwerte mit *Rohwert min/max* (Vorgabe 0 … 27648) |
+| Feld | Erkannte Überschriften (Auswahl) |
+|----|----|
+| Adresse (Pflicht) | Adresse, Address, Logische Adresse / Logical Address, Operand, Tag-Name, NodeId |
+| Symbol | Symbol, Name, Variable, Signal |
+| Kommentar | Kommentar, Comment, Beschreibung, Funktion, Bezeichnung |
+| BMK | BMK, Betriebsmittelkennzeichen, Kennzeichen, AKZ |
+| Gruppe | Gruppe, Schrank, Baugruppe, Ort, Station, Modul |
+| Typ | Typ, Art, Signalart (DI/DO/AI/AO, DE/DA/AE/AA, Eingang/Ausgang …) |
+| Datentyp | Datentyp, Data Type (Bool, Int, Word, Real …) |
+| Steuerung | Steuerung, SPS, PLC – Name der Steuerung in der Konfiguration; leer = erste |
+| Messbereich | Messbereich (z. B. `0 … 10 bar`, `4-20 mA`) oder getrennt *Messbereich von/bis*, *Einheit*; Rohwerte mit *Rohwert min/max* (Vorgabe 0 … 27648) |
 
 Fehlen Typ und Datentyp, werden sie aus der Adresse abgeleitet: `E0.0`/`%I0.0` = Digitaleingang, `A4.0`/`%Q4.0` = Digitalausgang, `EW256`/`%IW256`/`PEW256` = Analogeingang, `AW`/`%QW` = Analogausgang. Für den Treiber `s7` werden `%` und `P` entfernt, für `ads` die TwinCAT-Schreibweise (`%IX0.1`) und für `tia` der Symbolname (`IArea.<Name>`) verwendet. Zeilen ohne Adresse (Zwischenüberschriften) und doppelte Adressen entfallen. Beim zweiten Import lässt sich die Liste ersetzen oder ergänzen. Die Meldung nach dem Import nennt die erkannten Spalten.
 
@@ -66,8 +57,8 @@ Der Knopf **Was hat sich bewegt?** in der Werkzeugleiste blendet die Seitenleist
 
 ## Analogwerte prüfen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_analog.png" class="align-center" style="width:90.0%" alt="images/iocheck_analog.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_analog.png" style="width:90.0%" alt="images/iocheck_analog.png" />
 <figcaption>Analogwert mit Drahtbruchprüfung und optionalen Prüfpunkten.</figcaption>
 </figure>
 
@@ -85,8 +76,8 @@ Ist ein Analogsignal gewählt, zeigt das Feld **Analogwert** den skalierten Wert
 
 ## Matrix und Bereiche scannen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_matrix.png" class="align-center" style="width:90.0%" alt="images/iocheck_matrix.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_matrix.png" style="width:90.0%" alt="images/iocheck_matrix.png" />
 <figcaption>Matrix: Ein-/Ausgänge als LEDs, geprüfte grün mit Haken.</figcaption>
 </figure>
 
@@ -96,8 +87,8 @@ Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen
 - Hintergrund grün mit ✓ = geprüft, rot mit ✗ = Fehler, grau mit – = übersprungen. Ein blauer Punkt bedeutet: 0→1 gesehen, aber noch nicht wieder 1→0. Ein gelber Rahmen markiert einen eben erfolgten Wechsel, ein blauer Rahmen das gewählte Signal.
 - Klick wählt das Signal (auch in der Liste), Doppelklick schaltet OK ein/aus, Rechtsklick öffnet die Statusauswahl; der Tooltip zeigt Symbol, Kommentar, BMK und Status.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_scan.png" class="align-center" style="width:60.0%" alt="images/iocheck_scan.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_scan.png" style="width:60.0%" alt="images/iocheck_scan.png" />
 <figcaption>Bereiche ohne IO-Liste scannen.</figcaption>
 </figure>
 
@@ -109,8 +100,8 @@ Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen
 
 ## Auf Smartphone oder Tablet prüfen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil.png" class="align-center" style="width:45.0%" alt="images/iocheck_mobil.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil.png" style="width:45.0%" alt="images/iocheck_mobil.png" />
 <figcaption>IO-Check auf dem Smartphone: Signal gewählt, unten die Statusknöpfe.</figcaption>
 </figure>
 
@@ -118,8 +109,8 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 
 - Reiter **Liste** (Suche, Filter nach Gruppe und Status), **Matrix** (LEDs wie am PC) und **Bewegt** (letzte Wechsel). Ein Antippen wählt ein Signal; unten erscheinen Wert, **✓ OK**, **✗ Fehler** (mit Bemerkung), **Übersprungen**, **Zurück**, das Bemerkungsfeld und bei Analogeingängen die Drahtbruchprüfung und die Prüfpunkte (automatische Übernahme wie am PC, solange das Signal auf dem Gerät gewählt ist).
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil_matrix.png" class="align-center" style="width:45.0%" alt="images/iocheck_mobil_matrix.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil_matrix.png" style="width:45.0%" alt="images/iocheck_mobil_matrix.png" />
 <figcaption>Matrix und Vertauschungswarnung auf dem Smartphone.</figcaption>
 </figure>
 
@@ -130,8 +121,8 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 
 ## Abnahmeprotokoll (PDF)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_protokoll.png" class="align-center" style="width:70.0%" alt="images/iocheck_protokoll.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_protokoll.png" style="width:70.0%" alt="images/iocheck_protokoll.png" />
 <figcaption>Erste Seite eines Abnahmeprotokolls.</figcaption>
 </figure>
 

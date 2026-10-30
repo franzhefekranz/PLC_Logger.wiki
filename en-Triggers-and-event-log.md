@@ -6,21 +6,21 @@ A **trigger** monitors a condition on the variables, e.g. `{Temperatur} > 80`. A
 
 Configuration program, tab **Triggers & events** → **Edit triggers …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/trigger_editor.png" class="align-center" style="width:90.0%" alt="images/en/trigger_editor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/trigger_editor.png" style="width:90.0%" alt="images/en/trigger_editor.png" />
 <figcaption>The trigger editor: one row per trigger, faulty rows are marked red.</figcaption>
 </figure>
 
-| Column       | Meaning                                                                                                                                                                                                                                                                                                                                                                     |
-|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Active       | Only active triggers are evaluated. Disabled triggers may also be faulty (e.g. after renaming a variable).                                                                                                                                                                                                                                                                  |
-| Name         | Name of the trigger (unique, without `;`); written to the event log.                                                                                                                                                                                                                                                                                                        |
-| Condition    | Expression as for [calculated variables](en-Configuration-program#calculated-variables-formulas). Result not equal to 0 = met. Examples: `{Temperatur} > 80`, `{Druck} < 2 and {Pumpe} == 1`, `abs(ddt({Füllstand})) > 5`, `{Störung} == 1`. Variables without value (no connection) count as *not met*. **Edit condition …** (or double-click) opens the formula editor with variable list and test values. |
-| Message text | Text of the entry. `{Name}` is replaced by the value of the variable at the time of the event, e.g. `Temperature too high: {Temperatur} °C`. Empty = the condition itself.                                                                                                                                                                                                  |
-| Priority     | *Info*, *Warning* or *Alarm* (colour in the viewer, filter).                                                                                                                                                                                                                                                                                                                |
-| Delay        | The condition must be met **continuously** for this many seconds before the event is raised (suppresses short peaks). 0 = immediately.                                                                                                                                                                                                                                      |
-| Clear        | Also log the end of the event (condition false again).                                                                                                                                                                                                                                                                                                                      |
-| Acknowledge  | The event must be acknowledged and is counted in the status bar until then. Without tick it is only logged.                                                                                                                                                                                                                                                                 |
+| Column | Meaning |
+|----|----|
+| Active | Only active triggers are evaluated. Disabled triggers may also be faulty (e.g. after renaming a variable). |
+| Name | Name of the trigger (unique, without `;`); written to the event log. |
+| Condition | Expression as for [calculated variables](en-Configuration-program#calculated-variables-formulas). Result not equal to 0 = met. Examples: `{Temperatur} > 80`, `{Druck} < 2 and {Pumpe} == 1`, `abs(ddt({Füllstand})) > 5`, `{Störung} == 1`. Variables without value (no connection) count as *not met*. **Edit condition …** (or double-click) opens the formula editor with variable list and test values. |
+| Message text | Text of the entry. `{Name}` is replaced by the value of the variable at the time of the event, e.g. `Temperature too high: {Temperatur} °C`. Empty = the condition itself. |
+| Priority | *Info*, *Warning* or *Alarm* (colour in the viewer, filter). |
+| Delay | The condition must be met **continuously** for this many seconds before the event is raised (suppresses short peaks). 0 = immediately. |
+| Clear | Also log the end of the event (condition false again). |
+| Acknowledge | The event must be acknowledged and is counted in the status bar until then. Without tick it is only logged. |
 
 A trigger fires **once per edge**: only when the condition becomes false and then true again is a new event created. The triggers are checked with every measurement cycle – also in headless operation – and apply from the next start of the recording. In demo mode without own triggers there are two example triggers (*Übertemperatur*, *Druck niedrig*).
 
@@ -39,8 +39,8 @@ ID;Zeit;Art;Trigger;Priorität;Text;Benutzer
 
 ## Display in the status bar
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_statusleiste.png" class="align-center" alt="images/en/ereignis_statusleiste.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_statusleiste.png" alt="images/en/ereignis_statusleiste.png" />
 <figcaption>Red background: three events are not yet acknowledged.</figcaption>
 </figure>
 
@@ -48,8 +48,8 @@ On the right of the status bar the button **🔔** shows the number of open (not
 
 ## Event viewer and acknowledgement
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_viewer.png" class="align-center" style="width:90.0%" alt="images/en/ereignis_viewer.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_viewer.png" style="width:90.0%" alt="images/en/ereignis_viewer.png" />
 <figcaption>The event viewer: open events coloured by priority, completed ones grey.</figcaption>
 </figure>
 
@@ -60,8 +60,8 @@ On the right of the status bar the button **🔔** shows the number of open (not
 - **Show in chart** (button or right-click on a row, only in the logger): the logger switches to offline mode and shows the time range around the event, **ruler 1** on the start (coming), **ruler 2** on the end (going). If the values are no longer in memory, it loads them from the database of the configuration (if one is set; 10 minutes before and after the event), otherwise the matching CSV file from the CSV folder or the archive.
 - **Open folder** shows the event file in the file manager.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_diagramm.png" class="align-center" style="width:95.0%" alt="images/en/ereignis_diagramm.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/ereignis_diagramm.png" style="width:95.0%" alt="images/en/ereignis_diagramm.png" />
 <figcaption>After “Show in chart”: time range around the event, ruler 1 on coming, ruler 2 on going.</figcaption>
 </figure>
 
@@ -79,8 +79,8 @@ The installed version has the shortcut *PLC Ereignisprotokoll* in the start menu
 
 When an event comes, the logger can pass it on immediately – by **e-mail**, into a **Microsoft Teams** or **Slack** channel, to any **webhook** (JSON), as a **push message to the phone** with the app *ntfy* or via **Telegram**. Set it up in the configuration program, tab *Triggers & events*, **Notifications …**; next to it you see whether and where notifications go.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/benachrichtigungen.png" class="align-center" style="width:60.0%" alt="images/en/benachrichtigungen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/benachrichtigungen.png" style="width:60.0%" alt="images/en/benachrichtigungen.png" />
 <figcaption>Notifications: at the top when to notify, below one tab per channel.</figcaption>
 </figure>
 
@@ -103,17 +103,8 @@ The message contains priority, trigger, message text, time, project and computer
 
 **Send test message** sends a test via all enabled channels and shows ✓ or the error for each channel. Sending happens in the background, recording does not wait for it; errors (server not reachable, wrong login) are shown in the status bar or the log file. Notifications also work in headless operation – the computer needs access to the mail server or the internet for this.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Passwords and tokens are stored in plain text in the configuration file. Make the file accessible to authorised persons only and use a separate account for e-mail.
-
-</div>
+> [!NOTE]
+> Passwords and tokens are stored in plain text in the configuration file. Make the file accessible to authorised persons only and use a separate account for e-mail.
 
 ## Notes (own entries)
 
@@ -122,8 +113,8 @@ Besides the triggers, **notes can be written by hand** to the event log, e.g. �
 - In the logger: **File → Note to the event log …** (Ctrl+M). In offline mode the time of **ruler 1** is preset – so a point in the trend can be commented afterwards.
 - In the event viewer: **Add note …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/notiz.png" class="align-center" alt="images/en/notiz.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/notiz.png" alt="images/en/notiz.png" />
 <figcaption>Time, text and author of a note.</figcaption>
 </figure>
 

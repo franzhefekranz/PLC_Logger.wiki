@@ -36,20 +36,20 @@ python src/plc_logger.py [file.json]     # logger (user interface or headless)
 
 Without a file name, the **last used** configuration file is opened (default: `plc_config.json`). The file name is arbitrary. Further logger parameters:
 
-| Parameter                           | Effect                                                                               |
-|-------------------------------------|--------------------------------------------------------------------------------------|
+| Parameter | Effect |
+|----|----|
 | `file.json` or `--config file.json` | Configuration file to use (and to open again at the next start without a file name). |
-| `--headless`                        | Start without user interface, record only (overrides the configuration).             |
-| `--gui`                             | Open the user interface even if the configuration asks for *headless*.               |
-| `--demo`                            | Simulated values instead of a PLC connection (see [Demo mode](en-Demo-mode)).         |
-| `--iocheck`                         | Open only the [IO check](en-IO-check-commissioning) (commissioning: check the signal list).          |
+| `--headless` | Start without user interface, record only (overrides the configuration). |
+| `--gui` | Open the user interface even if the configuration asks for *headless*. |
+| `--demo` | Simulated values instead of a PLC connection (see [Demo mode](en-Demo-mode)). |
+| `--iocheck` | Open only the [IO check](en-IO-check-commissioning) (commissioning: check the signal list). |
 
 The logger can open the configuration program itself (**Config editor** in the toolbar), and the configuration program can start the logger or the IO check (**File › Start logger with this configuration**, **File › Start IO check with this configuration**). The IO check also has a start program of its own: `python src/plc_iocheck_start.py` (installed: `PLCIOCheck.exe`).
 
 Every program has an icon of its own: the “Ti” of the logo with a coloured badge. This way logger, configuration, IO check, event log and headless operation can be told apart in the taskbar, start menu and dock. A custom icon entered in the configuration (tab *Display*) applies to the logger and the event log.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/programm_icons.png" class="align-center" style="width:90.0%" alt="images/en/programm_icons.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/programm_icons.png" style="width:90.0%" alt="images/en/programm_icons.png" />
 <figcaption>Icons of the programs (large and in taskbar sizes).</figcaption>
 </figure>
 
@@ -78,8 +78,8 @@ The PC firewall must allow the connections on the ports mentioned.
 
 When the logger and the configuration program start, the **start screen** appears:
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/startbild.png" class="align-center" style="width:80.0%" alt="images/en/startbild.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/startbild.png" style="width:80.0%" alt="images/en/startbild.png" />
 <figcaption>Start screen of the configuration program: choose or create a configuration.</figcaption>
 </figure>
 

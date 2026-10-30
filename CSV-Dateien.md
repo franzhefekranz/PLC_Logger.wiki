@@ -41,17 +41,8 @@ Damit Platte bzw. Datenbank nicht volllaufen, löscht der Logger alte Aufzeichnu
 
 Geprüft wird beim Start der Aufzeichnung und danach stündlich, auch im Headless-Betrieb. Was gelöscht wurde, steht in der Statuszeile bzw. im Log („\[Aufräumen\] …“).
 
-<div class="warning">
-
-<div class="title">
-
-Warning
-
-</div>
-
-Gelöschte Aufzeichnungen lassen sich nicht wiederherstellen. Grenzen so wählen, dass die Daten so lange erhalten bleiben, wie sie gebraucht werden (z. B. Aufbewahrungspflichten).
-
-</div>
+> [!WARNING]
+> Gelöschte Aufzeichnungen lassen sich nicht wiederherstellen. Grenzen so wählen, dass die Daten so lange erhalten bleiben, wie sie gebraucht werden (z. B. Aufbewahrungspflichten).
 
 ## Format
 
@@ -65,17 +56,17 @@ Gelöschte Aufzeichnungen lassen sich nicht wiederherstellen. Grenzen so wählen
 <col style="width: 80%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Spalte</th>
 <th>Inhalt</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>Zeit</code></td>
 <td>Zeitstempel mit Millisekunden, z. B. <code>2026-10-11 10:59:30.927</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>Epoch</code></td>
 <td>Unix-Zeit in Sekunden mit drei Nachkommastellen (Millisekunden),
 <ol start="26" type="a">
@@ -84,7 +75,7 @@ Gelöschte Aufzeichnungen lassen sich nicht wiederherstellen. Grenzen so wählen
 </ol></li>
 </ol></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Variablen</td>
 <td>Eine Spalte je Variable, benannt nach dem Variablennamen. Ein leeres Feld bedeutet: kein gültiger Wert.</td>
 </tr>
@@ -99,17 +90,8 @@ Zeit;Epoch;Temperatur;Pumpe
 2026-10-11 10:59:31.127;1791716371.127;51.301;1
 ```
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Wird die Datei in Excel geöffnet, zeigt Excel Millisekunden nur an, wenn die Spalte entsprechend formatiert ist (benutzerdefiniertes Zahlenformat `TT.MM.JJJJ hh:mm:ss,000`). Die Werte in der Datei selbst enthalten die Millisekunden immer.
-
-</div>
+> [!NOTE]
+> Wird die Datei in Excel geöffnet, zeigt Excel Millisekunden nur an, wenn die Spalte entsprechend formatiert ist (benutzerdefiniertes Zahlenformat `TT.MM.JJJJ hh:mm:ss,000`). Die Werte in der Datei selbst enthalten die Millisekunden immer.
 
 ## CSV-Datei laden
 
@@ -128,8 +110,8 @@ Wer die Dateien nur ansehen will, wählt sie einfach zusammen in **CSV laden** �
 
 ## Werte exportieren (CSV/Excel)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/export_dialog.png" class="align-center" style="width:55.0%" alt="images/export_dialog.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/export_dialog.png" style="width:55.0%" alt="images/export_dialog.png" />
 <figcaption>Dialog „Werte exportieren“.</figcaption>
 </figure>
 

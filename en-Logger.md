@@ -2,30 +2,30 @@
 
 ## Controls
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_hauptfenster.png" class="align-center" style="width:90.0%" alt="images/en/logger_hauptfenster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_hauptfenster.png" style="width:90.0%" alt="images/en/logger_hauptfenster.png" />
 <figcaption>The main window of the logger with toolbar, charts, value table and status bar.</figcaption>
 </figure>
 
 Toolbar (top):
 
-| Element              | Function                                                                                                                                                 |
-|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **▶ Start / ■ Stop** | Starts or ends recording and CSV logging.                                                                                                                |
-| **Online / Offline** | Switches between continuous display and review.                                                                                                          |
-| **Load CSV**         | Opens saved CSV files for viewing (offline mode).                                                                                                        |
-| **Config editor**    | Starts the configuration program.                                                                                                                        |
-| **Value display**    | Shows or hides the value table (right).                                                                                                                  |
-| **Bars**             | Shows or hides the narrow bars next to the charts.                                                                                                       |
-| **Y auto**           | Active: all Y axes are scaled automatically and override fixed ranges. Inactive: the settings of the configuration apply.                                |
-| **Bool in chart**    | Additionally draws BOOL variables as a filled step line in the chart (depending on the Y axis). Default: off, BOOLs appear only as strips in the legend. |
-| **Reset rulers**     | Sets the two rulers (offline) to one third and two thirds of the visible time range.                                                                     |
-| **Demo**             | Simulated values instead of a PLC (see [Demo mode](en-Demo-mode)).                                                                                        |
-| **Zoom rectangle**   | Active: drag a region with the left mouse button; time and values of this chart are enlarged to it (see [Zooming and time axes](#zoomen)).               |
-| **Align time axes**  | All charts show the time range of the chart used last again.                                                                                             |
-| **Reset zoom**       | Scale the Y axes as configured again and align the time axes.                                                                                            |
-| **Screenshot**       | Opens a list of the charts; the chosen chart is saved as PNG or SVG (see [Screenshots of charts](#screenshots-of-charts)).                                         |
-| **Window \[s\]**     | Width of the visible time window in seconds (1 to 604800).                                                                                               |
+| Element | Function |
+|----|----|
+| **▶ Start / ■ Stop** | Starts or ends recording and CSV logging. |
+| **Online / Offline** | Switches between continuous display and review. |
+| **Load CSV** | Opens saved CSV files for viewing (offline mode). |
+| **Config editor** | Starts the configuration program. |
+| **Value display** | Shows or hides the value table (right). |
+| **Bars** | Shows or hides the narrow bars next to the charts. |
+| **Y auto** | Active: all Y axes are scaled automatically and override fixed ranges. Inactive: the settings of the configuration apply. |
+| **Bool in chart** | Additionally draws BOOL variables as a filled step line in the chart (depending on the Y axis). Default: off, BOOLs appear only as strips in the legend. |
+| **Reset rulers** | Sets the two rulers (offline) to one third and two thirds of the visible time range. |
+| **Demo** | Simulated values instead of a PLC (see [Demo mode](en-Demo-mode)). |
+| **Zoom rectangle** | Active: drag a region with the left mouse button; time and values of this chart are enlarged to it (see [Zooming and time axes](#zoomen)). |
+| **Align time axes** | All charts show the time range of the chart used last again. |
+| **Reset zoom** | Scale the Y axes as configured again and align the time axes. |
+| **Screenshot** | Opens a list of the charts; the chosen chart is saved as PNG or SVG (see [Screenshots of charts](#screenshots-of-charts)). |
+| **Window \[s\]** | Width of the visible time window in seconds (1 to 604800). |
 
 At the bottom of the window is the **time scroll bar** (active only in offline mode). The status line shows connection messages and the path of the saved CSV file.
 
@@ -45,8 +45,8 @@ Reading, calculating the formulas and writing the CSV file run in separate threa
 
 ## Status LEDs of the connections
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/status_leds.png" class="align-center" style="width:70.0%" alt="images/en/status_leds.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/status_leds.png" style="width:70.0%" alt="images/en/status_leds.png" />
 <figcaption>Status LEDs in the status bar: green, yellow, red, grey.</figcaption>
 </figure>
 
@@ -63,8 +63,8 @@ The LED's tooltip shows the status message (for errors the error text) and the c
 
 ## Online mode
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_online.png" class="align-center" style="width:90.0%" alt="images/en/logger_online.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_online.png" style="width:90.0%" alt="images/en/logger_online.png" />
 <figcaption>Online mode: continuous display of the last seconds.</figcaption>
 </figure>
 
@@ -88,8 +88,8 @@ In online mode the time axis follows the newest data. The last *N* seconds are a
 
 ## Offline mode
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_offline.png" class="align-center" style="width:90.0%" alt="images/en/logger_offline.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_offline.png" style="width:90.0%" alt="images/en/logger_offline.png" />
 <figcaption>Offline mode: review with scroll bar.</figcaption>
 </figure>
 
@@ -99,24 +99,15 @@ In offline mode the display is frozen and you can go back in time:
 - **Mouse:** drag in the chart with the mouse button pressed to move the time axis, and zoom with the mouse wheel – each only in this chart (see [Zooming and time axes](#zoomen)). Scroll bar and *Window \[s\]* follow automatically.
 - **Window \[s\]:** width of the visible time range.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-When switching to offline mode, a snapshot of all data measured so far is taken. If the recording continues, newer data only appears when you switch from *Online* to *Offline* again.
-
-</div>
+> [!NOTE]
+> When switching to offline mode, a snapshot of all data measured so far is taken. If the recording continues, newer data only appears when you switch from *Online* to *Offline* again.
 
 The memory in the program is limited to about 300,000 data points; older points are then removed from the display. The CSV file always contains all data.
 
 ## Rulers (offline)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_lineale.png" class="align-center" style="width:90.0%" alt="images/en/logger_lineale.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/logger_lineale.png" style="width:90.0%" alt="images/en/logger_lineale.png" />
 <figcaption>Two rulers with time and difference display.</figcaption>
 </figure>
 
@@ -124,19 +115,19 @@ In offline mode two vertical rulers appear in all charts: **L1** (yellow) and **
 
 The value table then shows:
 
-| Column                            | Content                                                |
-|-----------------------------------|--------------------------------------------------------|
-| Ruler 1                           | Value of each variable at the time of L1.              |
-| Ruler 2                           | Value of each variable at the time of L2.              |
-| Δ (L2 − L1)                       | Difference of the two values.                          |
+| Column | Content |
+|----|----|
+| Ruler 1 | Value of each variable at the time of L1. |
+| Ruler 2 | Value of each variable at the time of L2. |
+| Δ (L2 − L1) | Difference of the two values. |
 | Minimum, Maximum, Mean, Std. dev. | Statistics of all measurements between the two rulers. |
 
 Above the table the times of L1 and L2 and the time difference **Δt** in seconds are shown. The nearest measurement in time is used (no interpolation).
 
 ## Trigger marks on the time axis
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/trigger_marken.png" class="align-center" style="width:90.0%" alt="images/en/trigger_marken.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/trigger_marken.png" style="width:90.0%" alt="images/en/trigger_marken.png" />
 <figcaption>Trigger marks: alarm (red), warning (orange), recording by trigger (green), note (grey).</figcaption>
 </figure>
 
@@ -144,8 +135,8 @@ Events from the event log appear in all charts as a **vertical dashed line** wit
 
 ## Pages, charts and layout
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/anordnung_raster.png" class="align-center" style="width:90.0%" alt="images/en/anordnung_raster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/anordnung_raster.png" style="width:90.0%" alt="images/en/anordnung_raster.png" />
 <figcaption>Charts of one page arranged as a grid.</figcaption>
 </figure>
 
@@ -158,11 +149,11 @@ The charts are placed on **pages**. A page is a dock window or a tab and can con
 
 **Layout of the pages** (menu **View › Layout**):
 
-| Mode         | Effect                                                              |
-|--------------|---------------------------------------------------------------------|
-| Stacked      | Pages lie one above the other; the charts of a page are stacked.    |
+| Mode | Effect |
+|----|----|
+| Stacked | Pages lie one above the other; the charts of a page are stacked. |
 | Side by side | Pages lie side by side; the charts of a page are also side by side. |
-| Tabs         | Each page is a tab; the charts of a page are stacked.               |
+| Tabs | Each page is a tab; the charts of a page are stacked. |
 
 **Layout of the charts on a page** (menu **View › Charts on the page**): *Automatic* follows the layout of the pages; *Stacked* and *Side by side* force one column or one row; **Grid** arranges the charts in rows and columns. The number of columns is set with **View › Grid columns** (*Automatic* chooses about the square root of the number of charts, i.e. three columns for six charts). A last single chart fills the remaining row. The default is set in the configuration (tab *Display*).
 
@@ -177,8 +168,8 @@ All charts share the same time axis.
 
 ## Legend with live values
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/legende.png" class="align-center" style="width:90.0%" alt="images/en/legende.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/legende.png" style="width:90.0%" alt="images/en/legende.png" />
 <figcaption>Legend with live values; one curve is highlighted, one hidden.</figcaption>
 </figure>
 
@@ -190,8 +181,8 @@ The legend in each chart shows the **current value** after the name of each vari
 
 ## Screenshots of charts
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/screenshot_menue.png" class="align-center" style="width:70.0%" alt="images/en/screenshot_menue.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/screenshot_menue.png" style="width:70.0%" alt="images/en/screenshot_menue.png" />
 <figcaption>Menu “Screenshot” with choice of chart and light background.</figcaption>
 </figure>
 
@@ -206,8 +197,8 @@ For reports and printouts, the option **Light background (for reports/printing)*
 
 ## Value table (value display)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/wertetabelle.png" class="align-center" style="width:90.0%" alt="images/en/wertetabelle.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/wertetabelle.png" style="width:90.0%" alt="images/en/wertetabelle.png" />
 <figcaption>Value table with current values (online) or ruler values (offline).</figcaption>
 </figure>
 
@@ -230,8 +221,8 @@ Next to each chart a narrow bar per variable shows the current value (width adju
 
 ## BOOL variables
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/bool_signale.png" class="align-center" style="width:90.0%" alt="images/en/bool_signale.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/bool_signale.png" style="width:90.0%" alt="images/en/bool_signale.png" />
 <figcaption>BOOL signals: line at 0, upward strip at 1, next to the legend rows.</figcaption>
 </figure>
 

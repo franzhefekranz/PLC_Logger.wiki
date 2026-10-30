@@ -1,7 +1,7 @@
 # PDF reports
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pdf_bericht.png" class="align-center" style="width:70.0%" alt="images/en/pdf_bericht.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pdf_bericht.png" style="width:70.0%" alt="images/en/pdf_bericht.png" />
 <figcaption>First page of a PDF report.</figcaption>
 </figure>
 
@@ -12,8 +12,8 @@ A report summarizes a period on a few pages:
 - **Trend** of every chart of the configuration with its Y axes; BOOL variables as traces below the chart (height = share of time with value 1). Peaks are preserved (minimum and maximum per time section).
 - **Events and notes** of the period from the event log.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_berichte.png" class="align-center" style="width:90.0%" alt="images/en/config_berichte.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_berichte.png" style="width:90.0%" alt="images/en/config_berichte.png" />
 <figcaption>Tab Reports (PDF) in the configuration program.</figcaption>
 </figure>
 

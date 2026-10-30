@@ -2,12 +2,12 @@
 
 Aus den Python-Dateien lassen sich drei eigenständige Programme (`PLCLogger.exe`, `PLCKonfiguration.exe` und `PLCIOCheck.exe`) und eine Setup-Datei erzeugen. Dazu dienen:
 
-| Datei                | Aufgabe                                                                                                                                           |
-|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| `build.bat`          | Baut mit **PyInstaller** beide Programme in *einen* gemeinsamen Ordner (`dist\PLCDatenlogger`) und anschließend mit **Inno Setup** den Installer. |
-| `installer.iss`      | Inno-Setup-Skript (Programmordner, Startmenü, optionale Desktop-Symbole, Deinstallation, Anleitung).                                              |
-| `tools/make_icon.py` | Erzeugt fehlende Symboldateien (`app.ico` aus dem Standard-Symbol, `app.png` für das AppImage aus `app.ico`); vorhandene bleiben unverändert.     |
-| `requirements.txt`   | Benötigte Python-Pakete (inkl. PyInstaller und docutils für den Build).                                                                           |
+| Datei | Aufgabe |
+|----|----|
+| `build.bat` | Baut mit **PyInstaller** beide Programme in *einen* gemeinsamen Ordner (`dist\PLCDatenlogger`) und anschließend mit **Inno Setup** den Installer. |
+| `installer.iss` | Inno-Setup-Skript (Programmordner, Startmenü, optionale Desktop-Symbole, Deinstallation, Anleitung). |
+| `tools/make_icon.py` | Erzeugt fehlende Symboldateien (`app.ico` aus dem Standard-Symbol, `app.png` für das AppImage aus `app.ico`); vorhandene bleiben unverändert. |
+| `requirements.txt` | Benötigte Python-Pakete (inkl. PyInstaller und docutils für den Build). |
 
 **Voraussetzungen:** Python 3.9 oder neuer (64 Bit), Internetzugang beim ersten Lauf (pip) und für den Installer **Inno Setup 7 oder 6** (`https://jrsoftware.org/isinfo.php`).
 
@@ -51,17 +51,8 @@ Ergebnis: `dist\PLCDatenlogger_portable_<Version>.zip` (`build.bat` ohne Paramet
 
 Im Paket liegt die Datei `portable.txt`. Sie schaltet den portablen Betrieb ein: Konfiguration, CSV-Dateien, Archiv und Logdatei liegen dann **im entpackten Ordner** statt unter `%APPDATA%`. Der Ordner muss deshalb beschreibbar sein (also nicht unter `C:\Program Files` entpacken). Zum Entfernen genügt es, den Ordner zu löschen. Für ein Update die neuen Programmdateien über den alten Ordner entpacken; Konfiguration und Aufzeichnungen bleiben erhalten.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Beim ersten Start einer heruntergeladenen `.exe` kann Windows SmartScreen warnen (*Weitere Informationen › Trotzdem ausführen*), da die Programme nicht signiert sind. Unter *Eigenschaften › Zulassen* der ZIP-Datei lässt sich das vor dem Entpacken für alle Dateien aufheben.
-
-</div>
+> [!NOTE]
+> Beim ersten Start einer heruntergeladenen `.exe` kann Windows SmartScreen warnen (*Weitere Informationen › Trotzdem ausführen*), da die Programme nicht signiert sind. Unter *Eigenschaften › Zulassen* der ZIP-Datei lässt sich das vor dem Entpacken für alle Dateien aufheben.
 
 ## Bauen auf GitHub (ohne eigenen Windows-PC)
 

@@ -1,7 +1,7 @@
 # Configuration program (`plc_config.py`)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_gesamt.png" class="align-center" style="width:90.0%" alt="images/en/config_gesamt.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_gesamt.png" style="width:90.0%" alt="images/en/config_gesamt.png" />
 <figcaption>The configuration program: tabs at the top, assignment tree on the left, variable table on the right.</figcaption>
 </figure>
 
@@ -11,8 +11,8 @@ The upper part of the window is divided into several tabs.
 
 **Tab “Project & controllers”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_projekt_steuerungen.png" class="align-center" style="width:80.0%" alt="images/en/config_projekt_steuerungen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_projekt_steuerungen.png" style="width:80.0%" alt="images/en/config_projekt_steuerungen.png" />
 <figcaption>Tab “Project &amp; controllers”.</figcaption>
 </figure>
 
@@ -22,17 +22,17 @@ The upper part of the window is divided into several tabs.
 <col style="width: 70%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Field</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Project name</td>
 <td>Freely chosen name of the project. It appears in the window titles, in the web server and in the log.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><p>Controllers (table)</p></td>
 <td><p>One row per controller with the columns:</p>
 <ul>
@@ -49,8 +49,8 @@ The upper part of the window is divided into several tabs.
 </tbody>
 </table>
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzwerksuche.png" class="align-center" style="width:95.0%" alt="images/en/netzwerksuche.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzwerksuche.png" style="width:95.0%" alt="images/en/netzwerksuche.png" />
 <figcaption>Scan network: controllers found with identity and driver suggestion; the address already configured is not preselected.</figcaption>
 </figure>
 
@@ -65,47 +65,47 @@ In the logger, each controller is read by **its own thread**. The interval appli
 
 **Tab “Recording”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung.png" class="align-center" style="width:80.0%" alt="images/en/config_aufzeichnung.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung.png" style="width:80.0%" alt="images/en/config_aufzeichnung.png" />
 <figcaption>Tab “Recording”.</figcaption>
 </figure>
 
-| Field                           | Meaning                                                                                                                                                                                                                                                                                                        |
-|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Write CSV file                  | Switches the CSV file on or off (e.g. off if recording only to a database; see [Database recording](en-Database-recording)).                                                                                                                                                                                              |
-| CSV folder                      | Target folder for the log files. A relative path refers to the program folder.                                                                                                                                                                                                                                 |
-| CSV name                        | Name of the recording. It is the prefix of the file names and the name of the archive subfolder (default: `log`). The characters `\ / : * ? " < > |` are not allowed.                                                                                                                                          |
-| Max. records per file           | Upper limit for the number of records (rows) per CSV file. `0` = unlimited. When the number is reached, the file is zipped and archived (see [Limiting the file size and archiving](en-CSV-files#limiting-the-file-size-and-archiving)).                                                                                                             |
-| Archive folder                  | Base folder of the archive (default: `archiv`). A relative path refers to the program folder.                                                                                                                                                                                                                  |
-| Archive when closing            | If ticked (default), the current, not yet full CSV file is also zipped and archived when the logger is closed.                                                                                                                                                                                                 |
-| Delete after, Use at most       | Clean-up of old recordings of this logger (CSV files and archive ZIPs): files whose last change is more than *n days* ago are deleted; if all together take up more than *n MB*, the oldest are deleted until the limit is met. *never*/ *unlimited* (0) = off. See [Cleaning up old recordings](en-CSV-files#cleaning-up-old-recordings). |
-| Recording                       | *Continuous* (default) or *By trigger with pre- and post-trigger time*: then data is only saved while the start condition is met (see [Recording by trigger (pre- and post-trigger)](en-Recording-by-trigger-pre--and-post-trigger)).                                                                                                  |
-| Start condition                 | Condition as for triggers, e.g. `{Druck} > 5 or {Störung} == 1`; **…** opens the formula editor.                                                                                                                                                                                                               |
-| Pre-trigger, post-trigger, max. | Seconds before the trigger (ring buffer), after the end of the condition, and the maximum duration of a capture (*unlimited* = 0).                                                                                                                                                                             |
+| Field | Meaning |
+|----|----|
+| Write CSV file | Switches the CSV file on or off (e.g. off if recording only to a database; see [Database recording](en-Database-recording)). |
+| CSV folder | Target folder for the log files. A relative path refers to the program folder. |
+| CSV name | Name of the recording. It is the prefix of the file names and the name of the archive subfolder (default: `log`). The characters `\ / : * ? " < > |` are not allowed. |
+| Max. records per file | Upper limit for the number of records (rows) per CSV file. `0` = unlimited. When the number is reached, the file is zipped and archived (see [Limiting the file size and archiving](en-CSV-files#limiting-the-file-size-and-archiving)). |
+| Archive folder | Base folder of the archive (default: `archiv`). A relative path refers to the program folder. |
+| Archive when closing | If ticked (default), the current, not yet full CSV file is also zipped and archived when the logger is closed. |
+| Delete after, Use at most | Clean-up of old recordings of this logger (CSV files and archive ZIPs): files whose last change is more than *n days* ago are deleted; if all together take up more than *n MB*, the oldest are deleted until the limit is met. *never*/ *unlimited* (0) = off. See [Cleaning up old recordings](en-CSV-files#cleaning-up-old-recordings). |
+| Recording | *Continuous* (default) or *By trigger with pre- and post-trigger time*: then data is only saved while the start condition is met (see [Recording by trigger (pre- and post-trigger)](en-Recording-by-trigger-pre--and-post-trigger)). |
+| Start condition | Condition as for triggers, e.g. `{Druck} > 5 or {Störung} == 1`; **…** opens the formula editor. |
+| Pre-trigger, post-trigger, max. | Seconds before the trigger (ring buffer), after the end of the condition, and the maximum duration of a capture (*unlimited* = 0). |
 
 **Tab “Display”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_anzeige.png" class="align-center" style="width:80.0%" alt="images/en/config_anzeige.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_anzeige.png" style="width:80.0%" alt="images/en/config_anzeige.png" />
 <figcaption>Tab “Display”.</figcaption>
 </figure>
 
-| Field                        | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                |
-|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Display window (online)      | Width of the visible time window in online mode, in seconds.                                                                                                                                                                                                                                                                                                                                                           |
-| Default page layout          | Layout at start: *Stacked*, *Side by side* or *Tabs*.                                                                                                                                                                                                                                                                                                                                                                  |
-| Charts on one page           | *Automatic* (like the default layout), *Stacked*, *Side by side* or *Grid*.                                                                                                                                                                                                                                                                                                                                            |
-| Grid columns                 | Number of columns for *Grid*; *automatic* derives it from the number of charts.                                                                                                                                                                                                                                                                                                                                        |
-| Show bars for current values | Switches the narrow bars next to the charts on by default.                                                                                                                                                                                                                                                                                                                                                             |
-| Bar width                    | Width of a bar in pixels (4 … 40, default 14).                                                                                                                                                                                                                                                                                                                                                                         |
-| Logo                         | Image file, e.g. the company logo. It appears in the logger at the top right of the menu bar (28 pixels high), on the web pages (charts, process view, login) and in the header of PDF reports and IO check protocols. PNG and JPG work everywhere, SVG only in the logger and on the web pages. A relative path refers to the program folder. **Empty = supplied manufacturer logo** (`logo.png`), **“-” = no logo.** |
-| Customer logo                | Second logo (e.g. of the customer or plant), shown in the same places to the left of the logo, in the PDF at the top left. Empty = no customer logo.                                                                                                                                                                                                                                                                   |
-| Program icon                 | Icon for windows and taskbar of the logger and the event log (PNG, ICO or SVG). Without an entry the program's own icon is used (folder `icons`, otherwise `app.ico`). The configuration program and the IO check keep their own icons.                                                                                                                                                                                |
+| Field | Meaning |
+|----|----|
+| Display window (online) | Width of the visible time window in online mode, in seconds. |
+| Default page layout | Layout at start: *Stacked*, *Side by side* or *Tabs*. |
+| Charts on one page | *Automatic* (like the default layout), *Stacked*, *Side by side* or *Grid*. |
+| Grid columns | Number of columns for *Grid*; *automatic* derives it from the number of charts. |
+| Show bars for current values | Switches the narrow bars next to the charts on by default. |
+| Bar width | Width of a bar in pixels (4 … 40, default 14). |
+| Logo | Image file, e.g. the company logo. It appears in the logger at the top right of the menu bar (28 pixels high), on the web pages (charts, process view, login) and in the header of PDF reports and IO check protocols. PNG and JPG work everywhere, SVG only in the logger and on the web pages. A relative path refers to the program folder. **Empty = supplied manufacturer logo** (`logo.png`), **“-” = no logo.** |
+| Customer logo | Second logo (e.g. of the customer or plant), shown in the same places to the left of the logo, in the PDF at the top left. Empty = no customer logo. |
+| Program icon | Icon for windows and taskbar of the logger and the event log (PNG, ICO or SVG). Without an entry the program's own icon is used (folder `icons`, otherwise `app.ico`). The configuration program and the IO check keep their own icons. |
 
 **Tab “Database”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_datenbank.png" class="align-center" style="width:80.0%" alt="images/en/config_datenbank.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_datenbank.png" style="width:80.0%" alt="images/en/config_datenbank.png" />
 <figcaption>Tab “Database”.</figcaption>
 </figure>
 
@@ -113,8 +113,8 @@ Choice and access data of a database that is recorded to in addition to or inste
 
 **Tab “Triggers & events”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_trigger_ereignis.png" class="align-center" style="width:80.0%" alt="images/en/config_trigger_ereignis.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_trigger_ereignis.png" style="width:80.0%" alt="images/en/config_trigger_ereignis.png" />
 <figcaption>Tab “Triggers &amp; events”.</figcaption>
 </figure>
 
@@ -122,34 +122,34 @@ Shows the number of triggers defined. **Edit triggers …** opens the trigger ed
 
 **Tab “Reports (PDF)”**
 
-| Field                           | Meaning                                                                                                                       |
-|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| Field | Meaning |
+|----|----|
 | Create PDF report automatically | At the end of each period the logger writes a report (also in headless operation); a partial report is created when stopping. |
-| Period                          | *Shift*, *Day*, *Week* (from Monday) or *Month*.                                                                              |
-| Shift starts                    | Times separated by commas, e.g. `06:00,14:00,22:00`.                                                                          |
-| Day start                       | Time at which day, week and month begin (e.g. `06:00` for a production day).                                                  |
-| Folder                          | Target folder (default `berichte` in the data folder).                                                                        |
+| Period | *Shift*, *Day*, *Week* (from Monday) or *Month*. |
+| Shift starts | Times separated by commas, e.g. `06:00,14:00,22:00`. |
+| Day start | Time at which day, week and month begin (e.g. `06:00` for a production day). |
+| Folder | Target folder (default `berichte` in the data folder). |
 
 Details in the chapter [PDF reports](en-PDF-reports).
 
 **Tab “Web server & headless”**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_web_headless.png" class="align-center" style="width:80.0%" alt="images/en/config_web_headless.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_web_headless.png" style="width:80.0%" alt="images/en/config_web_headless.png" />
 <figcaption>Tab “Web server &amp; headless”.</figcaption>
 </figure>
 
-| Field                   | Meaning                                                                                                                                     |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| Start web server        | Starts a web server together with the logger (see [Web server (charts in the browser)](en-Web-server-charts-in-the-browser)).                                        |
-| Address (host) / port   | `0.0.0.0` makes the server reachable in the whole network, `127.0.0.1` only on the computer itself. Default port: 8080.                     |
-| Access code             | Optional. If a code is set, it must be given when opening the page with `?token=CODE`.                                                      |
-| Browser refresh         | How often the browser page fetches new data (200 to 60000 ms).                                                                              |
-| Headless mode           | The logger starts without user interface and only records (see [Headless operation (recording only)](en-Headless-operation-recording-only)).                           |
-| Headless loggers        | **Running loggers …** shows the running headless loggers and stops them cleanly on request; next to it is the number of running loggers.    |
-| HTTPS (encrypted)       | Encrypted connection. Without a certificate of your own, the program creates a self-signed one once (folder `web_tls`).                     |
-| Certificate / key (PEM) | Optionally your own certificate and key (e.g. from the company CA).                                                                         |
-| Login                   | **Users …** creates users with password (only a hash is stored). Without users no login is needed. See [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login). |
+| Field | Meaning |
+|----|----|
+| Start web server | Starts a web server together with the logger (see [Web server (charts in the browser)](en-Web-server-charts-in-the-browser)). |
+| Address (host) / port | `0.0.0.0` makes the server reachable in the whole network, `127.0.0.1` only on the computer itself. Default port: 8080. |
+| Access code | Optional. If a code is set, it must be given when opening the page with `?token=CODE`. |
+| Browser refresh | How often the browser page fetches new data (200 to 60000 ms). |
+| Headless mode | The logger starts without user interface and only records (see [Headless operation (recording only)](en-Headless-operation-recording-only)). |
+| Headless loggers | **Running loggers …** shows the running headless loggers and stops them cleanly on request; next to it is the number of running loggers. |
+| HTTPS (encrypted) | Encrypted connection. Without a certificate of your own, the program creates a self-signed one once (folder `web_tls`). |
+| Certificate / key (PEM) | Optionally your own certificate and key (e.g. from the company CA). |
+| Login | **Users …** creates users with password (only a hash is stored). Without users no login is needed. See [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login). |
 
 ## Structure: charts, Y axes and variables
 
@@ -170,55 +170,55 @@ Chart
 
 The tree on the left shows this structure. Below it are the buttons:
 
-| Button       | Effect                                                                                                                                                                       |
-|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **+ Chart**  | Creates a new chart with one Y axis.                                                                                                                                         |
-| **+ Y axis** | Adds another Y axis to the selected chart (or the chart of the selection).                                                                                                   |
-| **Remove**   | Removes the selected chart, Y axis or variable. Affected variables move to the first axis or the first chart. The last chart and the last axis of a chart cannot be removed. |
+| Button | Effect |
+|----|----|
+| **+ Chart** | Creates a new chart with one Y axis. |
+| **+ Y axis** | Adds another Y axis to the selected chart (or the chart of the selection). |
+| **Remove** | Removes the selected chart, Y axis or variable. Affected variables move to the first axis or the first chart. The last chart and the last axis of a chart cannot be removed. |
 
 ## Properties of chart and Y axis
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_eigenschaften.png" class="align-center" style="width:90.0%" alt="images/en/config_eigenschaften.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_eigenschaften.png" style="width:90.0%" alt="images/en/config_eigenschaften.png" />
 <figcaption>Properties of the selected chart or Y axis.</figcaption>
 </figure>
 
 Select a chart or a Y axis in the tree. In the *Properties* area below you can change:
 
-| Field         | Meaning                                                                                                                                                                                                                         |
-|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name          | Name of the chart or Y axis (shown as title or axis label).                                                                                                                                                                     |
-| Page (tab)    | *Charts only.* Charts with the same page name are shown together on one page (tab or dock), e.g. `Process` or `Alarms`. Empty = default page (see [Pages, charts and layout](en-Logger#pages-charts-and-layout)).                                         |
-| Controller    | *Charts only.* Tick **PID controller tuning** and **Settings …**: define setpoint, process value and controller output for calculating the controller parameters in the logger (see [PID controller tuning](en-PID-controller-tuning)). |
-| Auto scaling  | *Y axes only.* Active: the axis adapts automatically to the visible data. Inactive: the fixed limits *Y min* and *Y max* apply.                                                                                                 |
-| Y min / Y max | Fixed axis limits. *Y max* must be greater than *Y min*.                                                                                                                                                                        |
+| Field | Meaning |
+|----|----|
+| Name | Name of the chart or Y axis (shown as title or axis label). |
+| Page (tab) | *Charts only.* Charts with the same page name are shown together on one page (tab or dock), e.g. `Process` or `Alarms`. Empty = default page (see [Pages, charts and layout](en-Logger#pages-charts-and-layout)). |
+| Controller | *Charts only.* Tick **PID controller tuning** and **Settings …**: define setpoint, process value and controller output for calculating the controller parameters in the logger (see [PID controller tuning](en-PID-controller-tuning)). |
+| Auto scaling | *Y axes only.* Active: the axis adapts automatically to the visible data. Inactive: the fixed limits *Y min* and *Y max* apply. |
+| Y min / Y max | Fixed axis limits. *Y max* must be greater than *Y min*. |
 
 ## Creating variables
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen.png" class="align-center" style="width:90.0%" alt="images/en/config_variablen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen.png" style="width:90.0%" alt="images/en/config_variablen.png" />
 <figcaption>The variable table with controller, address, type, colour and formula.</figcaption>
 </figure>
 
 Each row of the variable table describes one value of a controller:
 
-| Column         | Meaning                                                                                                                                                                                                                                                                                        |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name           | Unique name (also used as CSV column header). The character `;` is not allowed.                                                                                                                                                                                                                |
-| Controller     | Controller the variable is read from (choice from the controller table). It determines the driver and thus the address notation and the possible types.                                                                                                                                        |
-| Chart › Y axis | Assignment of the variable (choice list or drag & drop, see below).                                                                                                                                                                                                                            |
-| Address        | Address in the driver's notation, e.g. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) or `40001` (`modbus`). The cell's tooltip shows examples for the driver of the selected controller. Details in the chapter [Controllers and drivers](en-Controllers-and-drivers). |
-| Type           | Data type, choice of the types the driver can read (e.g. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). If the controller of a variable is changed and the new driver does not know the type, it stays visible and is reported as an error when saving.                                            |
-| Colour         | Line colour; a click opens the colour picker.                                                                                                                                                                                                                                                  |
-| Value display  | Active: the variable appears in the logger's value/ruler table.                                                                                                                                                                                                                                |
-| Bars           | Active: a narrow bar is shown for the variable next to the chart.                                                                                                                                                                                                                              |
-| Test value     | Result of **Test connection**.                                                                                                                                                                                                                                                                 |
-| Formula        | Calculated variables only: the formula (double-click opens the editor).                                                                                                                                                                                                                        |
+| Column | Meaning |
+|----|----|
+| Name | Unique name (also used as CSV column header). The character `;` is not allowed. |
+| Controller | Controller the variable is read from (choice from the controller table). It determines the driver and thus the address notation and the possible types. |
+| Chart › Y axis | Assignment of the variable (choice list or drag & drop, see below). |
+| Address | Address in the driver's notation, e.g. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) or `40001` (`modbus`). The cell's tooltip shows examples for the driver of the selected controller. Details in the chapter [Controllers and drivers](en-Controllers-and-drivers). |
+| Type | Data type, choice of the types the driver can read (e.g. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). If the controller of a variable is changed and the new driver does not know the type, it stays visible and is reported as an error when saving. |
+| Colour | Line colour; a click opens the colour picker. |
+| Value display | Active: the variable appears in the logger's value/ruler table. |
+| Bars | Active: a narrow bar is shown for the variable next to the chart. |
+| Test value | Result of **Test connection**. |
+| Formula | Calculated variables only: the formula (double-click opens the editor). |
 
 ## Searching and filtering variables
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen_filter.png" class="align-center" style="width:90.0%" alt="images/en/config_variablen_filter.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_variablen_filter.png" style="width:90.0%" alt="images/en/config_variablen_filter.png" />
 <figcaption>Search field and filters above the variable table.</figcaption>
 </figure>
 
@@ -242,8 +242,8 @@ The choice list *Chart › Y axis* in the table and the tree are always in sync.
 
 ## Calculated variables (formulas)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/formeleditor.png" class="align-center" style="width:90.0%" alt="images/en/formeleditor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/formeleditor.png" style="width:90.0%" alt="images/en/formeleditor.png" />
 <figcaption>The editor for calculated variables.</figcaption>
 </figure>
 
@@ -259,14 +259,14 @@ The new variable is assigned to the selected chart or Y axis (changeable like an
 
 Allowed are:
 
-| Element              | Example / meaning                                                                                                                            |
-|----------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| Arithmetic operators | `+  -  *  /  //  %  **`                                                                                                                      |
-| Comparisons, logic   | `<  >  <=  >=  ==  !=`, `and`, `or`, `not`                                                                                                   |
-| Condition            | `100 if {Druck} > 5 else 0`                                                                                                                  |
-| Constants            | `pi`, `e`, `tau`                                                                                                                             |
-| Mathematics          | `abs, min, max, sqrt, sin, cos, tan, asin, acos, atan, atan2, exp, ln, log10, log, floor, ceil, round, hypot, radians, degrees, sign, clamp` |
-| Time functions       | `ddt(x)` derivative per second, `integ(x)` integral (x · s), `avg(x, n)` moving average over *n* measurements                                |
+| Element | Example / meaning |
+|----|----|
+| Arithmetic operators | `+  -  *  /  //  %  **` |
+| Comparisons, logic | `<  >  <=  >=  ==  !=`, `and`, `or`, `not` |
+| Condition | `100 if {Druck} > 5 else 0` |
+| Constants | `pi`, `e`, `tau` |
+| Mathematics | `abs, min, max, sqrt, sin, cos, tan, asin, acos, atan, atan2, exp, ln, log10, log, floor, ceil, round, hypot, radians, degrees, sign, clamp` |
+| Time functions | `ddt(x)` derivative per second, `integ(x)` integral (x · s), `avg(x, n)` moving average over *n* measurements |
 
 Examples:
 
@@ -289,40 +289,40 @@ Notes:
 
 ## Block read mode
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/blockeditor.png" class="align-center" style="width:90.0%" alt="images/en/blockeditor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/blockeditor.png" style="width:90.0%" alt="images/en/blockeditor.png" />
 <figcaption>The block editor with block table and element tree (name and target per element).</figcaption>
 </figure>
 
 Many values of the same kind that lie one after another in the controller are read by the **block read mode** with as few as **one request**; the values are then assigned individually. What a block is depends on the driver:
 
-| Driver                                          | Block                                                                                                                                                                                                                                                       |
-|-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `s7`                                            | **Start address** (e.g. `DB10.DBD0`, `MW100`) + count; the elements follow without gaps (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bitwise for `BOOL`). Read with one request.                                                                               |
-| `tia`                                           | **Array without index** (e.g. `Mess_DB.Werte`) + **first index** (as in TIA, e.g. 1 for `Array[1..100]`) + count.                                                                                                                                           |
-| `clx`                                           | **Array tag without index** (e.g. `Messwerte`, `Program:Main.Temp`) + **first index** + count. BOOL arrays are bit-packed and cannot be read as a block.                                                                                                    |
-| `modbus`                                        | **Start address** (e.g. `40001` or `HR0`) + count; the elements follow without gaps (2 registers each for `REAL`: `40001`, `40003` …). The driver merges neighbouring addresses anyway; here a block is mainly a convenient way of creating many variables. |
-| `modbus_rtu`                                    | like `modbus`.                                                                                                                                                                                                                                              |
-| `opcua`, `ads`                                  | **Array node / array name** (without index) + **first index** + count; read in one request.                                                                                                                                                                 |
-| `slmp`, `kvhostlink`, `toyopuc`, `fins`, `logo` | **Start device / address** (e.g. `D100`, `DM100`, `D0100`, `VW100`) + count; elements without gaps (2 words each for `REAL`), consecutive bits for `BOOL`.                                                                                                  |
-| `pccc`                                          | **First element** of an N, F, L or B file (e.g. `N7:0`) + count.                                                                                                                                                                                            |
-| `s5as511`                                       | **Start address** (e.g. `DB10.DW0`, `MB0`, `E0.0`) + count; elements without gaps.                                                                                                                                                                          |
+| Driver | Block |
+|----|----|
+| `s7` | **Start address** (e.g. `DB10.DBD0`, `MW100`) + count; the elements follow without gaps (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bitwise for `BOOL`). Read with one request. |
+| `tia` | **Array without index** (e.g. `Mess_DB.Werte`) + **first index** (as in TIA, e.g. 1 for `Array[1..100]`) + count. |
+| `clx` | **Array tag without index** (e.g. `Messwerte`, `Program:Main.Temp`) + **first index** + count. BOOL arrays are bit-packed and cannot be read as a block. |
+| `modbus` | **Start address** (e.g. `40001` or `HR0`) + count; the elements follow without gaps (2 registers each for `REAL`: `40001`, `40003` …). The driver merges neighbouring addresses anyway; here a block is mainly a convenient way of creating many variables. |
+| `modbus_rtu` | like `modbus`. |
+| `opcua`, `ads` | **Array node / array name** (without index) + **first index** + count; read in one request. |
+| `slmp`, `kvhostlink`, `toyopuc`, `fins`, `logo` | **Start device / address** (e.g. `D100`, `DM100`, `D0100`, `VW100`) + count; elements without gaps (2 words each for `REAL`), consecutive bits for `BOOL`. |
+| `pccc` | **First element** of an N, F, L or B file (e.g. `N7:0`) + count. |
+| `s5as511` | **Start address** (e.g. `DB10.DW0`, `MB0`, `E0.0`) + count; elements without gaps. |
 
 **Blocks (block read mode)…** opens the editor. Each row is a block with the following data:
 
-| Field                 | Meaning                                                                                                                        |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| Name                  | Name of the block. Each element becomes the variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Not allowed: `; { } [ ]`.           |
-| Controller            | Controller the block is read from (determines the driver).                                                                     |
-| Start address / array | See the table above; the tooltip shows the driver's notation.                                                                  |
-| First index           | Only for drivers with arrays (`tia`, `clx`, `opcua`, `ads`); otherwise disabled.                                               |
-| Format                | Data type of the elements (choice of the driver).                                                                              |
-| Count                 | Number of values (1 to 1000).                                                                                                  |
-| Ring buffer           | Number of records of a ring buffer (see [Ring buffer](#ring-buffer-cycle-synchronous-recording)); *off* = normal block. Drivers `s7`, `tia` and `clx` only. |
-| Chart › Y axis        | Assignment of all elements of the block (single elements can be assigned differently in the tree, see below).                  |
-| Colour                | The first element gets this colour, the others differ in hue.                                                                  |
-| Value display / bars  | Apply to all elements of the block (bars are off by default).                                                                  |
-| Range                 | Computed display, e.g. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` or `Messwerte[0] … Messwerte[19]`.                                  |
+| Field | Meaning |
+|----|----|
+| Name | Name of the block. Each element becomes the variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Not allowed: `; { } [ ]`. |
+| Controller | Controller the block is read from (determines the driver). |
+| Start address / array | See the table above; the tooltip shows the driver's notation. |
+| First index | Only for drivers with arrays (`tia`, `clx`, `opcua`, `ads`); otherwise disabled. |
+| Format | Data type of the elements (choice of the driver). |
+| Count | Number of values (1 to 1000). |
+| Ring buffer | Number of records of a ring buffer (see [Ring buffer](#ring-buffer-cycle-synchronous-recording)); *off* = normal block. Drivers `s7`, `tia` and `clx` only. |
+| Chart › Y axis | Assignment of all elements of the block (single elements can be assigned differently in the tree, see below). |
+| Colour | The first element gets this colour, the others differ in hue. |
+| Value display / bars | Apply to all elements of the block (bars are off by default). |
+| Range | Computed display, e.g. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` or `Messwerte[0] … Messwerte[19]`. |
 
 Example (`clx`): array tag `Messwerte` (`REAL[100]`), first index 10, count 20 reads `Messwerte[10]` to `Messwerte[29]` with one request and creates the variables `Block[0]` to `Block[19]`. Example (`s7`): start address `DB5.DBD0`, format `REAL`, count 20 reads bytes 0 to 79 of DB 5.
 
@@ -347,24 +347,24 @@ Possible with the drivers `s7` (S7-300/400, S7-1200/1500 with PUT/GET), `tia` (S
 
 **1. Load the block into the controller.** The button **PLC templates …** in the block editor opens the folder `vorlagen` with ready-made blocks:
 
-| File                             | Controller                                                                                                                                                                                                                                                  | Driver        |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL source for STEP 7 V5.x)                                                                                                                                                                                                                     | `s7`          |
-| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 as function block with 20 inputs: the buffer is in the instance DB (several instances = several ring buffers). Start address `DBX80.0`, because the inputs occupy bytes 0 to 79.                                                                 | `s7`          |
-| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL source for TIA Portal: *External source files*)                                                                                                                                                                                           | `tia` or `s7` |
+| File | Controller | Driver |
+|----|----|----|
+| `Ringpuffer_S7-300_400.scl` | S7-300/400 (SCL source for STEP 7 V5.x) | `s7` |
+| `Ringpuffer_S7-300_400_FB.scl` | S7-300/400 as function block with 20 inputs: the buffer is in the instance DB (several instances = several ring buffers). Start address `DBX80.0`, because the inputs occupy bytes 0 to 79. | `s7` |
+| `Ringpuffer_S7-1200_1500.scl` | S7-1200/1500 (SCL source for TIA Portal: *External source files*) | `tia` or `s7` |
 | `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 as function block with 20 inputs: the buffer is in the instance DB `Cycl_Rec_DB` (several instances = several ring buffers). `tia`: start address `Cycl_Rec_DB` (the FB may be optimized); absolute `DBX80.0` (FB not optimized, as supplied). | `tia` or `s7` |
-| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, data types described)                                                                                                                                                                                           | `clx`         |
+| `Ringpuffer_ControlLogix.st` | ControlLogix/CompactLogix (Structured Text, data types described) | `clx` |
 
 The templates write 10 values of type REAL into a buffer with 100 records; both numbers can be adjusted (notes at the top of each file). Call the block where the values arise regularly: in a cyclic interrupt (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodic task) with e.g. 10 ms or 50 ms.
 
 **2. Create the ring buffer in the block editor.** A block becomes a ring buffer as soon as the column **Ring buffer** contains the number of records (*off* = normal block):
 
-| Field         | Ring buffer                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Field | Ring buffer |
+|----|----|
 | Start address | `s7`: address of the counter at the start of the buffer in a **non-optimized** data block, e.g. `DB100.DBX0.0`. `tia`: **name of the buffer** – the DB or the structure with `Zaehler` and `Daten`, e.g. `PLC_Ringpuffer`, `Cycl_Rec_DB` or `Anlage_DB.Puffer`; the block may be **optimized**. Alternatively, as with `s7`, the absolute address (non-optimized only, faster for large buffers). `clx`: tag of the buffer, e.g. `Puffer` or `Program:Main.Puffer`. |
-| Format        | Data type of the values: `INT`, `DINT`, `REAL` (`s7`/`tia` additionally `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` additionally `UINT`, `UDINT`, `LREAL`). Store binary signals as `INT` 0/1.                                                                                                                                                                                                                                                                 |
-| Count         | Values per record (as in the controller).                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Ring buffer   | Records in the buffer (as in the controller).                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Format | Data type of the values: `INT`, `DINT`, `REAL` (`s7`/`tia` additionally `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` additionally `UINT`, `UDINT`, `LREAL`). Store binary signals as `INT` 0/1. |
+| Count | Values per record (as in the controller). |
+| Ring buffer | Records in the buffer (as in the controller). |
 
 As with blocks, the elements are called `Name[0]`, `Name[1]` … and can be renamed and assigned to other charts in the tree. **Test selected block** fetches the buffer once and shows the counter, the number of records, their mean interval and the latest values.
 
@@ -395,21 +395,21 @@ Notes:
 
 ## Selecting variables from the controller
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/symbolbaum.png" class="align-center" style="width:90.0%" alt="images/en/symbolbaum.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/symbolbaum.png" style="width:90.0%" alt="images/en/symbolbaum.png" />
 <figcaption>Example: tag list of a ControlLogix (driver <code>clx</code>); tags already created are ticked.</figcaption>
 </figure>
 
 The button above the variable table has a different name depending on the driver of the selected controller and opens its selection dialog (with several controllers you are asked first which one):
 
-| Driver        | Button                     | Source of the variables                                                                                                                          |
-|---------------|----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| `tia`         | Select from variable list… | Variable list directly from the CPU (all data blocks, memory, inputs and outputs with structure and type, including optimized blocks).           |
-| `clx`         | Select from tag list…      | Tag list directly from the controller (pycomm3): controller and program tags, UDTs, arrays.                                                      |
-| `s7`          | Select from DB source…     | Exported DB sources from TIA Portal/STEP 7 (the PLC delivers no names via PUT/GET); comparison of the DB sizes with the PLC, arrays as block.    |
-| `opcua`       | Select from OPC UA server… | Address space of the server (folders, variables with data type, arrays as block).                                                                |
-| `ads`         | Choose from TwinCAT…       | Symbol table of the TwinCAT controller (tree by name parts, type, comment, arrays as block).                                                     |
-| other drivers | –                          | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix and S5 deliver no names; enter the addresses by hand as per program or device manual. |
+| Driver | Button | Source of the variables |
+|----|----|----|
+| `tia` | Select from variable list… | Variable list directly from the CPU (all data blocks, memory, inputs and outputs with structure and type, including optimized blocks). |
+| `clx` | Select from tag list… | Tag list directly from the controller (pycomm3): controller and program tags, UDTs, arrays. |
+| `s7` | Select from DB source… | Exported DB sources from TIA Portal/STEP 7 (the PLC delivers no names via PUT/GET); comparison of the DB sizes with the PLC, arrays as block. |
+| `opcua` | Select from OPC UA server… | Address space of the server (folders, variables with data type, arrays as block). |
+| `ads` | Choose from TwinCAT… | Symbol table of the TwinCAT controller (tree by name parts, type, comment, arrays as block). |
+| other drivers | – | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix and S5 deliver no names; enter the addresses by hand as per program or device manual. |
 
 General procedure:
 
@@ -442,17 +442,8 @@ The **File** menu of the configuration program contains:
 
 The window title shows project name and file name. The last used file is remembered (file `plc_last.txt`); the logger and the configuration program open it again at the next start without parameters.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-The logger reads the configuration at every **start**. Changes therefore only take effect after pressing **▶ Start** again.
-
-</div>
+> [!NOTE]
+> The logger reads the configuration at every **start**. Changes therefore only take effect after pressing **▶ Start** again.
 
 ## Importing and exporting variables
 
@@ -627,15 +618,15 @@ The configuration is saved as a **JSON file** (UTF-8, indented) and can also be 
 
 Structure:
 
-| Key                 | Content                                                                                                                                                                                    |
-|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `format`, `version` | File identifier and version of the structure (currently 1).                                                                                                                                |
-| `einstellungen`     | Settings: project, recording (CSV, archive, database, trigger recording, reports), display, web server, headless.                                                                          |
-| `steuerungen`       | List of controllers (order = number referred to by `steuerung`).                                                                                                                           |
-| `diagramme`         | List of charts, per chart the list `achsen` (Y axes) and possibly the PID settings (`pid_…`).                                                                                              |
-| `variablen`         | Normal and calculated variables (`formel` not empty).                                                                                                                                      |
-| `bloecke`           | Blocks of the block read mode; `elementnamen` = own names of single elements (`{"1": "Supply pressure"}`), `elementziele` = different chart and axis of single elements (`{"3": [2, 1]}`). |
-| `trigger`           | Triggers of the event log.                                                                                                                                                                 |
+| Key | Content |
+|----|----|
+| `format`, `version` | File identifier and version of the structure (currently 1). |
+| `einstellungen` | Settings: project, recording (CSV, archive, database, trigger recording, reports), display, web server, headless. |
+| `steuerungen` | List of controllers (order = number referred to by `steuerung`). |
+| `diagramme` | List of charts, per chart the list `achsen` (Y axes) and possibly the PID settings (`pid_…`). |
+| `variablen` | Normal and calculated variables (`formel` not empty). |
+| `bloecke` | Blocks of the block read mode; `elementnamen` = own names of single elements (`{"1": "Supply pressure"}`), `elementziele` = different chart and axis of single elements (`{"3": [2, 1]}`). |
+| `trigger` | Triggers of the event log. |
 
 Numbers and booleans are stored with their type (`200`, `1.5`, `true`/`false`). Missing keys get their default value when loading, unknown ones are ignored. If the file is not valid JSON (e.g. a forgotten comma), the program reports the line of the error.
 

@@ -4,11 +4,11 @@ Ein Treiber ist **eine Python-Datei**. Sie wird beim Programmstart automatisch g
 
 ## Wo Treiber gesucht werden
 
-| Ort                                            | Hinweis                                                                                                                                                                                                                                                                    |
-|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Ordner `treiber` im **Datenordner**            | Empfohlen. Windows installiert: `%APPDATA%\PLCDatenlogger\treiber`, Linux: `~/PLCDatenlogger/treiber`, portabel bzw. Python-Quellen: Ordner `treiber` neben den Programmdateien. Bleibt bei Updates erhalten. Öffnen mit **Treiber › Ordner für eigene Treiber öffnen …**. |
-| Ordner in der Umgebungsvariablen `PLC_TREIBER` | Mehrere Ordner mit `;` (Windows) bzw. `:` (Linux) trennen – z. B. für einen gemeinsamen Netzwerkordner.                                                                                                                                                                    |
-| Paket `plc_treiber` (nur Python-Quellen)       | Datei direkt neben `s7.py` usw.; Dateiname **ohne** Unterstrich (Namen mit `_` gelten dort als Hilfsmodule, z. B. `s7_browser.py`).                                                                                                                                        |
+| Ort | Hinweis |
+|----|----|
+| Ordner `treiber` im **Datenordner** | Empfohlen. Windows installiert: `%APPDATA%\PLCDatenlogger\treiber`, Linux: `~/PLCDatenlogger/treiber`, portabel bzw. Python-Quellen: Ordner `treiber` neben den Programmdateien. Bleibt bei Updates erhalten. Öffnen mit **Treiber › Ordner für eigene Treiber öffnen …**. |
+| Ordner in der Umgebungsvariablen `PLC_TREIBER` | Mehrere Ordner mit `;` (Windows) bzw. `:` (Linux) trennen – z. B. für einen gemeinsamen Netzwerkordner. |
+| Paket `plc_treiber` (nur Python-Quellen) | Datei direkt neben `s7.py` usw.; Dateiname **ohne** Unterstrich (Namen mit `_` gelten dort als Hilfsmodule, z. B. `s7_browser.py`). |
 
 Dateien, deren Name mit `_` beginnt (z. B. `_vorlage.py`), werden **nicht** geladen. Hilfsmodule eines Treibers können neben ihm im selben Ordner liegen (der Ordner wird in den Suchpfad aufgenommen). Kann ein Treiber nicht geladen werden (Syntaxfehler, fehlende Bibliothek beim Import, doppeltes Kürzel), laufen alle anderen weiter; die Fehlermeldung steht unter **Treiber › Installierte Treiber …**.
 
@@ -67,41 +67,41 @@ DRIVER = MeinTreiber()
 
 Alle Einzelheiten stehen in `src/plc_treiber/base.py`. Die wichtigsten Teile:
 
-| Attribut                                      | Bedeutung                                                                                                                                                                                                               |
-|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `id`                                          | Eindeutiges Kürzel (Kleinbuchstaben), steht als `"treiber": "…"` in der Konfigurationsdatei. Nach der Einführung nicht mehr ändern.                                                                                     |
-| `name`, `description`                         | Anzeigename (Auswahlliste) und Beschreibung (Einstellungsdialog).                                                                                                                                                       |
-| `params`                                      | Liste von `Param` – daraus entsteht der Einstellungsdialog; die Werte stehen in der Konfigurationsdatei und im Leser in `self.plc.params`.                                                                              |
-| `types`, `block_types`, `default_type`        | Lesbare Datentypen (Auswahl aus `BOOL, BYTE, WORD, DWORD, LWORD, SINT, INT, DINT, LINT, USINT, UINT, UDINT, ULINT, REAL, LREAL, TIME, LTIME, S5TIME, CHAR, WCHAR`), Formate für Blöcke (`None` = wie `types`), Vorgabe. |
-| `address_label`, `address_hint`, `block_hint` | Bezeichnung und Tooltip-Texte für Adressen und Blöcke.                                                                                                                                                                  |
-| `block_uses_index`                            | `True`: Block = Array-Name + erster Index (Elemente `Name[i]`); `False`: Block = Startadresse (Elementadresse über `block_element_address`).                                                                            |
-| `browse_label`                                | Text des Auswahlknopfs; leer = kein Auswahldialog.                                                                                                                                                                      |
-| `library`                                     | Name der benötigten Bibliothek (für Anzeigen).                                                                                                                                                                          |
+| Attribut | Bedeutung |
+|----|----|
+| `id` | Eindeutiges Kürzel (Kleinbuchstaben), steht als `"treiber": "…"` in der Konfigurationsdatei. Nach der Einführung nicht mehr ändern. |
+| `name`, `description` | Anzeigename (Auswahlliste) und Beschreibung (Einstellungsdialog). |
+| `params` | Liste von `Param` – daraus entsteht der Einstellungsdialog; die Werte stehen in der Konfigurationsdatei und im Leser in `self.plc.params`. |
+| `types`, `block_types`, `default_type` | Lesbare Datentypen (Auswahl aus `BOOL, BYTE, WORD, DWORD, LWORD, SINT, INT, DINT, LINT, USINT, UINT, UDINT, ULINT, REAL, LREAL, TIME, LTIME, S5TIME, CHAR, WCHAR`), Formate für Blöcke (`None` = wie `types`), Vorgabe. |
+| `address_label`, `address_hint`, `block_hint` | Bezeichnung und Tooltip-Texte für Adressen und Blöcke. |
+| `block_uses_index` | `True`: Block = Array-Name + erster Index (Elemente `Name[i]`); `False`: Block = Startadresse (Elementadresse über `block_element_address`). |
+| `browse_label` | Text des Auswahlknopfs; leer = kein Auswahldialog. |
+| `library` | Name der benötigten Bibliothek (für Anzeigen). |
 
 Klasse `Driver` – Attribute
 
-| Methode                                  | Aufgabe                                                                                                                                                                                                                                                                                                                                                                                          |
-|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `create_reader(plc, variables)`          | Liefert den `Reader` für eine Steuerung.                                                                                                                                                                                                                                                                                                                                                         |
-| `summary(plc)`                           | Kurztext der Verbindung für Tabelle, LEDs und Meldungen.                                                                                                                                                                                                                                                                                                                                         |
-| `check_params(params)`                   | Fehlertext für ungültige Parameter oder `""`.                                                                                                                                                                                                                                                                                                                                                    |
-| `check_address(address, dtype)`          | Formale Prüfung einer Adresse beim Speichern; Fehlertext oder `""`.                                                                                                                                                                                                                                                                                                                              |
-| `normalize_address(address, dtype)`      | Einheitliche Schreibweise (z. B. Großbuchstaben).                                                                                                                                                                                                                                                                                                                                                |
-| `block_element_address(block, i)`        | Adresse des i-ten Block-Elements (`block.address`, `block.start`, `block.dtype`).                                                                                                                                                                                                                                                                                                                |
-| `check_block(block)`, `type_size(dtype)` | Prüfung eines Blocks; Größe eines Typs in Bytes (für die Anzeige).                                                                                                                                                                                                                                                                                                                               |
-| `check_library()`                        | Prüft die Bibliothek (`import …`); Ausnahme mit Hinweis, wenn sie fehlt. Bibliotheken möglichst erst hier bzw. in `connect()` importieren, damit der Treiber auch ohne sie geladen wird.                                                                                                                                                                                                         |
-| `read_once(plc, variables)`              | Verbindungstest; Standard: `connect` + `read` + `close`.                                                                                                                                                                                                                                                                                                                                         |
-| `browse(parent, ctx)`                    | Auswahldialog (Qt). `ctx`: `BrowseContext` mit `plc`, `existing` (vorhandene Adressen), `target_labels`, `default_target` und `store` (treibereigene, in der Konfiguration gespeicherte Werte). Rückgabe: `BrowseResult` mit `variables` = `[(Name, Adresse, Typ)]`, `blocks` = `[(Name, Adresse, erster Index, Anzahl, Typ)]`, `target_index` und geändertem `store` – oder `None` bei Abbruch. |
+| Methode | Aufgabe |
+|----|----|
+| `create_reader(plc, variables)` | Liefert den `Reader` für eine Steuerung. |
+| `summary(plc)` | Kurztext der Verbindung für Tabelle, LEDs und Meldungen. |
+| `check_params(params)` | Fehlertext für ungültige Parameter oder `""`. |
+| `check_address(address, dtype)` | Formale Prüfung einer Adresse beim Speichern; Fehlertext oder `""`. |
+| `normalize_address(address, dtype)` | Einheitliche Schreibweise (z. B. Großbuchstaben). |
+| `block_element_address(block, i)` | Adresse des i-ten Block-Elements (`block.address`, `block.start`, `block.dtype`). |
+| `check_block(block)`, `type_size(dtype)` | Prüfung eines Blocks; Größe eines Typs in Bytes (für die Anzeige). |
+| `check_library()` | Prüft die Bibliothek (`import …`); Ausnahme mit Hinweis, wenn sie fehlt. Bibliotheken möglichst erst hier bzw. in `connect()` importieren, damit der Treiber auch ohne sie geladen wird. |
+| `read_once(plc, variables)` | Verbindungstest; Standard: `connect` + `read` + `close`. |
+| `browse(parent, ctx)` | Auswahldialog (Qt). `ctx`: `BrowseContext` mit `plc`, `existing` (vorhandene Adressen), `target_labels`, `default_target` und `store` (treibereigene, in der Konfiguration gespeicherte Werte). Rückgabe: `BrowseResult` mit `variables` = `[(Name, Adresse, Typ)]`, `blocks` = `[(Name, Adresse, erster Index, Anzahl, Typ)]`, `target_index` und geändertem `store` – oder `None` bei Abbruch. |
 
 Klasse `Driver` – Methoden (alle optional außer `create_reader`)
 
-| Teil                                   | Bedeutung                                                                                                                                                                        |
-|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `self.plc`, `self.vars`, `self.driver` | Steuerung (`plc.params`, `plc.name`), zu lesende Variablen (je `address`, `dtype`, `name`, `block`, `block_idx`), Treiber.                                                       |
-| `connect()`                            | Verbindung aufbauen und prüfen; Rückgabe: Anzahl lesbarer Variablen.                                                                                                             |
-| `read()`                               | Ein Messzyklus; Liste von `float` in der Reihenfolge von `self.vars`, `NAN` für nicht lesbare Werte. Möglichst wenige Anfragen (Variablen mit gleichem `block` gemeinsam lesen). |
-| `close()`                              | Verbindung schließen (darf mehrfach aufgerufen werden).                                                                                                                          |
-| `self.errors`                          | `{Adresse: Fehlertext}` einzelner nicht lesbarer Variablen; erscheint in Statuszeile und Testwert. Die übrigen Variablen werden weiter gelesen.                                  |
+| Teil | Bedeutung |
+|----|----|
+| `self.plc`, `self.vars`, `self.driver` | Steuerung (`plc.params`, `plc.name`), zu lesende Variablen (je `address`, `dtype`, `name`, `block`, `block_idx`), Treiber. |
+| `connect()` | Verbindung aufbauen und prüfen; Rückgabe: Anzahl lesbarer Variablen. |
+| `read()` | Ein Messzyklus; Liste von `float` in der Reihenfolge von `self.vars`, `NAN` für nicht lesbare Werte. Möglichst wenige Anfragen (Variablen mit gleichem `block` gemeinsam lesen). |
+| `close()` | Verbindung schließen (darf mehrfach aufgerufen werden). |
+| `self.errors` | `{Adresse: Fehlertext}` einzelner nicht lesbarer Variablen; erscheint in Statuszeile und Testwert. Die übrigen Variablen werden weiter gelesen. |
 
 Klasse `Reader`
 

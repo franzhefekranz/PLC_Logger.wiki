@@ -8,10 +8,10 @@ The logger can provide its values itself as an **OPC UA server** – for a contr
 - **Address (host)** and **port** (default 4840). Endpoint: `opc.tcp://<computer>:4840/plc-datenlogger/`. The firewall must allow the port.
 - **Update** – how often changed values are taken over into the server (default 500 ms; faster than the sampling time of the controllers is pointless).
 - **Security** – one or more levels: *None*, *Basic256Sha256* (sign or sign and encrypt), *Aes128Sha256RsaOaep*, *Aes256Sha256RsaPss*. For the encrypted endpoints the logger creates a self-signed certificate at the first start (folder `opcua` in the data folder, `server_cert.der`); the client may have to accept it as trusted. Own certificate: enter the files.
-- **Access** – *Anonymous* and/or *Login with the web server users* (the same names and passwords as in [HTTPS and login](#https-and-login)). For a login an encrypted endpoint should be enabled, otherwise the password travels across the network in plain text.
+- **Access** – *Anonymous* and/or *Login with the web server users* (the same names and passwords as in [HTTPS and login](##REF##https-anmeldung)). For a login an encrypted endpoint should be enabled, otherwise the password travels across the network in plain text.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/opcua_server.png" class="align-center" style="width:55.0%" alt="images/en/opcua_server.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/opcua_server.png" style="width:55.0%" alt="images/en/opcua_server.png" />
 <figcaption>OPC UA server dialog: endpoint, security levels and access.</figcaption>
 </figure>
 

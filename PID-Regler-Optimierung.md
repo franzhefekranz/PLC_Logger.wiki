@@ -6,17 +6,17 @@ Zeigt ein Diagramm einen Regelkreis – **Sollwert**, **Istwert** und **Stellwer
 
 Im Zuordnungsbaum das Diagramm auswählen und unter *Eigenschaften der Auswahl* den Haken **PID-Regler-Optimierung** setzen. Im Fenster **Einstellen …** werden festgelegt:
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_einstellen.png" class="align-center" alt="images/pid_einstellen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_einstellen.png" alt="images/pid_einstellen.png" />
 <figcaption>Soll-, Ist- und Stellwert des Diagramms zuordnen.</figcaption>
 </figure>
 
-| Feld           | Bedeutung                                                                                                      |
-|----------------|----------------------------------------------------------------------------------------------------------------|
-| Sollwert       | Variable mit dem Sollwert (optional, nur zur Anzeige).                                                         |
-| Istwert        | Regelgröße (Messwert), z. B. Temperatur.                                                                       |
-| Stellwert      | Reglerausgang, z. B. Ventilstellung oder Heizleistung in %.                                                    |
-| Reglertyp      | *PI* (meist ausreichend, unempfindlich gegen Messrauschen) oder *PID*.                                         |
+| Feld | Bedeutung |
+|----|----|
+| Sollwert | Variable mit dem Sollwert (optional, nur zur Anzeige). |
+| Istwert | Regelgröße (Messwert), z. B. Temperatur. |
+| Stellwert | Reglerausgang, z. B. Ventilstellung oder Heizleistung in %. |
+| Reglertyp | *PI* (meist ausreichend, unempfindlich gegen Messrauschen) oder *PID*. |
 | Regelverhalten | *schnell* (aggressiv, kleine Reserve), *normal* oder *robust* (langsam, sicher auch bei schwankender Strecke). |
 
 Die Zuordnung wird anhand üblicher Namen (Soll/SP, Ist/PV, Stell/CV/Out …) vorgeschlagen.
@@ -34,8 +34,8 @@ Der Bereich sollte mit ruhigem Prozess beginnen und keine großen Störungen ent
 
 Menü **Analyse → PID-Optimierung: \<Diagramm\> …** oder Rechtsklick in das Diagramm → **PID-Regler optimieren …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_optimierung.png" class="align-center" style="width:95.0%" alt="images/pid_optimierung.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pid_optimierung.png" style="width:95.0%" alt="images/pid_optimierung.png" />
 <figcaption>Links Modell und Parameter, rechts Messung/Modell, Stellwert und simulierter Sollwertsprung.</figcaption>
 </figure>
 
@@ -50,13 +50,13 @@ Menü **Analyse → PID-Optimierung: \<Diagramm\> …** oder Rechtsklick in das 
 
 3.  Die **Tabelle** zeigt die Parameter nach mehreren Einstellregeln; die erste (fett) ist die empfohlene:
 
-    | Regel             | Eigenschaften                                                           |
-    |-------------------|-------------------------------------------------------------------------|
-    | SIMC (Skogestad)  | Empfehlung: gute Führung und Störunterdrückung, geringes Überschwingen. |
-    | IMC / Lambda      | Ruhig, praktisch ohne Überschwingen; schont Stellglieder.               |
-    | AMIGO             | Robust (Åström/Hägglund), gute Störunterdrückung.                       |
-    | CHR (aperiodisch) | Chien-Hrones-Reswick, Führungsverhalten ohne Überschwingen.             |
-    | Ziegler-Nichols   | Klassisch, schnell, aber schwach gedämpft – nur zum Vergleich.          |
+    | Regel | Eigenschaften |
+    |----|----|
+    | SIMC (Skogestad) | Empfehlung: gute Führung und Störunterdrückung, geringes Überschwingen. |
+    | IMC / Lambda | Ruhig, praktisch ohne Überschwingen; schont Stellglieder. |
+    | AMIGO | Robust (Åström/Hägglund), gute Störunterdrückung. |
+    | CHR (aperiodisch) | Chien-Hrones-Reswick, Führungsverhalten ohne Überschwingen. |
+    | Ziegler-Nichols | Klassisch, schnell, aber schwach gedämpft – nur zum Vergleich. |
 
     Spalten: **Kp** (Verstärkung), **Ti** und **Td** in Sekunden (Standardform `u = Kp·(e + 1/Ti·∫e dt + Td·de/dt)`), dazu die Parallelform **Ki** = Kp/Ti und **Kd** = Kp·Td sowie **Überschwingen** und **Ausregelzeit** (2-%-Band) aus der Simulation.
 

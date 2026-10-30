@@ -1,7 +1,7 @@
 # IO check (commissioning)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_fenster.png" class="align-center" style="width:95.0%" alt="images/en/iocheck_fenster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_fenster.png" style="width:95.0%" alt="images/en/iocheck_fenster.png" />
 <figcaption>The IO check window: signal list with live values and status, on the right “What has moved?”.</figcaption>
 </figure>
 
@@ -16,33 +16,24 @@ Opening:
 
 **▶ Start reading** (F5) connects to the controllers; with **Demo** the signals are simulated (to try it out without a controller).
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-The IO check only reads. Outputs are switched as before with the engineering tool (watch/force table) or the program and checked off in the IO check.
-
-</div>
+> [!NOTE]
+> The IO check only reads. Outputs are switched as before with the engineering tool (watch/force table) or the program and checked off in the IO check.
 
 ## Importing the IO list
 
 **Import IO list …** reads a CSV, Excel or ODS table (LibreOffice), e.g. from EPLAN, the TIA Portal tag table (export to Excel) or an own list. The columns are recognized by their heading (case does not matter):
 
-| Field              | Recognized headings (selection)                                                                                                         |
-|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| Address (required) | Address, Adresse, Logical Address / Logische Adresse, Operand, Tag name, NodeId                                                         |
-| Symbol             | Symbol, Name, Variable, Signal                                                                                                          |
-| Comment            | Comment, Kommentar, Description, Function                                                                                               |
-| Device tag         | BMK, Device tag, Betriebsmittelkennzeichen                                                                                              |
-| Group              | Group, Cabinet, Station, Module, Gruppe, Schrank                                                                                        |
-| Type               | Type, Kind, Signal type (DI/DO/AI/AO, Input/Output …)                                                                                   |
-| Data type          | Data Type, Datentyp (Bool, Int, Word, Real …)                                                                                           |
-| Controller         | Controller, PLC, Steuerung – name of the controller in the configuration; empty = first                                                 |
-| Measuring range    | Range / Messbereich (e.g. `0 … 10 bar`, `4-20 mA`) or separate *Eng min/max*, *Unit*; raw values with *Raw min/max* (default 0 … 27648) |
+| Field | Recognized headings (selection) |
+|----|----|
+| Address (required) | Address, Adresse, Logical Address / Logische Adresse, Operand, Tag name, NodeId |
+| Symbol | Symbol, Name, Variable, Signal |
+| Comment | Comment, Kommentar, Description, Function |
+| Device tag | BMK, Device tag, Betriebsmittelkennzeichen |
+| Group | Group, Cabinet, Station, Module, Gruppe, Schrank |
+| Type | Type, Kind, Signal type (DI/DO/AI/AO, Input/Output …) |
+| Data type | Data Type, Datentyp (Bool, Int, Word, Real …) |
+| Controller | Controller, PLC, Steuerung – name of the controller in the configuration; empty = first |
+| Measuring range | Range / Messbereich (e.g. `0 … 10 bar`, `4-20 mA`) or separate *Eng min/max*, *Unit*; raw values with *Raw min/max* (default 0 … 27648) |
 
 If type and data type are missing, they are derived from the address: `E0.0`/`%I0.0` = digital input, `A4.0`/`%Q4.0` = digital output, `EW256`/`%IW256`/`PEW256` = analog input, `AW`/`%QW` = analog output. For the driver `s7` `%` and `P` are removed, for `ads` the TwinCAT notation (`%IX0.1`) and for `tia` the symbol name (`IArea.<Name>`) is used. Rows without address (intermediate headings) and duplicate addresses are skipped. On a second import the list can be replaced or extended. The message after the import names the recognized columns.
 
@@ -66,8 +57,8 @@ The button **What has moved?** in the toolbar hides and shows the side panel (mo
 
 ## Checking analog values
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_analog.png" class="align-center" style="width:90.0%" alt="images/en/iocheck_analog.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_analog.png" style="width:90.0%" alt="images/en/iocheck_analog.png" />
 <figcaption>Analog value with wire break test and optional test points.</figcaption>
 </figure>
 
@@ -79,8 +70,8 @@ If an analog signal is selected, the **Analog value** box shows the scaled value
 
 ## Matrix and scanning ranges
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_matrix.png" class="align-center" style="width:90.0%" alt="images/en/iocheck_matrix.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_matrix.png" style="width:90.0%" alt="images/en/iocheck_matrix.png" />
 <figcaption>Matrix: inputs/outputs as LEDs, checked ones green with tick.</figcaption>
 </figure>
 
@@ -90,8 +81,8 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 - Background green with ✓ = checked, red with ✗ = fault, grey with – = skipped. A blue dot means: 0→1 seen, but not yet 1→0 again. A yellow frame marks a change that has just happened, a blue frame the selected signal.
 - Click selects the signal (also in the list), double-click switches OK on/off, right-click opens the status selection; the tooltip shows symbol, comment, device tag and status.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_scan.png" class="align-center" style="width:60.0%" alt="images/en/iocheck_scan.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_scan.png" style="width:60.0%" alt="images/en/iocheck_scan.png" />
 <figcaption>Scanning ranges without an IO list.</figcaption>
 </figure>
 
@@ -103,8 +94,8 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 
 ## Checking on a smartphone or tablet
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil.png" class="align-center" style="width:45.0%" alt="images/en/iocheck_mobil.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil.png" style="width:45.0%" alt="images/en/iocheck_mobil.png" />
 <figcaption>IO check on a smartphone: signal selected, status buttons at the bottom.</figcaption>
 </figure>
 
@@ -112,8 +103,8 @@ The technician at the machine sees live what arrives and checks off right there;
 
 - Tabs **List** (search, filter by group and status), **Matrix** (LEDs as on the PC) and **Moved** (latest changes). Tapping selects a signal; at the bottom the value, **✓ OK**, **✗ Fault** (with remark), **Skipped**, **Back**, the remark field and for analog inputs the wire break test and the test points appear (automatic take-over as on the PC while the signal is selected on the device).
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil_matrix.png" class="align-center" style="width:45.0%" alt="images/en/iocheck_mobil_matrix.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil_matrix.png" style="width:45.0%" alt="images/en/iocheck_mobil_matrix.png" />
 <figcaption>Matrix and swap warning on the smartphone.</figcaption>
 </figure>
 
@@ -124,8 +115,8 @@ The technician at the machine sees live what arrives and checks off right there;
 
 ## Acceptance protocol (PDF)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_protokoll.png" class="align-center" style="width:70.0%" alt="images/en/iocheck_protokoll.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_protokoll.png" style="width:70.0%" alt="images/en/iocheck_protokoll.png" />
 <figcaption>First page of an acceptance protocol.</figcaption>
 </figure>
 

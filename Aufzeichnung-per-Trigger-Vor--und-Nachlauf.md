@@ -1,7 +1,7 @@
 # Aufzeichnung per Trigger (Vor- und Nachlauf)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung_trigger.png" class="align-center" style="width:90.0%" alt="images/config_aufzeichnung_trigger.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung_trigger.png" style="width:90.0%" alt="images/config_aufzeichnung_trigger.png" />
 <figcaption>Reiter Aufzeichnung: Aufzeichnung per Trigger mit Startbedingung, Vor- und Nachlauf.</figcaption>
 </figure>
 
@@ -19,17 +19,8 @@ Statt dauernd aufzuzeichnen, kann der Logger nur dann in CSV-Datei und Datenbank
 
 Die **Anzeige** im Logger (und im Webserver) läuft immer weiter, auch zwischen den Aufnahmen. Ist die Startbedingung fehlerhaft (z. B. unbekannte Variable), meldet der Logger das und zeichnet sicherheitshalber dauernd auf.
 
-<div class="tip">
-
-<div class="title">
-
-Tip
-
-</div>
-
-Mehrere Aufnahmen lassen sich mit **Datei › CSV-Dateien aneinanderhängen und speichern …** wieder zu einer Datei zusammenfügen (siehe [Mehrere CSV-Dateien aneinanderhängen](CSV-Dateien#mehrere-csv-dateien-aneinanderhängen)).
-
-</div>
+> [!TIP]
+> Mehrere Aufnahmen lassen sich mit **Datei › CSV-Dateien aneinanderhängen und speichern …** wieder zu einer Datei zusammenfügen (siehe [Mehrere CSV-Dateien aneinanderhängen](CSV-Dateien#mehrere-csv-dateien-aneinanderhängen)).
 
 ---
 

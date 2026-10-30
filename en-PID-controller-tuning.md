@@ -6,17 +6,17 @@ If a chart shows a control loop – **setpoint**, **process value** and **contro
 
 Select the chart in the assignment tree and tick **PID controller tuning** under *Properties of the selection*. In the window **Settings …** you define:
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_einstellen.png" class="align-center" alt="images/en/pid_einstellen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_einstellen.png" alt="images/en/pid_einstellen.png" />
 <figcaption>Assign setpoint, process value and controller output of the chart.</figcaption>
 </figure>
 
-| Field             | Meaning                                                                                           |
-|-------------------|---------------------------------------------------------------------------------------------------|
-| Setpoint          | Variable with the setpoint (optional, for display only).                                          |
-| Process value     | Controlled variable (measured value), e.g. temperature.                                           |
-| Controller output | Controller output, e.g. valve position or heating power in %.                                     |
-| Controller type   | *PI* (usually sufficient, insensitive to measurement noise) or *PID*.                             |
+| Field | Meaning |
+|----|----|
+| Setpoint | Variable with the setpoint (optional, for display only). |
+| Process value | Controlled variable (measured value), e.g. temperature. |
+| Controller output | Controller output, e.g. valve position or heating power in %. |
+| Controller type | *PI* (usually sufficient, insensitive to measurement noise) or *PID*. |
 | Control behaviour | *fast* (aggressive, small margin), *normal* or *robust* (slow, safe even with a varying process). |
 
 The assignment is suggested from common names (Soll/SP, Ist/PV, Stell/CV/Out …).
@@ -34,8 +34,8 @@ The range should begin with a steady process and contain no large disturbances.
 
 Menu **Analysis → PID tuning: \<chart\> …** or right-click into the chart → **Tune PID controller …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_optimierung.png" class="align-center" style="width:95.0%" alt="images/en/pid_optimierung.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/pid_optimierung.png" style="width:95.0%" alt="images/en/pid_optimierung.png" />
 <figcaption>Left model and parameters, right measurement/model, controller output and simulated setpoint step.</figcaption>
 </figure>
 
@@ -50,13 +50,13 @@ Menu **Analysis → PID tuning: \<chart\> …** or right-click into the chart �
 
 3.  The **table** shows the parameters according to several tuning rules; the first (bold) is the recommended one:
 
-    | Rule             | Properties                                                                          |
-    |------------------|-------------------------------------------------------------------------------------|
+    | Rule | Properties |
+    |----|----|
     | SIMC (Skogestad) | Recommendation: good setpoint tracking and disturbance rejection, little overshoot. |
-    | IMC / Lambda     | Smooth, practically without overshoot; spares actuators.                            |
-    | AMIGO            | Robust (Åström/Hägglund), good disturbance rejection.                               |
-    | CHR (aperiodic)  | Chien-Hrones-Reswick, setpoint response without overshoot.                          |
-    | Ziegler-Nichols  | Classic, fast, but poorly damped – for comparison only.                             |
+    | IMC / Lambda | Smooth, practically without overshoot; spares actuators. |
+    | AMIGO | Robust (Åström/Hägglund), good disturbance rejection. |
+    | CHR (aperiodic) | Chien-Hrones-Reswick, setpoint response without overshoot. |
+    | Ziegler-Nichols | Classic, fast, but poorly damped – for comparison only. |
 
     Columns: **Kp** (gain), **Ti** and **Td** in seconds (standard form `u = Kp·(e + 1/Ti·∫e dt + Td·de/dt)`), plus the parallel form **Ki** = Kp/Ti and **Kd** = Kp·Td as well as **overshoot** and **settling time** (2 % band) from the simulation.
 

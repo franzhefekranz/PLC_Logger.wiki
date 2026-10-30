@@ -41,17 +41,8 @@ So that the disk or the database does not fill up, the logger can delete old rec
 
 The check runs when recording starts and then every hour, also in headless operation. What was deleted is shown in the status bar or the log (“\[Clean-up\] …”).
 
-<div class="warning">
-
-<div class="title">
-
-Warning
-
-</div>
-
-Deleted recordings cannot be restored. Choose the limits so that the data is kept as long as it is needed (e.g. retention obligations).
-
-</div>
+> [!WARNING]
+> Deleted recordings cannot be restored. Choose the limits so that the data is kept as long as it is needed (e.g. retention obligations).
 
 ## Format
 
@@ -59,10 +50,10 @@ Deleted recordings cannot be restored. Choose the limits so that the data is kep
 - Character set: UTF-8
 - First row: column headers
 
-| Column    | Content                                                                                  |
-|-----------|------------------------------------------------------------------------------------------|
-| `Zeit`    | Timestamp with milliseconds, e.g. `2026-10-11 10:59:30.927`                              |
-| `Epoch`   | Unix time in seconds with three decimals (milliseconds), e.g. `1791716370.927`           |
+| Column | Content |
+|----|----|
+| `Zeit` | Timestamp with milliseconds, e.g. `2026-10-11 10:59:30.927` |
+| `Epoch` | Unix time in seconds with three decimals (milliseconds), e.g. `1791716370.927` |
 | Variables | One column per variable, named after the variable. An empty field means: no valid value. |
 
 Example:
@@ -73,17 +64,8 @@ Zeit;Epoch;Temperatur;Pumpe
 2026-10-11 10:59:31.127;1791716371.127;51.301;1
 ```
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-When the file is opened in Excel, Excel shows milliseconds only if the column is formatted accordingly (custom number format `yyyy-mm-dd hh:mm:ss.000`). The values in the file itself always contain the milliseconds.
-
-</div>
+> [!NOTE]
+> When the file is opened in Excel, Excel shows milliseconds only if the column is formatted accordingly (custom number format `yyyy-mm-dd hh:mm:ss.000`). The values in the file itself always contain the milliseconds.
 
 ## Loading a CSV file
 
@@ -102,8 +84,8 @@ If you only want to view the files, simply choose them together in **Load CSV** 
 
 ## Exporting values (CSV/Excel)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/export_dialog.png" class="align-center" style="width:55.0%" alt="images/en/export_dialog.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/export_dialog.png" style="width:55.0%" alt="images/en/export_dialog.png" />
 <figcaption>Dialog “Export values”.</figcaption>
 </figure>
 

@@ -1,7 +1,7 @@
 # Recording by trigger (pre- and post-trigger)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung_trigger.png" class="align-center" style="width:90.0%" alt="images/en/config_aufzeichnung_trigger.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/config_aufzeichnung_trigger.png" style="width:90.0%" alt="images/en/config_aufzeichnung_trigger.png" />
 <figcaption>Tab Recording: recording by trigger with start condition, pre- and post-trigger time.</figcaption>
 </figure>
 
@@ -19,17 +19,8 @@ Instead of recording continuously, the logger can write to the CSV file and data
 
 The **display** in the logger (and in the web server) always continues, also between the captures. If the start condition is faulty (e.g. unknown variable), the logger reports it and records continuously to be on the safe side.
 
-<div class="tip">
-
-<div class="title">
-
-Tip
-
-</div>
-
-Several captures can be joined into one file again with **File › Join CSV files and save …** (see [Joining several CSV files](en-CSV-files#joining-several-csv-files)).
-
-</div>
+> [!TIP]
+> Several captures can be joined into one file again with **File › Join CSV files and save …** (see [Joining several CSV files](en-CSV-files#joining-several-csv-files)).
 
 ---
 

@@ -4,8 +4,8 @@ Die Oberfläche ist auf Deutsch geschrieben und lässt sich über **Sprachdateie
 
 ## Umschalten
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/sprache_menue.png" class="align-center" style="width:50.0%" alt="images/sprache_menue.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/sprache_menue.png" style="width:50.0%" alt="images/sprache_menue.png" />
 <figcaption>Menü Sprache.</figcaption>
 </figure>
 

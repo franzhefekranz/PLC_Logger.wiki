@@ -4,8 +4,8 @@ Beide Auswertungen stehen im Logger im Menü **Analyse** und arbeiten mit den an
 
 ## XY-Diagramm
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/xy_diagramm.png" class="align-center" style="width:90.0%" alt="images/xy_diagramm.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/xy_diagramm.png" style="width:90.0%" alt="images/xy_diagramm.png" />
 <figcaption>XY-Diagramm mit Regressionsgerade.</figcaption>
 </figure>
 
@@ -13,8 +13,8 @@ Eine oder mehrere Variablen (Y) über einer anderen Variable (X) – z. B. Druck
 
 ## Frequenzanalyse (FFT)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/fft.png" class="align-center" style="width:90.0%" alt="images/fft.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/fft.png" style="width:90.0%" alt="images/fft.png" />
 <figcaption>Amplitudenspektrum mit den stärksten Frequenzen.</figcaption>
 </figure>
 
@@ -26,17 +26,8 @@ Das **Amplitudenspektrum** einer Variable, z. B. um Schwingungen, Pendeln eines 
 
 Unter dem Diagramm stehen Abtastrate, Auflösung (= 1 / Dauer des Zeitbereichs), höchste darstellbare Frequenz (halbe Abtastrate) und die **stärksten Frequenzen** mit Periodendauer und Amplitude (gelbe Dreiecke im Diagramm). Ein Sinus der Amplitude *A* erscheint etwa mit der Höhe *A*.
 
-<div class="tip">
-
-<div class="title">
-
-Tip
-
-</div>
-
-Für feine Frequenzauflösung einen langen Zeitbereich wählen; für hohe Frequenzen ein kurzes Intervall der Steuerung (bei 100 ms sind höchstens 5 Hz sichtbar).
-
-</div>
+> [!TIP]
+> Für feine Frequenzauflösung einen langen Zeitbereich wählen; für hohe Frequenzen ein kurzes Intervall der Steuerung (bei 100 ms sind höchstens 5 Hz sichtbar).
 
 ---
 

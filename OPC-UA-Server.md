@@ -8,10 +8,10 @@ Der Logger kann seine Werte selbst als **OPC-UA-Server** bereitstellen – für 
 - **Adresse (Host)** und **Port** (Standard 4840). Endpunkt: `opc.tcp://<Rechner>:4840/plc-datenlogger/`. Die Firewall muss den Port freigeben.
 - **Aktualisierung** – so oft werden geänderte Werte in den Server übernommen (Standard 500 ms; schneller als die Abtastzeit der Steuerungen bringt nichts).
 - **Sicherheit** – eine oder mehrere Stufen: *Keine*, *Basic256Sha256* (Signieren bzw. Signieren und verschlüsseln), *Aes128Sha256RsaOaep*, *Aes256Sha256RsaPss*. Für die verschlüsselten Endpunkte erzeugt der Logger beim ersten Start ein selbstsigniertes Zertifikat (Ordner `opcua` im Datenordner, `server_cert.der`); im Client muss es ggf. als vertrauenswürdig angenommen werden. Eigenes Zertifikat: Dateien eintragen.
-- **Zugriff** – *Anonym* und/oder *Anmeldung mit den Benutzern des Webservers* (dieselben Namen und Passwörter wie unter [HTTPS und Anmeldung](#https-und-anmeldung)). Für eine Anmeldung sollte ein verschlüsselter Endpunkt eingeschaltet sein, sonst geht das Passwort im Klartext über das Netz.
+- **Zugriff** – *Anonym* und/oder *Anmeldung mit den Benutzern des Webservers* (dieselben Namen und Passwörter wie unter [HTTPS und Anmeldung](##REF##https-anmeldung)). Für eine Anmeldung sollte ein verschlüsselter Endpunkt eingeschaltet sein, sonst geht das Passwort im Klartext über das Netz.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/opcua_server.png" class="align-center" style="width:55.0%" alt="images/opcua_server.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/opcua_server.png" style="width:55.0%" alt="images/opcua_server.png" />
 <figcaption>Dialog OPC-UA-Server: Endpunkt, Sicherheitsstufen und Zugriff.</figcaption>
 </figure>
 

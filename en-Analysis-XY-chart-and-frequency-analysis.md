@@ -4,8 +4,8 @@ Both evaluations are available in the logger in the **Analysis** menu and work w
 
 ## XY chart
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/xy_diagramm.png" class="align-center" style="width:90.0%" alt="images/en/xy_diagramm.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/xy_diagramm.png" style="width:90.0%" alt="images/en/xy_diagramm.png" />
 <figcaption>XY chart with regression line.</figcaption>
 </figure>
 
@@ -13,8 +13,8 @@ One or more variables (Y) against another variable (X) – e.g. pressure over st
 
 ## Frequency analysis (FFT)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/fft.png" class="align-center" style="width:90.0%" alt="images/en/fft.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/fft.png" style="width:90.0%" alt="images/en/fft.png" />
 <figcaption>Amplitude spectrum with the strongest frequencies.</figcaption>
 </figure>
 
@@ -26,17 +26,8 @@ The **amplitude spectrum** of a variable, e.g. to find oscillations, hunting of 
 
 Below the chart the sampling rate, resolution (= 1 / duration of the time range), highest frequency that can be shown (half the sampling rate) and the **strongest frequencies** with period and amplitude (yellow triangles in the chart) are given. A sine of amplitude *A* appears with about the height *A*.
 
-<div class="tip">
-
-<div class="title">
-
-Tip
-
-</div>
-
-For a fine frequency resolution choose a long time range; for high frequencies a short interval of the controller (at 100 ms at most 5 Hz are visible).
-
-</div>
+> [!TIP]
+> For a fine frequency resolution choose a long time range; for high frequencies a short interval of the controller (at 100 ms at most 5 Hz are visible).
 
 ---
 

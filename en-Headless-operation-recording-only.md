@@ -8,8 +8,8 @@ Without user interface the logger only records: reading from the controllers, fo
 - **Stopping from the configuration program:** **File › Show/stop headless loggers …** or **Running loggers …** in the tab *Web server & headless* lists the running headless loggers (project, configuration, start time, computer, process ID, web server). **Stop logger** ends the selected one as cleanly as SIGTERM, within about one second – also on Windows and when the logger was started without a console. For this, every headless logger registers in the folder `laufend` of the data folder; so the loggers shown are those running with the same data folder (same user or same portable folder). A logger running as a service under another user does not appear here; if a service restarts the logger automatically, stop the service itself (e.g. `sudo systemctl stop <service>`).
 - The installed version contains the shortcut *PLC Datenlogger (Headless, nur Aufzeichnung)* in the start menu.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/headless_beenden.png" class="align-center" style="width:95.0%" alt="images/en/headless_beenden.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/headless_beenden.png" style="width:95.0%" alt="images/en/headless_beenden.png" />
 <figcaption>Running headless loggers in the configuration program.</figcaption>
 </figure>
 

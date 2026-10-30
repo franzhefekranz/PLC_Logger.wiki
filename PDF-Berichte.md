@@ -1,7 +1,7 @@
 # PDF-Berichte
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pdf_bericht.png" class="align-center" style="width:70.0%" alt="images/pdf_bericht.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/pdf_bericht.png" style="width:70.0%" alt="images/pdf_bericht.png" />
 <figcaption>Erste Seite eines PDF-Berichts.</figcaption>
 </figure>
 
@@ -12,8 +12,8 @@ Ein Bericht fasst einen Zeitraum auf wenigen Seiten zusammen:
 - **Verlauf** jedes Diagramms der Konfiguration mit seinen Y-Achsen; BOOL-Variablen als Spuren unter dem Diagramm (Höhe = Anteil der Zeit mit Wert 1). Spitzen bleiben erhalten (Minimum und Maximum je Zeitabschnitt).
 - **Ereignisse und Notizen** des Zeitraums aus dem Ereignisprotokoll.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_berichte.png" class="align-center" style="width:90.0%" alt="images/config_berichte.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_berichte.png" style="width:90.0%" alt="images/config_berichte.png" />
 <figcaption>Reiter Berichte (PDF) im Konfigurationsprogramm.</figcaption>
 </figure>
 

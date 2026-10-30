@@ -6,21 +6,21 @@ Ein **Trigger** überwacht eine Bedingung über die Variablen, z. B. `{Temperatu
 
 Konfigurationsprogramm, Reiter **Trigger & Ereignisse** → **Trigger bearbeiten …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_editor.png" class="align-center" style="width:90.0%" alt="images/trigger_editor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_editor.png" style="width:90.0%" alt="images/trigger_editor.png" />
 <figcaption>Der Trigger-Editor: eine Zeile je Trigger, fehlerhafte Zeilen sind rot markiert.</figcaption>
 </figure>
 
-| Spalte      | Bedeutung                                                                                                                                                                                                                                                                                                                                                                                      |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Aktiv       | Nur aktive Trigger werden ausgewertet. Ausgeschaltete Trigger dürfen auch fehlerhaft sein (z. B. nach dem Umbenennen einer Variable).                                                                                                                                                                                                                                                          |
-| Name        | Name des Triggers (eindeutig, ohne `;`); steht im Ereignisprotokoll.                                                                                                                                                                                                                                                                                                                           |
-| Bedingung   | Ausdruck wie bei den [berechneten Variablen](Konfigurationsprogramm#berechnete-variablen-formeln). Ergebnis ungleich 0 = erfüllt. Beispiele: `{Temperatur} > 80`, `{Druck} < 2 and {Pumpe} == 1`, `abs(ddt({Füllstand})) > 5`, `{Störung} == 1`. Variablen ohne Wert (keine Verbindung) gelten als *nicht erfüllt*. **Bedingung bearbeiten …** (oder Doppelklick) öffnet den Formeleditor mit Variablenliste und Testwerten. |
-| Meldetext   | Text des Eintrags. `{Name}` wird durch den Wert der Variable zum Zeitpunkt des Ereignisses ersetzt, z. B. `Temperatur zu hoch: {Temperatur} °C`. Leer = die Bedingung selbst.                                                                                                                                                                                                                  |
-| Priorität   | *Info*, *Warnung* oder *Alarm* (Farbe im Viewer, Filter).                                                                                                                                                                                                                                                                                                                                      |
-| Verzögerung | So viele Sekunden muss die Bedingung **ununterbrochen** erfüllt sein, bevor das Ereignis kommt (unterdrückt kurze Spitzen). 0 = sofort.                                                                                                                                                                                                                                                        |
-| Gehen       | Auch das Ende des Ereignisses (Bedingung wieder falsch) eintragen.                                                                                                                                                                                                                                                                                                                             |
-| Quittieren  | Das Ereignis muss quittiert werden und zählt bis dahin in der Statusleiste. Ohne Haken wird es nur protokolliert.                                                                                                                                                                                                                                                                              |
+| Spalte | Bedeutung |
+|----|----|
+| Aktiv | Nur aktive Trigger werden ausgewertet. Ausgeschaltete Trigger dürfen auch fehlerhaft sein (z. B. nach dem Umbenennen einer Variable). |
+| Name | Name des Triggers (eindeutig, ohne `;`); steht im Ereignisprotokoll. |
+| Bedingung | Ausdruck wie bei den [berechneten Variablen](Konfigurationsprogramm#berechnete-variablen-formeln). Ergebnis ungleich 0 = erfüllt. Beispiele: `{Temperatur} > 80`, `{Druck} < 2 and {Pumpe} == 1`, `abs(ddt({Füllstand})) > 5`, `{Störung} == 1`. Variablen ohne Wert (keine Verbindung) gelten als *nicht erfüllt*. **Bedingung bearbeiten …** (oder Doppelklick) öffnet den Formeleditor mit Variablenliste und Testwerten. |
+| Meldetext | Text des Eintrags. `{Name}` wird durch den Wert der Variable zum Zeitpunkt des Ereignisses ersetzt, z. B. `Temperatur zu hoch: {Temperatur} °C`. Leer = die Bedingung selbst. |
+| Priorität | *Info*, *Warnung* oder *Alarm* (Farbe im Viewer, Filter). |
+| Verzögerung | So viele Sekunden muss die Bedingung **ununterbrochen** erfüllt sein, bevor das Ereignis kommt (unterdrückt kurze Spitzen). 0 = sofort. |
+| Gehen | Auch das Ende des Ereignisses (Bedingung wieder falsch) eintragen. |
+| Quittieren | Das Ereignis muss quittiert werden und zählt bis dahin in der Statusleiste. Ohne Haken wird es nur protokolliert. |
 
 Ein Trigger löst **einmal je Flanke** aus: Erst wenn die Bedingung wieder falsch und dann erneut wahr wird, entsteht ein neues Ereignis. Die Trigger werden mit jedem Messzyklus geprüft – also auch im Headless-Betrieb – und gelten ab dem nächsten Start der Aufzeichnung. Im Demo-Modus ohne eigene Trigger gibt es zwei Beispiel-Trigger (*Übertemperatur*, *Druck niedrig*).
 
@@ -39,8 +39,8 @@ ID;Zeit;Art;Trigger;Priorität;Text;Benutzer
 
 ## Anzeige in der Statusleiste
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_statusleiste.png" class="align-center" alt="images/ereignis_statusleiste.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_statusleiste.png" alt="images/ereignis_statusleiste.png" />
 <figcaption>Rot hinterlegt: drei Ereignisse sind noch nicht quittiert.</figcaption>
 </figure>
 
@@ -48,8 +48,8 @@ Rechts in der Statusleiste zeigt der Knopf **🔔** die Zahl der offenen (nicht 
 
 ## Ereignis-Viewer und Quittieren
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_viewer.png" class="align-center" style="width:90.0%" alt="images/ereignis_viewer.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_viewer.png" style="width:90.0%" alt="images/ereignis_viewer.png" />
 <figcaption>Der Ereignis-Viewer: offene Ereignisse farbig nach Priorität, erledigte grau.</figcaption>
 </figure>
 
@@ -60,8 +60,8 @@ Rechts in der Statusleiste zeigt der Knopf **🔔** die Zahl der offenen (nicht 
 - **Im Diagramm zeigen** (Knopf oder Rechtsklick auf eine Zeile, nur im Logger): Der Logger wechselt in den Offline-Modus und zeigt den Zeitraum um das Ereignis, **Lineal 1** auf dem Beginn (Kommt), **Lineal 2** auf dem Ende (Geht). Liegen die Werte nicht mehr im Speicher, lädt er sie aus der Datenbank der Konfiguration (falls eine eingestellt ist; 10 Minuten vor und nach dem Ereignis), sonst die passende CSV-Datei aus dem CSV-Ordner bzw. dem Archiv.
 - **Ordner öffnen** zeigt die Ereignisdatei im Explorer.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_diagramm.png" class="align-center" style="width:95.0%" alt="images/ereignis_diagramm.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/ereignis_diagramm.png" style="width:95.0%" alt="images/ereignis_diagramm.png" />
 <figcaption>Nach „Im Diagramm zeigen“: Zeitraum um das Ereignis, Lineal 1 auf Kommt, Lineal 2 auf Geht.</figcaption>
 </figure>
 
@@ -79,8 +79,8 @@ Die installierte Version hat dafür im Startmenü die Verknüpfung *PLC Ereignis
 
 Kommt ein Ereignis, kann der Logger es sofort weitermelden – per **E-Mail**, in einen **Microsoft-Teams**- oder **Slack**-Kanal, an einen beliebigen **Webhook** (JSON), als **Push-Nachricht aufs Handy** mit der App *ntfy* oder über **Telegram**. Einstellen im Konfigurationsprogramm, Reiter *Trigger & Ereignisse*, **Benachrichtigungen …**; daneben steht, ob und wohin gemeldet wird.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/benachrichtigungen.png" class="align-center" style="width:60.0%" alt="images/benachrichtigungen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/benachrichtigungen.png" style="width:60.0%" alt="images/benachrichtigungen.png" />
 <figcaption>Benachrichtigungen: oben wann gemeldet wird, darunter je Kanal ein Reiter.</figcaption>
 </figure>
 
@@ -103,17 +103,8 @@ Die Nachricht enthält Priorität, Trigger, Meldungstext, Zeit, Projekt und Rech
 
 **Testnachricht senden** schickt über alle eingeschalteten Kanäle eine Probe und zeigt je Kanal ✓ oder den Fehler. Gesendet wird im Hintergrund, die Aufzeichnung wartet nicht darauf; Fehler (Server nicht erreichbar, Anmeldung falsch) stehen in der Statuszeile bzw. der Logdatei. Benachrichtigungen funktionieren auch im Headless-Betrieb – der Rechner braucht dafür Zugang zum Mailserver bzw. zum Internet.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Passwörter und Token stehen im Klartext in der Konfigurationsdatei. Die Datei deshalb nur Berechtigten zugänglich machen und für E-Mail ein eigenes Konto verwenden.
-
-</div>
+> [!NOTE]
+> Passwörter und Token stehen im Klartext in der Konfigurationsdatei. Die Datei deshalb nur Berechtigten zugänglich machen und für E-Mail ein eigenes Konto verwenden.
 
 ## Notizen (eigene Einträge)
 
@@ -122,8 +113,8 @@ Neben den Triggern lassen sich **Notizen von Hand** ins Ereignisprotokoll schrei
 - Im Logger: **Datei → Notiz ins Ereignisprotokoll …** (Strg+M). Im Offline-Modus ist die Zeit von **Lineal 1** vorgegeben – so lässt sich eine Stelle im Verlauf nachträglich kommentieren.
 - Im Ereignis-Viewer: **Notiz hinzufügen …**.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/notiz.png" class="align-center" alt="images/notiz.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/notiz.png" alt="images/notiz.png" />
 <figcaption>Zeit, Text und Verfasser einer Notiz.</figcaption>
 </figure>
 

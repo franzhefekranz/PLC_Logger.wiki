@@ -2,30 +2,30 @@
 
 ## Bedienelemente
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_hauptfenster.png" class="align-center" style="width:90.0%" alt="images/logger_hauptfenster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_hauptfenster.png" style="width:90.0%" alt="images/logger_hauptfenster.png" />
 <figcaption>Das Hauptfenster des Loggers mit Werkzeugleiste, Diagrammen, Wertetabelle und Statusleiste.</figcaption>
 </figure>
 
 Werkzeugleiste (oben):
 
-| Element                   | Funktion                                                                                                                                                              |
-|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **▶ Start / ■ Stop**      | Startet bzw. beendet Aufzeichnung und CSV-Logging.                                                                                                                    |
-| **Online / Offline**      | Schaltet zwischen fortlaufender Anzeige und Rückblick um.                                                                                                             |
-| **CSV laden**             | Öffnet eine gespeicherte CSV-Datei zur Ansicht (Offline-Modus).                                                                                                       |
-| **Konfiguration**         | Startet das Konfigurationsprogramm.                                                                                                                                   |
-| **Werteanzeige**          | Blendet die Wertetabelle (rechts) ein oder aus.                                                                                                                       |
-| **Balken**                | Blendet die schmalen Balken neben den Diagrammen ein oder aus.                                                                                                        |
-| **Y-Auto**                | Aktiv: alle Y-Achsen werden automatisch skaliert und überschreiben feste Bereiche. Inaktiv: Es gelten die Einstellungen der Konfiguration.                            |
-| **Bool im Diagramm**      | Zeichnet BOOL-Variablen zusätzlich als gefüllte Treppenlinie im Diagramm (abhängig von der Y-Achse). Standard: aus, BOOLs erscheinen nur als Streifen in der Legende. |
-| **Lineale zurücksetzen**  | Setzt die beiden Lineale (Offline) auf ein Drittel und zwei Drittel des sichtbaren Zeitbereichs.                                                                      |
-| **Demo**                  | Simulierte Werte statt SPS (siehe [Demo-Modus](Demo-Modus)).                                                                                                         |
-| **Zoom-Rechteck**         | Aktiv: Mit der linken Maustaste einen Bereich aufziehen; Zeit und Werte dieses Diagramms werden darauf vergrößert (siehe [Zoomen und Zeitachsen](#zoomen)).           |
-| **Zeitachsen angleichen** | Alle Diagramme zeigen wieder den Zeitausschnitt des zuletzt bedienten Diagramms.                                                                                      |
-| **Zoom zurücksetzen**     | Y-Achsen wieder wie konfiguriert skalieren und die Zeitachsen angleichen.                                                                                             |
-| **Screenshot**            | Öffnet eine Liste der Diagramme; das gewählte Diagramm wird als PNG oder SVG gespeichert (siehe [Screenshots von Diagrammen](#screenshots-von-diagrammen)).                          |
-| **Fenster \[s\]**         | Breite des sichtbaren Zeitfensters in Sekunden (1 bis 604800).                                                                                                        |
+| Element | Funktion |
+|----|----|
+| **▶ Start / ■ Stop** | Startet bzw. beendet Aufzeichnung und CSV-Logging. |
+| **Online / Offline** | Schaltet zwischen fortlaufender Anzeige und Rückblick um. |
+| **CSV laden** | Öffnet eine gespeicherte CSV-Datei zur Ansicht (Offline-Modus). |
+| **Konfiguration** | Startet das Konfigurationsprogramm. |
+| **Werteanzeige** | Blendet die Wertetabelle (rechts) ein oder aus. |
+| **Balken** | Blendet die schmalen Balken neben den Diagrammen ein oder aus. |
+| **Y-Auto** | Aktiv: alle Y-Achsen werden automatisch skaliert und überschreiben feste Bereiche. Inaktiv: Es gelten die Einstellungen der Konfiguration. |
+| **Bool im Diagramm** | Zeichnet BOOL-Variablen zusätzlich als gefüllte Treppenlinie im Diagramm (abhängig von der Y-Achse). Standard: aus, BOOLs erscheinen nur als Streifen in der Legende. |
+| **Lineale zurücksetzen** | Setzt die beiden Lineale (Offline) auf ein Drittel und zwei Drittel des sichtbaren Zeitbereichs. |
+| **Demo** | Simulierte Werte statt SPS (siehe [Demo-Modus](Demo-Modus)). |
+| **Zoom-Rechteck** | Aktiv: Mit der linken Maustaste einen Bereich aufziehen; Zeit und Werte dieses Diagramms werden darauf vergrößert (siehe [Zoomen und Zeitachsen](#zoomen)). |
+| **Zeitachsen angleichen** | Alle Diagramme zeigen wieder den Zeitausschnitt des zuletzt bedienten Diagramms. |
+| **Zoom zurücksetzen** | Y-Achsen wieder wie konfiguriert skalieren und die Zeitachsen angleichen. |
+| **Screenshot** | Öffnet eine Liste der Diagramme; das gewählte Diagramm wird als PNG oder SVG gespeichert (siehe [Screenshots von Diagrammen](#screenshots-von-diagrammen)). |
+| **Fenster \[s\]** | Breite des sichtbaren Zeitfensters in Sekunden (1 bis 604800). |
 
 Am unteren Fensterrand befindet sich die **Zeit-Scrollleiste** (nur im Offline-Modus aktiv). Die Statuszeile zeigt Verbindungsmeldungen und den Pfad der gespeicherten CSV-Datei.
 
@@ -45,8 +45,8 @@ Menü **Datei** des Loggers: **Config laden …** (`Strg+O`, Dateidialog für ei
 
 ## Status-LEDs der Verbindungen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/status_leds.png" class="align-center" style="width:70.0%" alt="images/status_leds.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/status_leds.png" style="width:70.0%" alt="images/status_leds.png" />
 <figcaption>Status-LEDs in der Statusleiste: grün, gelb, rot, grau.</figcaption>
 </figure>
 
@@ -63,8 +63,8 @@ Der Tooltip der LED zeigt die Statusmeldung (bei Fehlern den Fehlertext) und die
 
 ## Online-Modus
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_online.png" class="align-center" style="width:90.0%" alt="images/logger_online.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_online.png" style="width:90.0%" alt="images/logger_online.png" />
 <figcaption>Online-Modus: fortlaufende Anzeige der letzten Sekunden.</figcaption>
 </figure>
 
@@ -88,8 +88,8 @@ Im Online-Modus läuft die Zeitachse mit den neuesten Daten mit. Es werden immer
 
 ## Offline-Modus
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_offline.png" class="align-center" style="width:90.0%" alt="images/logger_offline.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_offline.png" style="width:90.0%" alt="images/logger_offline.png" />
 <figcaption>Offline-Modus: Rückblick mit Scrollleiste.</figcaption>
 </figure>
 
@@ -99,24 +99,15 @@ Im Offline-Modus wird die Anzeige eingefroren, und Sie können in der Zeit zurü
 - **Maus:** Im Diagramm mit gedrückter Maustaste ziehen, um die Zeitachse zu verschieben, und mit dem Mausrad zoomen – jeweils nur in diesem Diagramm (siehe [Zoomen und Zeitachsen](#zoomen)). Scrollleiste und *Fenster \[s\]* folgen automatisch.
 - **Fenster \[s\]:** Breite des sichtbaren Zeitbereichs.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Beim Wechsel in den Offline-Modus wird eine Momentaufnahme aller bis dahin gemessenen Daten erstellt. Läuft die Aufzeichnung weiter, erscheinen neuere Daten erst, wenn Sie erneut von *Online* auf *Offline* umschalten.
-
-</div>
+> [!NOTE]
+> Beim Wechsel in den Offline-Modus wird eine Momentaufnahme aller bis dahin gemessenen Daten erstellt. Läuft die Aufzeichnung weiter, erscheinen neuere Daten erst, wenn Sie erneut von *Online* auf *Offline* umschalten.
 
 Der Speicher im Programm ist auf etwa 300 000 Messpunkte begrenzt; ältere Punkte werden dann aus der Anzeige entfernt. Die CSV-Datei enthält immer alle Daten.
 
 ## Lineale (Offline)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_lineale.png" class="align-center" style="width:90.0%" alt="images/logger_lineale.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/logger_lineale.png" style="width:90.0%" alt="images/logger_lineale.png" />
 <figcaption>Zwei Lineale mit Zeit- und Differenzanzeige.</figcaption>
 </figure>
 
@@ -134,8 +125,8 @@ Die Wertetabelle zeigt dann:
 
 ## Trigger-Marken an der Zeitachse
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_marken.png" class="align-center" style="width:90.0%" alt="images/trigger_marken.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/trigger_marken.png" style="width:90.0%" alt="images/trigger_marken.png" />
 <figcaption>Trigger-Marken: Alarm (rot), Warnung (orange), Aufnahme per Trigger (grün), Notiz (grau).</figcaption>
 </figure>
 
@@ -143,8 +134,8 @@ Ereignisse aus dem Ereignisprotokoll erscheinen in allen Diagrammen als **senkre
 
 ## Seiten, Diagramme und Anordnung
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/anordnung_raster.png" class="align-center" style="width:90.0%" alt="images/anordnung_raster.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/anordnung_raster.png" style="width:90.0%" alt="images/anordnung_raster.png" />
 <figcaption>Diagramme einer Seite als Raster (Grid) angeordnet.</figcaption>
 </figure>
 
@@ -157,11 +148,11 @@ Die Diagramme liegen auf **Seiten**. Eine Seite ist ein Dock-Fenster bzw. ein Ta
 
 **Anordnung der Seiten** (Menü **Ansicht › Anordnung**):
 
-| Modus         | Wirkung                                                                                |
-|---------------|----------------------------------------------------------------------------------------|
-| Untereinander | Seiten liegen übereinander; die Diagramme einer Seite stehen untereinander.            |
+| Modus | Wirkung |
+|----|----|
+| Untereinander | Seiten liegen übereinander; die Diagramme einer Seite stehen untereinander. |
 | Nebeneinander | Seiten liegen nebeneinander; die Diagramme einer Seite stehen ebenfalls nebeneinander. |
-| Tabs          | Jede Seite ist ein Tab; die Diagramme einer Seite stehen untereinander.                |
+| Tabs | Jede Seite ist ein Tab; die Diagramme einer Seite stehen untereinander. |
 
 **Anordnung der Diagramme auf einer Seite** (Menü **Ansicht › Diagramme auf der Seite**): *Automatisch* richtet sich nach der Anordnung der Seiten; *Untereinander* und *Nebeneinander* erzwingen eine Spalte bzw. eine Zeile; **Raster (Grid)** legt die Diagramme in Zeilen und Spalten. Die Spaltenzahl stellt **Ansicht › Raster-Spalten** ein (*Automatisch* wählt etwa die Wurzel der Diagrammzahl, bei sechs Diagrammen also drei Spalten). Ein letztes einzelnes Diagramm füllt die Restzeile. Die Voreinstellung steht in der Konfiguration (Reiter *Anzeige*).
 
@@ -176,8 +167,8 @@ Alle Diagramme teilen sich dieselbe Zeitachse.
 
 ## Legende mit Livewerten
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/legende.png" class="align-center" style="width:90.0%" alt="images/legende.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/legende.png" style="width:90.0%" alt="images/legende.png" />
 <figcaption>Legende mit Livewerten; eine Kurve ist hervorgehoben, eine ausgeblendet.</figcaption>
 </figure>
 
@@ -189,8 +180,8 @@ Die Legende in jedem Diagramm zeigt hinter dem Namen jeder Variable den **aktuel
 
 ## Screenshots von Diagrammen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/screenshot_menue.png" class="align-center" style="width:70.0%" alt="images/screenshot_menue.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/screenshot_menue.png" style="width:70.0%" alt="images/screenshot_menue.png" />
 <figcaption>Menü „Screenshot“ mit Auswahl des Diagramms und heller Hintergrund.</figcaption>
 </figure>
 
@@ -205,8 +196,8 @@ Für Berichte und Ausdrucke lässt sich im Menü **Screenshot** die Option **Hel
 
 ## Wertetabelle (Werteanzeige)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/wertetabelle.png" class="align-center" style="width:90.0%" alt="images/wertetabelle.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/wertetabelle.png" style="width:90.0%" alt="images/wertetabelle.png" />
 <figcaption>Wertetabelle mit Aktualwerten (online) bzw. Linealwerten (offline).</figcaption>
 </figure>
 
@@ -229,8 +220,8 @@ Neben jedem Diagramm zeigt je Variable ein schmaler Balken den aktuellen Wert (B
 
 ## BOOL-Variablen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/bool_signale.png" class="align-center" style="width:90.0%" alt="images/bool_signale.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/bool_signale.png" style="width:90.0%" alt="images/bool_signale.png" />
 <figcaption>BOOL-Signale: Linie bei 0, nach oben gehender Streifen bei 1, neben den Legendenzeilen.</figcaption>
 </figure>
 

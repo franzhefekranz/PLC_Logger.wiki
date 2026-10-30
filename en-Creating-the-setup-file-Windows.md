@@ -2,12 +2,12 @@
 
 Three standalone programs (`PLCLogger.exe`, `PLCKonfiguration.exe` and `PLCIOCheck.exe`) and a setup file can be created from the Python files. The following files are used:
 
-| File                 | Task                                                                                                                                    |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| `build.bat`          | Builds both programs with **PyInstaller** into *one* common folder (`dist\PLCDatenlogger`) and then the installer with **Inno Setup**.  |
-| `installer.iss`      | Inno Setup script (program folder, start menu, optional desktop icons, uninstallation, manual).                                         |
+| File | Task |
+|----|----|
+| `build.bat` | Builds both programs with **PyInstaller** into *one* common folder (`dist\PLCDatenlogger`) and then the installer with **Inno Setup**. |
+| `installer.iss` | Inno Setup script (program folder, start menu, optional desktop icons, uninstallation, manual). |
 | `tools/make_icon.py` | Creates missing icon files (`app.ico` from the standard icon, `app.png` for the AppImage from `app.ico`); existing ones stay unchanged. |
-| `requirements.txt`   | Required Python packages (incl. PyInstaller and docutils for the build).                                                                |
+| `requirements.txt` | Required Python packages (incl. PyInstaller and docutils for the build). |
 
 **Requirements:** Python 3.9 or newer (64 bit), internet access on the first run (pip) and, for the installer, **Inno Setup 7 or 6** (`https://jrsoftware.org/isinfo.php`).
 
@@ -51,17 +51,8 @@ Result: `dist\PLCDatenlogger_portable_<version>.zip` (`build.bat` without parame
 
 The package contains the file `portable.txt`. It switches on portable operation: configuration, CSV files, archive and log file are then stored **in the unpacked folder** instead of under `%APPDATA%`. The folder must therefore be writable (so do not unpack it under `C:\Program Files`). To remove the program, simply delete the folder. For an update, unpack the new program files over the old folder; configuration and recordings are kept.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-On the first start of a downloaded `.exe` Windows SmartScreen may warn (*More info › Run anyway*), because the programs are not signed. Via *Properties › Unblock* of the ZIP file this can be lifted for all files before unpacking.
-
-</div>
+> [!NOTE]
+> On the first start of a downloaded `.exe` Windows SmartScreen may warn (*More info › Run anyway*), because the programs are not signed. Via *Properties › Unblock* of the ZIP file this can be lifted for all files before unpacking.
 
 ## Building on GitHub (without a Windows PC of your own)
 

@@ -7,17 +7,8 @@
 5.  **Save** (or **Save as…** with a file name of your own) and close the configuration program.
 6.  Start `plc_logger.py` and press **▶ Start**.
 
-<div class="tip">
-
-<div class="title">
-
-Tip
-
-</div>
-
-An existing configuration of the S7, TIA or CLX data logger is simply opened with **File › Open…** (see [Importing configurations of the single programs](en-Importing-configurations-of-the-single-programs)). Without a PLC you can try the program in **Demo** mode (see [Demo mode](en-Demo-mode)).
-
-</div>
+> [!TIP]
+> An existing configuration of the S7, TIA or CLX data logger is simply opened with **File › Open…** (see [Importing configurations of the single programs](en-Importing-configurations-of-the-single-programs)). Without a PLC you can try the program in **Demo** mode (see [Demo mode](en-Demo-mode)).
 
 ---
 

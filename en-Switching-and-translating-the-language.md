@@ -4,8 +4,8 @@ The user interface is written in German and can be translated into other languag
 
 ## Switching
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/sprache_menue.png" class="align-center" style="width:50.0%" alt="images/en/sprache_menue.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/sprache_menue.png" style="width:50.0%" alt="images/en/sprache_menue.png" />
 <figcaption>Menu Language.</figcaption>
 </figure>
 

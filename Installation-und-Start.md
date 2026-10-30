@@ -36,20 +36,20 @@ python src/plc_logger.py [datei.json]     # Logger (Oberfläche oder Headless)
 
 Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (Standard: `plc_config.json`). Der Name der Datei ist beliebig. Weitere Parameter des Loggers:
 
-| Parameter                               | Wirkung                                                                                             |
-|-----------------------------------------|-----------------------------------------------------------------------------------------------------|
+| Parameter | Wirkung |
+|----|----|
 | `datei.json` oder `--config datei.json` | Konfigurationsdatei, die verwendet wird (und beim nächsten Start ohne Angabe wieder geöffnet wird). |
-| `--headless`                            | Ohne Oberfläche starten, nur aufzeichnen (überstimmt die Konfiguration).                            |
-| `--gui`                                 | Oberfläche öffnen, auch wenn die Konfiguration *Headless* verlangt.                                 |
-| `--demo`                                | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](Demo-Modus)).                            |
-| `--iocheck`                             | Nur den [IO-Check](IO-Check-Inbetriebnahme) öffnen (Inbetriebnahme: Signalliste prüfen).                          |
+| `--headless` | Ohne Oberfläche starten, nur aufzeichnen (überstimmt die Konfiguration). |
+| `--gui` | Oberfläche öffnen, auch wenn die Konfiguration *Headless* verlangt. |
+| `--demo` | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](Demo-Modus)). |
+| `--iocheck` | Nur den [IO-Check](IO-Check-Inbetriebnahme) öffnen (Inbetriebnahme: Signalliste prüfen). |
 
 Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger bzw. den IO-Check starten (**Datei › Logger mit dieser Konfiguration starten**, **Datei › IO-Check mit dieser Konfiguration starten**). Der IO-Check hat außerdem ein eigenes Startprogramm: `python src/plc_iocheck_start.py` (installiert: `PLCIOCheck.exe`).
 
 Jedes Programm hat ein eigenes Icon: das „Ti“ des Logos mit einem farbigen Abzeichen. So lassen sich Logger, Konfiguration, IO-Check, Ereignisprotokoll und Headless-Betrieb in Taskleiste, Startmenü und Dock auseinanderhalten. Ein in der Konfiguration eingetragenes eigenes Icon (Reiter *Anzeige*) gilt für Logger und Ereignisprotokoll.
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/programm_icons.png" class="align-center" style="width:90.0%" alt="images/programm_icons.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/programm_icons.png" style="width:90.0%" alt="images/programm_icons.png" />
 <figcaption>Icons der Programme (groß und in den Größen der Taskleiste).</figcaption>
 </figure>
 
@@ -78,8 +78,8 @@ Die Firewall des PCs muss die Verbindungen auf den genannten Ports zulassen.
 
 Beim Start von Logger und Konfigurationsprogramm erscheint das **Startbild**:
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/startbild.png" class="align-center" style="width:80.0%" alt="images/startbild.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/startbild.png" style="width:80.0%" alt="images/startbild.png" />
 <figcaption>Startbild des Konfigurationsprogramms: Konfiguration wählen oder neu anlegen.</figcaption>
 </figure>
 

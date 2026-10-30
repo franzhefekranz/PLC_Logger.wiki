@@ -1,7 +1,7 @@
 # Konfigurationsprogramm (`plc_config.py`)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_gesamt.png" class="align-center" style="width:90.0%" alt="images/config_gesamt.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_gesamt.png" style="width:90.0%" alt="images/config_gesamt.png" />
 <figcaption>Das Konfigurationsprogramm: Reiter oben, Zuordnungsbaum links, Variablentabelle rechts.</figcaption>
 </figure>
 
@@ -11,8 +11,8 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 
 **Reiter „Projekt & Steuerungen“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_projekt_steuerungen.png" class="align-center" style="width:80.0%" alt="images/config_projekt_steuerungen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_projekt_steuerungen.png" style="width:80.0%" alt="images/config_projekt_steuerungen.png" />
 <figcaption>Reiter „Projekt &amp; Steuerungen“.</figcaption>
 </figure>
 
@@ -22,17 +22,17 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 <col style="width: 70%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Feld</th>
 <th>Bedeutung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Projektname</td>
 <td>Frei wählbarer Name des Projekts. Er erscheint in den Fenstertiteln, im Webserver und im Log.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><p>Steuerungen (Tabelle)</p></td>
 <td><p>Eine Zeile je Steuerung mit den Spalten:</p>
 <ul>
@@ -49,8 +49,8 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 </tbody>
 </table>
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzwerksuche.png" class="align-center" style="width:95.0%" alt="images/netzwerksuche.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzwerksuche.png" style="width:95.0%" alt="images/netzwerksuche.png" />
 <figcaption>Netzwerk durchsuchen: gefundene Steuerungen mit Kennung und Treibervorschlag; die schon konfigurierte Adresse ist nicht vorgewählt.</figcaption>
 </figure>
 
@@ -65,47 +65,47 @@ Jede Steuerung wird im Logger von einem **eigenen Thread** gelesen. Das Interval
 
 **Reiter „Aufzeichnung“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung.png" class="align-center" style="width:80.0%" alt="images/config_aufzeichnung.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_aufzeichnung.png" style="width:80.0%" alt="images/config_aufzeichnung.png" />
 <figcaption>Reiter „Aufzeichnung“.</figcaption>
 </figure>
 
-| Feld                            | Bedeutung                                                                                                                                                                                                                                                                                                                                          |
-|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CSV-Datei schreiben             | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)).                                                                                                                                                                                                 |
-| CSV-Ordner                      | Zielordner für die Protokolldateien. Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                                                                                                                                                                       |
-| CSV-Name                        | Name der Aufzeichnung. Er ist Präfix der Dateinamen und Name des Archiv-Unterordners (Standard: `log`). Die Zeichen `\ / : * ? " < > |` sind nicht erlaubt.                                                                                                                                                                                        |
-| Max. Datensätze je Datei        | Obergrenze für die Anzahl der Datensätze (Zeilen) je CSV-Datei. `0` = unbegrenzt. Ist die Zahl erreicht, wird die Datei gepackt und archiviert (siehe [Dateigröße begrenzen und archivieren](CSV-Dateien#dateigröße-begrenzen-und-archivieren)).                                                                                                                                        |
-| Archiv-Ordner                   | Basisordner des Archivs (Standard: `archiv`). Ein relativer Pfad bezieht sich auf den Programmordner.                                                                                                                                                                                                                                              |
-| Beim Beenden archivieren        | Ist das Häkchen gesetzt (Standard), wird beim Beenden des Loggers auch die aktuelle, noch nicht volle CSV-Datei gepackt und archiviert.                                                                                                                                                                                                            |
-| Löschen nach, Höchstens belegen | Aufräumen alter Aufzeichnungen dieses Loggers (CSV-Dateien und Archiv-ZIPs): Dateien, deren letzte Änderung mehr als *n Tage* zurückliegt, werden gelöscht; belegen alle zusammen mehr als *n MB*, werden die ältesten gelöscht, bis die Grenze eingehalten ist. *nie*/*unbegrenzt* (0) = aus. Siehe [Alte Aufzeichnungen aufräumen](CSV-Dateien#alte-aufzeichnungen-aufräumen). |
-| Aufzeichnung                    | *Dauernd* (Standard) oder *Per Trigger mit Vor- und Nachlauf*: dann wird nur gespeichert, wenn die Startbedingung erfüllt ist (siehe [Aufzeichnung per Trigger (Vor- und Nachlauf)](Aufzeichnung-per-Trigger-Vor--und-Nachlauf)).                                                                                                                                       |
-| Startbedingung                  | Bedingung wie bei Triggern, z. B. `{Druck} > 5 or {Störung} == 1`; **…** öffnet den Formeleditor.                                                                                                                                                                                                                                                  |
-| Vorlauf, Nachlauf, max.         | Sekunden vor dem Trigger (Ringspeicher), nach dem Ende der Bedingung, und die Höchstdauer einer Aufnahme (*unbegrenzt* = 0).                                                                                                                                                                                                                       |
+| Feld | Bedeutung |
+|----|----|
+| CSV-Datei schreiben | Schaltet die CSV-Datei ein oder aus (z. B. aus, wenn nur in eine Datenbank aufgezeichnet werden soll; siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)). |
+| CSV-Ordner | Zielordner für die Protokolldateien. Ein relativer Pfad bezieht sich auf den Programmordner. |
+| CSV-Name | Name der Aufzeichnung. Er ist Präfix der Dateinamen und Name des Archiv-Unterordners (Standard: `log`). Die Zeichen `\ / : * ? " < > |` sind nicht erlaubt. |
+| Max. Datensätze je Datei | Obergrenze für die Anzahl der Datensätze (Zeilen) je CSV-Datei. `0` = unbegrenzt. Ist die Zahl erreicht, wird die Datei gepackt und archiviert (siehe [Dateigröße begrenzen und archivieren](CSV-Dateien#dateigröße-begrenzen-und-archivieren)). |
+| Archiv-Ordner | Basisordner des Archivs (Standard: `archiv`). Ein relativer Pfad bezieht sich auf den Programmordner. |
+| Beim Beenden archivieren | Ist das Häkchen gesetzt (Standard), wird beim Beenden des Loggers auch die aktuelle, noch nicht volle CSV-Datei gepackt und archiviert. |
+| Löschen nach, Höchstens belegen | Aufräumen alter Aufzeichnungen dieses Loggers (CSV-Dateien und Archiv-ZIPs): Dateien, deren letzte Änderung mehr als *n Tage* zurückliegt, werden gelöscht; belegen alle zusammen mehr als *n MB*, werden die ältesten gelöscht, bis die Grenze eingehalten ist. *nie*/\*unbegrenzt\* (0) = aus. Siehe [Alte Aufzeichnungen aufräumen](CSV-Dateien#alte-aufzeichnungen-aufräumen). |
+| Aufzeichnung | *Dauernd* (Standard) oder *Per Trigger mit Vor- und Nachlauf*: dann wird nur gespeichert, wenn die Startbedingung erfüllt ist (siehe [Aufzeichnung per Trigger (Vor- und Nachlauf)](Aufzeichnung-per-Trigger-Vor--und-Nachlauf)). |
+| Startbedingung | Bedingung wie bei Triggern, z. B. `{Druck} > 5 or {Störung} == 1`; **…** öffnet den Formeleditor. |
+| Vorlauf, Nachlauf, max. | Sekunden vor dem Trigger (Ringspeicher), nach dem Ende der Bedingung, und die Höchstdauer einer Aufnahme (*unbegrenzt* = 0). |
 
 **Reiter „Anzeige“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_anzeige.png" class="align-center" style="width:80.0%" alt="images/config_anzeige.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_anzeige.png" style="width:80.0%" alt="images/config_anzeige.png" />
 <figcaption>Reiter „Anzeige“.</figcaption>
 </figure>
 
-| Feld                            | Bedeutung                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Anzeigefenster (online)         | Breite des sichtbaren Zeitfensters im Online-Modus in Sekunden.                                                                                                                                                                                                                                                                                                                                                             |
-| Standard-Anordnung der Seiten   | Anordnung beim Start: *Untereinander*, *Nebeneinander* oder *Tabs*.                                                                                                                                                                                                                                                                                                                                                         |
-| Diagramme auf einer Seite       | *Automatisch* (wie die Standard-Anordnung), *Untereinander*, *Nebeneinander* oder *Raster (Grid)*.                                                                                                                                                                                                                                                                                                                          |
-| Raster-Spalten                  | Spaltenzahl bei *Raster*; *automatisch* wählt sie aus der Diagrammzahl.                                                                                                                                                                                                                                                                                                                                                     |
-| Balken für Aktualwerte anzeigen | Schaltet die schmalen Balken neben den Diagrammen standardmäßig ein.                                                                                                                                                                                                                                                                                                                                                        |
-| Balkenbreite                    | Breite eines Balkens in Pixeln (4 … 40, Vorgabe 14).                                                                                                                                                                                                                                                                                                                                                                        |
-| Logo                            | Bilddatei, z. B. das Firmenlogo. Sie erscheint im Logger rechts oben in der Menüleiste (28 Pixel hoch), auf den Webseiten (Diagramme, Prozessbild, Anmeldung) und im Kopf der PDF-Berichte und IO-Check-Protokolle. PNG und JPG gehen überall, SVG nur im Logger und auf den Webseiten. Ein relativer Pfad bezieht sich auf den Programmordner. **Leer = mitgeliefertes Herstellerlogo** (`logo.png`), **„-“ = kein Logo.** |
-| Kundenlogo                      | Zweites Logo (z. B. des Kunden bzw. der Anlage), erscheint an denselben Stellen links neben dem Logo bzw. im PDF links oben. Leer = kein Kundenlogo.                                                                                                                                                                                                                                                                        |
-| Programm-Icon                   | Icon für Fenster und Taskleiste des Loggers und des Ereignisprotokolls (PNG, ICO oder SVG). Ohne Angabe gilt das Icon des Programms (Ordner `icons`, sonst `app.ico`). Das Konfigurationsprogramm und der IO-Check behalten ihr eigenes Icon.                                                                                                                                                                               |
+| Feld | Bedeutung |
+|----|----|
+| Anzeigefenster (online) | Breite des sichtbaren Zeitfensters im Online-Modus in Sekunden. |
+| Standard-Anordnung der Seiten | Anordnung beim Start: *Untereinander*, *Nebeneinander* oder *Tabs*. |
+| Diagramme auf einer Seite | *Automatisch* (wie die Standard-Anordnung), *Untereinander*, *Nebeneinander* oder *Raster (Grid)*. |
+| Raster-Spalten | Spaltenzahl bei *Raster*; *automatisch* wählt sie aus der Diagrammzahl. |
+| Balken für Aktualwerte anzeigen | Schaltet die schmalen Balken neben den Diagrammen standardmäßig ein. |
+| Balkenbreite | Breite eines Balkens in Pixeln (4 … 40, Vorgabe 14). |
+| Logo | Bilddatei, z. B. das Firmenlogo. Sie erscheint im Logger rechts oben in der Menüleiste (28 Pixel hoch), auf den Webseiten (Diagramme, Prozessbild, Anmeldung) und im Kopf der PDF-Berichte und IO-Check-Protokolle. PNG und JPG gehen überall, SVG nur im Logger und auf den Webseiten. Ein relativer Pfad bezieht sich auf den Programmordner. **Leer = mitgeliefertes Herstellerlogo** (`logo.png`), **„-“ = kein Logo.** |
+| Kundenlogo | Zweites Logo (z. B. des Kunden bzw. der Anlage), erscheint an denselben Stellen links neben dem Logo bzw. im PDF links oben. Leer = kein Kundenlogo. |
+| Programm-Icon | Icon für Fenster und Taskleiste des Loggers und des Ereignisprotokolls (PNG, ICO oder SVG). Ohne Angabe gilt das Icon des Programms (Ordner `icons`, sonst `app.ico`). Das Konfigurationsprogramm und der IO-Check behalten ihr eigenes Icon. |
 
 **Reiter „Datenbank“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_datenbank.png" class="align-center" style="width:80.0%" alt="images/config_datenbank.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_datenbank.png" style="width:80.0%" alt="images/config_datenbank.png" />
 <figcaption>Reiter „Datenbank“.</figcaption>
 </figure>
 
@@ -113,8 +113,8 @@ Auswahl und Zugangsdaten einer Datenbank, in die zusätzlich oder statt der CSV-
 
 **Reiter „Trigger & Ereignisse“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_trigger_ereignis.png" class="align-center" style="width:80.0%" alt="images/config_trigger_ereignis.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_trigger_ereignis.png" style="width:80.0%" alt="images/config_trigger_ereignis.png" />
 <figcaption>Reiter „Trigger &amp; Ereignisse“.</figcaption>
 </figure>
 
@@ -122,34 +122,34 @@ Zeigt die Zahl der angelegten Trigger. **Trigger bearbeiten …** öffnet den Tr
 
 **Reiter „Berichte (PDF)“**
 
-| Feld                              | Bedeutung                                                                                                                    |
-|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| Feld | Bedeutung |
+|----|----|
 | PDF-Bericht automatisch erstellen | Am Ende jedes Zeitraums schreibt der Logger einen Bericht (auch im Headless-Betrieb); beim Stoppen entsteht ein Teilbericht. |
-| Zeitraum                          | *Schicht*, *Tag*, *Woche* (ab Montag) oder *Monat*.                                                                          |
-| Schichtbeginne                    | Uhrzeiten, durch Komma getrennt, z. B. `06:00,14:00,22:00`.                                                                  |
-| Tagesbeginn                       | Uhrzeit, zu der Tag, Woche und Monat beginnen (z. B. `06:00` für einen Produktionstag).                                      |
-| Ordner                            | Zielordner (Standard `berichte` im Datenordner).                                                                             |
+| Zeitraum | *Schicht*, *Tag*, *Woche* (ab Montag) oder *Monat*. |
+| Schichtbeginne | Uhrzeiten, durch Komma getrennt, z. B. `06:00,14:00,22:00`. |
+| Tagesbeginn | Uhrzeit, zu der Tag, Woche und Monat beginnen (z. B. `06:00` für einen Produktionstag). |
+| Ordner | Zielordner (Standard `berichte` im Datenordner). |
 
 Einzelheiten im Kapitel [PDF-Berichte](PDF-Berichte).
 
 **Reiter „Webserver & Headless“**
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_web_headless.png" class="align-center" style="width:80.0%" alt="images/config_web_headless.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_web_headless.png" style="width:80.0%" alt="images/config_web_headless.png" />
 <figcaption>Reiter „Webserver &amp; Headless“.</figcaption>
 </figure>
 
-| Feld                         | Bedeutung                                                                                                                                                             |
-|------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Webserver starten            | Startet mit dem Logger einen Webserver (siehe [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser)).                                                                        |
-| Adresse (Host) / Port        | `0.0.0.0` macht den Server im ganzen Netzwerk erreichbar, `127.0.0.1` nur auf dem eigenen Rechner. Standard-Port: 8080.                                               |
-| Zugriffscode                 | Optional. Ist ein Code gesetzt, muss er beim Aufruf mit `?token=CODE` angegeben werden.                                                                               |
-| Aktualisierung im Browser    | Wie oft die Browserseite neue Daten abholt (200 bis 60000 ms).                                                                                                        |
-| Headless-Modus               | Der Logger startet ohne Oberfläche und zeichnet nur auf (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).                                                     |
-| Headless-Logger              | **Laufende Logger …** zeigt die laufenden Headless-Logger an und beendet sie auf Wunsch sauber; daneben steht, wie viele laufen.                                      |
-| HTTPS (verschlüsselt)        | Verschlüsselte Verbindung. Ohne eigenes Zertifikat erzeugt das Programm einmalig ein selbstsigniertes (Ordner `web_tls`).                                             |
-| Zertifikat / Schlüssel (PEM) | Optional eigenes Zertifikat und Schlüssel (z. B. von der Firmen-CA).                                                                                                  |
-| Anmeldung                    | **Benutzer …** legt Benutzer mit Passwort an (gespeichert wird nur ein Hash). Ohne Benutzer ist keine Anmeldung nötig. Siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung). |
+| Feld | Bedeutung |
+|----|----|
+| Webserver starten | Startet mit dem Logger einen Webserver (siehe [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser)). |
+| Adresse (Host) / Port | `0.0.0.0` macht den Server im ganzen Netzwerk erreichbar, `127.0.0.1` nur auf dem eigenen Rechner. Standard-Port: 8080. |
+| Zugriffscode | Optional. Ist ein Code gesetzt, muss er beim Aufruf mit `?token=CODE` angegeben werden. |
+| Aktualisierung im Browser | Wie oft die Browserseite neue Daten abholt (200 bis 60000 ms). |
+| Headless-Modus | Der Logger startet ohne Oberfläche und zeichnet nur auf (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)). |
+| Headless-Logger | **Laufende Logger …** zeigt die laufenden Headless-Logger an und beendet sie auf Wunsch sauber; daneben steht, wie viele laufen. |
+| HTTPS (verschlüsselt) | Verschlüsselte Verbindung. Ohne eigenes Zertifikat erzeugt das Programm einmalig ein selbstsigniertes (Ordner `web_tls`). |
+| Zertifikat / Schlüssel (PEM) | Optional eigenes Zertifikat und Schlüssel (z. B. von der Firmen-CA). |
+| Anmeldung | **Benutzer …** legt Benutzer mit Passwort an (gespeichert wird nur ein Hash). Ohne Benutzer ist keine Anmeldung nötig. Siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung). |
 
 ## Aufbau: Diagramme, Y-Achsen und Variablen
 
@@ -170,55 +170,55 @@ Diagramm
 
 Der Baum auf der linken Seite zeigt diese Struktur. Darunter befinden sich die Schaltflächen:
 
-| Schaltfläche   | Wirkung                                                                                                                                                                                                                                                          |
-|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **+ Diagramm** | Legt ein neues Diagramm mit einer Y-Achse an.                                                                                                                                                                                                                    |
-| **+ Y-Achse**  | Fügt dem ausgewählten Diagramm (bzw. dem Diagramm der Auswahl) eine weitere Y-Achse hinzu.                                                                                                                                                                       |
-| **Entfernen**  | Entfernt das ausgewählte Diagramm, die ausgewählte Y-Achse oder die ausgewählte Variable. Betroffene Variablen wandern dabei auf die erste Achse bzw. das erste Diagramm. Das letzte Diagramm und die letzte Achse eines Diagramms können nicht entfernt werden. |
+| Schaltfläche | Wirkung |
+|----|----|
+| **+ Diagramm** | Legt ein neues Diagramm mit einer Y-Achse an. |
+| **+ Y-Achse** | Fügt dem ausgewählten Diagramm (bzw. dem Diagramm der Auswahl) eine weitere Y-Achse hinzu. |
+| **Entfernen** | Entfernt das ausgewählte Diagramm, die ausgewählte Y-Achse oder die ausgewählte Variable. Betroffene Variablen wandern dabei auf die erste Achse bzw. das erste Diagramm. Das letzte Diagramm und die letzte Achse eines Diagramms können nicht entfernt werden. |
 
 ## Eigenschaften von Diagramm und Y-Achse
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_eigenschaften.png" class="align-center" style="width:90.0%" alt="images/config_eigenschaften.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_eigenschaften.png" style="width:90.0%" alt="images/config_eigenschaften.png" />
 <figcaption>Eigenschaften des gewählten Diagramms bzw. der gewählten Y-Achse.</figcaption>
 </figure>
 
 Wählen Sie im Baum ein Diagramm oder eine Y-Achse aus. Im Bereich *Eigenschaften* darunter können Sie ändern:
 
-| Feld            | Bedeutung                                                                                                                                                                                                                    |
-|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name            | Bezeichnung des Diagramms bzw. der Y-Achse (wird als Titel bzw. Achsenbeschriftung angezeigt).                                                                                                                               |
-| Seite (Tab)     | *Nur bei Diagrammen.* Diagramme mit gleichem Seitennamen werden gemeinsam auf einer Seite (Tab bzw. Dock) angezeigt, z. B. `Prozess` oder `Alarme`. Leer = Standardseite (siehe [Seiten, Diagramme und Anordnung](Logger#seiten-diagramme-und-anordnung)). |
-| Regler          | *Nur bei Diagrammen.* Haken **PID-Regler-Optimierung** und **Einstellen …**: Soll-, Ist- und Stellwert für die Berechnung der Reglerparameter im Logger festlegen (siehe [PID-Regler-Optimierung](PID-Regler-Optimierung)).        |
-| Auto-Skalierung | *Nur bei Y-Achsen.* Aktiv: Die Achse passt sich automatisch an die sichtbaren Daten an. Inaktiv: Es gelten die festen Grenzen *Y min* und *Y max*.                                                                           |
-| Y min / Y max   | Feste Achsengrenzen. *Y max* muss größer als *Y min* sein.                                                                                                                                                                   |
+| Feld | Bedeutung |
+|----|----|
+| Name | Bezeichnung des Diagramms bzw. der Y-Achse (wird als Titel bzw. Achsenbeschriftung angezeigt). |
+| Seite (Tab) | *Nur bei Diagrammen.* Diagramme mit gleichem Seitennamen werden gemeinsam auf einer Seite (Tab bzw. Dock) angezeigt, z. B. `Prozess` oder `Alarme`. Leer = Standardseite (siehe [Seiten, Diagramme und Anordnung](Logger#seiten-diagramme-und-anordnung)). |
+| Regler | *Nur bei Diagrammen.* Haken **PID-Regler-Optimierung** und **Einstellen …**: Soll-, Ist- und Stellwert für die Berechnung der Reglerparameter im Logger festlegen (siehe [PID-Regler-Optimierung](PID-Regler-Optimierung)). |
+| Auto-Skalierung | *Nur bei Y-Achsen.* Aktiv: Die Achse passt sich automatisch an die sichtbaren Daten an. Inaktiv: Es gelten die festen Grenzen *Y min* und *Y max*. |
+| Y min / Y max | Feste Achsengrenzen. *Y max* muss größer als *Y min* sein. |
 
 ## Variablen anlegen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen.png" class="align-center" style="width:90.0%" alt="images/config_variablen.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen.png" style="width:90.0%" alt="images/config_variablen.png" />
 <figcaption>Die Variablentabelle mit Steuerung, Adresse, Typ, Farbe und Formel.</figcaption>
 </figure>
 
 Jede Zeile der Variablentabelle beschreibt einen Wert einer Steuerung:
 
-| Spalte             | Bedeutung                                                                                                                                                                                                                                                                                                    |
-|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Name               | Eindeutiger Name (wird auch als CSV-Spaltenüberschrift verwendet). Das Zeichen `;` ist nicht erlaubt.                                                                                                                                                                                                        |
-| Steuerung          | Steuerung, aus der die Variable gelesen wird (Auswahl aus der Tabelle der Steuerungen). Sie bestimmt den Treiber und damit Schreibweise der Adresse und mögliche Typen.                                                                                                                                      |
-| Diagramm › Y-Achse | Zuordnung der Variablen (Auswahlliste oder Drag & Drop, siehe unten).                                                                                                                                                                                                                                        |
-| Adresse            | Adresse in der Schreibweise des Treibers, z. B. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) oder `40001` (`modbus`). Der Tooltip der Zelle zeigt Beispiele für den Treiber der gewählten Steuerung. Einzelheiten im Kapitel [Steuerungen und Treiber](Steuerungen-und-Treiber). |
-| Typ                | Datentyp, Auswahl aus den Typen, die der Treiber lesen kann (z. B. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). Wird die Steuerung einer Variable geändert und kennt der neue Treiber den Typ nicht, bleibt er sichtbar stehen und wird beim Speichern als Fehler gemeldet.                                    |
-| Farbe              | Linienfarbe; Klick öffnet die Farbauswahl.                                                                                                                                                                                                                                                                   |
-| Werteanzeige       | Aktiv: Die Variable erscheint in der Werte-/Lineal-Tabelle des Loggers.                                                                                                                                                                                                                                      |
-| Balken             | Aktiv: Für die Variable wird ein schmaler Balken neben dem Diagramm angezeigt.                                                                                                                                                                                                                               |
-| Testwert           | Ergebnis von **Verbindung testen**.                                                                                                                                                                                                                                                                          |
-| Formel             | Nur bei berechneten Variablen: die Formel (Doppelklick öffnet den Editor).                                                                                                                                                                                                                                   |
+| Spalte | Bedeutung |
+|----|----|
+| Name | Eindeutiger Name (wird auch als CSV-Spaltenüberschrift verwendet). Das Zeichen `;` ist nicht erlaubt. |
+| Steuerung | Steuerung, aus der die Variable gelesen wird (Auswahl aus der Tabelle der Steuerungen). Sie bestimmt den Treiber und damit Schreibweise der Adresse und mögliche Typen. |
+| Diagramm › Y-Achse | Zuordnung der Variablen (Auswahlliste oder Drag & Drop, siehe unten). |
+| Adresse | Adresse in der Schreibweise des Treibers, z. B. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) oder `40001` (`modbus`). Der Tooltip der Zelle zeigt Beispiele für den Treiber der gewählten Steuerung. Einzelheiten im Kapitel [Steuerungen und Treiber](Steuerungen-und-Treiber). |
+| Typ | Datentyp, Auswahl aus den Typen, die der Treiber lesen kann (z. B. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). Wird die Steuerung einer Variable geändert und kennt der neue Treiber den Typ nicht, bleibt er sichtbar stehen und wird beim Speichern als Fehler gemeldet. |
+| Farbe | Linienfarbe; Klick öffnet die Farbauswahl. |
+| Werteanzeige | Aktiv: Die Variable erscheint in der Werte-/Lineal-Tabelle des Loggers. |
+| Balken | Aktiv: Für die Variable wird ein schmaler Balken neben dem Diagramm angezeigt. |
+| Testwert | Ergebnis von **Verbindung testen**. |
+| Formel | Nur bei berechneten Variablen: die Formel (Doppelklick öffnet den Editor). |
 
 ## Variablen suchen und filtern
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen_filter.png" class="align-center" style="width:90.0%" alt="images/config_variablen_filter.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/config_variablen_filter.png" style="width:90.0%" alt="images/config_variablen_filter.png" />
 <figcaption>Suchfeld und Filter über der Variablentabelle.</figcaption>
 </figure>
 
@@ -242,8 +242,8 @@ Die Auswahlliste *Diagramm › Y-Achse* in der Tabelle und der Baum sind immer s
 
 ## Berechnete Variablen (Formeln)
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/formeleditor.png" class="align-center" style="width:90.0%" alt="images/formeleditor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/formeleditor.png" style="width:90.0%" alt="images/formeleditor.png" />
 <figcaption>Der Editor für berechnete Variablen.</figcaption>
 </figure>
 
@@ -259,14 +259,14 @@ Die neue Variable wird dem ausgewählten Diagramm bzw. der ausgewählten Y-Achse
 
 Erlaubt sind:
 
-| Element           | Beispiel / Bedeutung                                                                                                                         |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| Rechenoperatoren  | `+  -  *  /  //  %  **`                                                                                                                      |
-| Vergleiche, Logik | `<  >  <=  >=  ==  !=`, `and`, `or`, `not`                                                                                                   |
-| Bedingung         | `100 if {Druck} > 5 else 0`                                                                                                                  |
-| Konstanten        | `pi`, `e`, `tau`                                                                                                                             |
-| Mathematik        | `abs, min, max, sqrt, sin, cos, tan, asin, acos, atan, atan2, exp, ln, log10, log, floor, ceil, round, hypot, radians, degrees, sign, clamp` |
-| Zeitfunktionen    | `ddt(x)` Ableitung pro Sekunde, `integ(x)` Integral (x · s), `avg(x, n)` gleitender Mittelwert über *n* Messwerte                            |
+| Element | Beispiel / Bedeutung |
+|----|----|
+| Rechenoperatoren | `+  -  *  /  //  %  **` |
+| Vergleiche, Logik | `<  >  <=  >=  ==  !=`, `and`, `or`, `not` |
+| Bedingung | `100 if {Druck} > 5 else 0` |
+| Konstanten | `pi`, `e`, `tau` |
+| Mathematik | `abs, min, max, sqrt, sin, cos, tan, asin, acos, atan, atan2, exp, ln, log10, log, floor, ceil, round, hypot, radians, degrees, sign, clamp` |
+| Zeitfunktionen | `ddt(x)` Ableitung pro Sekunde, `integ(x)` Integral (x · s), `avg(x, n)` gleitender Mittelwert über *n* Messwerte |
 
 Beispiele:
 
@@ -289,40 +289,40 @@ Hinweise:
 
 ## Blocklesemodus
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/blockeditor.png" class="align-center" style="width:90.0%" alt="images/blockeditor.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/blockeditor.png" style="width:90.0%" alt="images/blockeditor.png" />
 <figcaption>Der Blockeditor mit Blocktabelle und Elementbaum (Namen und Ziel je Element).</figcaption>
 </figure>
 
 Viele gleichartige Werte, die in der Steuerung hintereinander liegen, liest der **Blocklesemodus** mit möglichst **einer Anfrage**; die Werte werden danach einzeln zugewiesen. Was ein Block ist, hängt vom Treiber ab:
 
-| Treiber                                         | Block                                                                                                                                                                                                                                                                  |
-|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `s7`                                            | **Startadresse** (z. B. `DB10.DBD0`, `MW100`) + Anzahl; die Elemente folgen lückenlos (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bei `BOOL` bitweise). Gelesen mit einer Anfrage.                                                                                       |
-| `tia`                                           | **Array ohne Index** (z. B. `Mess_DB.Werte`) + **erster Index** (wie in TIA, z. B. 1 bei `Array[1..100]`) + Anzahl.                                                                                                                                                    |
-| `clx`                                           | **Array-Tag ohne Index** (z. B. `Messwerte`, `Program:Main.Temp`) + **erster Index** + Anzahl. BOOL-Arrays sind bitweise gepackt und nicht als Block lesbar.                                                                                                           |
-| `modbus`                                        | **Startadresse** (z. B. `40001` oder `HR0`) + Anzahl; die Elemente folgen lückenlos (bei `REAL` je 2 Register: `40001`, `40003` …). Der Treiber fasst ohnehin benachbarte Adressen zusammen; ein Block ist hier vor allem eine bequeme Art, viele Variablen anzulegen. |
-| `modbus_rtu`                                    | wie `modbus`.                                                                                                                                                                                                                                                          |
-| `opcua`, `ads`                                  | **Array-Knoten bzw. Array-Name** (ohne Index) + **erster Index** + Anzahl; gelesen in einer Anfrage.                                                                                                                                                                   |
-| `slmp`, `kvhostlink`, `toyopuc`, `fins`, `logo` | **Startgerät bzw. Startadresse** (z. B. `D100`, `DM100`, `D0100`, `VW100`) + Anzahl; Elemente lückenlos (bei `REAL` je 2 Wörter), bei `BOOL` fortlaufende Bits.                                                                                                        |
-| `pccc`                                          | **Erstes Element** einer N-, F-, L- oder B-Datei (z. B. `N7:0`) + Anzahl.                                                                                                                                                                                              |
-| `s5as511`                                       | **Startadresse** (z. B. `DB10.DW0`, `MB0`, `E0.0`) + Anzahl; Elemente lückenlos.                                                                                                                                                                                       |
+| Treiber | Block |
+|----|----|
+| `s7` | **Startadresse** (z. B. `DB10.DBD0`, `MW100`) + Anzahl; die Elemente folgen lückenlos (`DB10.DBD0`, `DB10.DBD4`, `DB10.DBD8` …; bei `BOOL` bitweise). Gelesen mit einer Anfrage. |
+| `tia` | **Array ohne Index** (z. B. `Mess_DB.Werte`) + **erster Index** (wie in TIA, z. B. 1 bei `Array[1..100]`) + Anzahl. |
+| `clx` | **Array-Tag ohne Index** (z. B. `Messwerte`, `Program:Main.Temp`) + **erster Index** + Anzahl. BOOL-Arrays sind bitweise gepackt und nicht als Block lesbar. |
+| `modbus` | **Startadresse** (z. B. `40001` oder `HR0`) + Anzahl; die Elemente folgen lückenlos (bei `REAL` je 2 Register: `40001`, `40003` …). Der Treiber fasst ohnehin benachbarte Adressen zusammen; ein Block ist hier vor allem eine bequeme Art, viele Variablen anzulegen. |
+| `modbus_rtu` | wie `modbus`. |
+| `opcua`, `ads` | **Array-Knoten bzw. Array-Name** (ohne Index) + **erster Index** + Anzahl; gelesen in einer Anfrage. |
+| `slmp`, `kvhostlink`, `toyopuc`, `fins`, `logo` | **Startgerät bzw. Startadresse** (z. B. `D100`, `DM100`, `D0100`, `VW100`) + Anzahl; Elemente lückenlos (bei `REAL` je 2 Wörter), bei `BOOL` fortlaufende Bits. |
+| `pccc` | **Erstes Element** einer N-, F-, L- oder B-Datei (z. B. `N7:0`) + Anzahl. |
+| `s5as511` | **Startadresse** (z. B. `DB10.DW0`, `MB0`, `E0.0`) + Anzahl; Elemente lückenlos. |
 
 Mit **Blöcke (Blocklesemodus)…** öffnet sich der Editor. Jede Zeile ist ein Block mit folgenden Angaben:
 
-| Feld                  | Bedeutung                                                                                                                                  |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| Name                  | Name des Blocks. Jedes Element wird zur Variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Nicht erlaubt: `; { } [ ]`.                         |
-| Steuerung             | Steuerung, aus der der Block gelesen wird (bestimmt den Treiber).                                                                          |
-| Startadresse / Array  | Siehe Tabelle oben; der Tooltip zeigt die Schreibweise des Treibers.                                                                       |
-| Erster Index          | Nur bei Treibern mit Arrays (`tia`, `clx`, `opcua`, `ads`); sonst gesperrt.                                                                |
-| Format                | Datentyp der Elemente (Auswahl des Treibers).                                                                                              |
-| Anzahl                | Anzahl der Werte (1 bis 1000).                                                                                                             |
-| Ringpuffer            | Anzahl Datensätze eines Ringpuffers (siehe [Ringpuffer](#ringpuffer-zyklussynchrone-aufzeichnung)); *aus* = normaler Block. Nur bei den Treibern `s7`, `tia` und `clx`. |
-| Diagramm › Y-Achse    | Zuordnung aller Elemente des Blocks (einzelne Elemente lassen sich im Baum abweichend zuordnen, siehe unten).                              |
-| Farbe                 | Das erste Element erhält diese Farbe, die weiteren unterscheiden sich im Farbton.                                                          |
-| Werteanzeige / Balken | Gilt für alle Elemente des Blocks (Balken sind standardmäßig aus).                                                                         |
-| Bereich               | Berechnete Anzeige, z. B. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` oder `Messwerte[0] … Messwerte[19]`.                                         |
+| Feld | Bedeutung |
+|----|----|
+| Name | Name des Blocks. Jedes Element wird zur Variable `Name[0]`, `Name[1]`, …, `Name[n-1]`. Nicht erlaubt: `; { } [ ]`. |
+| Steuerung | Steuerung, aus der der Block gelesen wird (bestimmt den Treiber). |
+| Startadresse / Array | Siehe Tabelle oben; der Tooltip zeigt die Schreibweise des Treibers. |
+| Erster Index | Nur bei Treibern mit Arrays (`tia`, `clx`, `opcua`, `ads`); sonst gesperrt. |
+| Format | Datentyp der Elemente (Auswahl des Treibers). |
+| Anzahl | Anzahl der Werte (1 bis 1000). |
+| Ringpuffer | Anzahl Datensätze eines Ringpuffers (siehe [Ringpuffer](#ringpuffer-zyklussynchrone-aufzeichnung)); *aus* = normaler Block. Nur bei den Treibern `s7`, `tia` und `clx`. |
+| Diagramm › Y-Achse | Zuordnung aller Elemente des Blocks (einzelne Elemente lassen sich im Baum abweichend zuordnen, siehe unten). |
+| Farbe | Das erste Element erhält diese Farbe, die weiteren unterscheiden sich im Farbton. |
+| Werteanzeige / Balken | Gilt für alle Elemente des Blocks (Balken sind standardmäßig aus). |
+| Bereich | Berechnete Anzeige, z. B. `DB10.DBD0 … DB10.DBD76 (80 Bytes)` oder `Messwerte[0] … Messwerte[19]`. |
 
 Beispiel (`clx`): Array-Tag `Messwerte` (`REAL[100]`), erster Index 10, Anzahl 20 liest `Messwerte[10]` bis `Messwerte[29]` mit einer Anfrage und erzeugt die Variablen `Block[0]` bis `Block[19]`. Beispiel (`s7`): Startadresse `DB5.DBD0`, Format `REAL`, Anzahl 20 liest die Bytes 0 bis 79 des DB 5.
 
@@ -347,24 +347,24 @@ Möglich mit den Treibern `s7` (S7-300/400, S7-1200/1500 mit PUT/GET), `tia` (S7
 
 **1. Baustein in die Steuerung laden.** Der Knopf **SPS-Vorlagen …** im Blockeditor öffnet den Ordner `vorlagen` mit fertigen Bausteinen:
 
-| Datei                            | Steuerung                                                                                                                                                                                                                                                      | Treiber         |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
-| `Ringpuffer_S7-300_400.scl`      | S7-300/400 (SCL-Quelle für STEP 7 V5.x)                                                                                                                                                                                                                        | `s7`            |
-| `Ringpuffer_S7-300_400_FB.scl`   | S7-300/400 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`, weil die Eingänge die Bytes 0 bis 79 belegen.                                                              | `s7`            |
-| `Ringpuffer_S7-1200_1500.scl`    | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*)                                                                                                                                                                                                    | `tia` oder `s7` |
+| Datei | Steuerung | Treiber |
+|----|----|----|
+| `Ringpuffer_S7-300_400.scl` | S7-300/400 (SCL-Quelle für STEP 7 V5.x) | `s7` |
+| `Ringpuffer_S7-300_400_FB.scl` | S7-300/400 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB (mehrere Instanzen = mehrere Ringpuffer). Startadresse `DBX80.0`, weil die Eingänge die Bytes 0 bis 79 belegen. | `s7` |
+| `Ringpuffer_S7-1200_1500.scl` | S7-1200/1500 (SCL-Quelle für TIA Portal: *Externe Quellen*) | `tia` oder `s7` |
 | `Ringpuffer_S7-1200_1500_FB.scl` | S7-1200/1500 als Funktionsbaustein mit 20 Eingängen: der Puffer liegt im Instanz-DB `Cycl_Rec_DB` (mehrere Instanzen = mehrere Ringpuffer). `tia`: Startadresse `Cycl_Rec_DB` (FB darf optimiert sein); absolut `DBX80.0` (FB nicht optimiert, wie geliefert). | `tia` oder `s7` |
-| `Ringpuffer_ControlLogix.st`     | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben)                                                                                                                                                                                            | `clx`           |
+| `Ringpuffer_ControlLogix.st` | ControlLogix/CompactLogix (Structured Text, Datentypen beschrieben) | `clx` |
 
 Die Vorlagen schreiben 10 Werte vom Typ REAL in einen Puffer mit 100 Datensätzen; beide Zahlen lassen sich anpassen (Hinweise am Anfang jeder Datei). Aufgerufen wird der Baustein dort, wo die Werte gleichmäßig anfallen: im Weckalarm (S7-300/400: OB35, S7-1200/1500: *Cyclic interrupt* OB30, Logix: periodische Task) mit z. B. 10 ms oder 50 ms.
 
 **2. Ringpuffer im Blockeditor anlegen.** Ein Block wird zum Ringpuffer, sobald in der Spalte **Ringpuffer** die Anzahl der Datensätze steht (*aus* = normaler Block):
 
-| Feld         | Ringpuffer                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Feld | Ringpuffer |
+|----|----|
 | Startadresse | `s7`: Adresse des Zählers am Anfang des Puffers in einem **nicht optimierten** Datenbaustein, z. B. `DB100.DBX0.0`. `tia`: **Name des Puffers** – des DB bzw. der Struktur mit `Zaehler` und `Daten`, z. B. `PLC_Ringpuffer`, `Cycl_Rec_DB` oder `Anlage_DB.Puffer`; der Baustein darf **optimiert** sein. Alternativ wie bei `s7` die absolute Adresse (nur nicht optimiert, bei großen Puffern schneller). `clx`: Tag des Puffers, z. B. `Puffer` oder `Program:Main.Puffer`. |
-| Format       | Datentyp der Werte: `INT`, `DINT`, `REAL` (`s7`/`tia` zusätzlich `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` zusätzlich `UINT`, `UDINT`, `LREAL`). Binärsignale als `INT` 0/1 ablegen.                                                                                                                                                                                                                                                                                     |
-| Anzahl       | Werte je Datensatz (wie in der Steuerung).                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Ringpuffer   | Datensätze im Puffer (wie in der Steuerung).                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Format | Datentyp der Werte: `INT`, `DINT`, `REAL` (`s7`/`tia` zusätzlich `WORD`, `UINT`, `DWORD`, `UDINT`, `LREAL`; `clx` zusätzlich `UINT`, `UDINT`, `LREAL`). Binärsignale als `INT` 0/1 ablegen. |
+| Anzahl | Werte je Datensatz (wie in der Steuerung). |
+| Ringpuffer | Datensätze im Puffer (wie in der Steuerung). |
 
 Die Elemente heißen wie bei Blöcken `Name[0]`, `Name[1]` … und lassen sich im Baum umbenennen und anderen Diagrammen zuordnen. **Markierten Block testen** holt den Puffer einmal ab und zeigt Zählerstand, Anzahl der Datensätze, ihren mittleren Abstand und die jüngsten Werte.
 
@@ -395,21 +395,21 @@ Hinweise:
 
 ## Variablen aus der Steuerung wählen
 
-<figure>
-<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/symbolbaum.png" class="align-center" style="width:90.0%" alt="images/symbolbaum.png" />
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/symbolbaum.png" style="width:90.0%" alt="images/symbolbaum.png" />
 <figcaption>Beispiel: Tag-Liste einer ControlLogix (Treiber <code>clx</code>), bereits angelegte Tags sind angehakt.</figcaption>
 </figure>
 
 Der Knopf über der Variablentabelle heißt je nach Treiber der gewählten Steuerung unterschiedlich und öffnet dessen Auswahldialog (bei mehreren Steuerungen wird zuerst gefragt, welche):
 
-| Treiber        | Knopf                      | Herkunft der Variablen                                                                                                                                |
-|----------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `tia`          | Aus Variablenliste wählen… | Variablenliste direkt aus der CPU (alle Datenbausteine, Merker, Ein- und Ausgänge mit Struktur und Typ, auch optimierte Bausteine).                   |
-| `clx`          | Aus Tag-Liste wählen…      | Tag-Liste direkt aus der Steuerung (pycomm3): Controller- und Programm-Tags, UDTs, Arrays.                                                            |
-| `s7`           | Aus DB-Quelle wählen…      | Exportierte DB-Quellen aus TIA Portal/STEP 7 (die SPS liefert über PUT/GET keine Namen); Abgleich der DB-Größen mit der SPS, Arrays als Block.        |
-| `opcua`        | Aus OPC-UA-Server wählen…  | Adressraum des Servers (Ordner, Variablen mit Datentyp, Arrays als Block).                                                                            |
-| `ads`          | Aus TwinCAT wählen…        | Symboltabelle der TwinCAT-Steuerung (Baum nach Namensteilen, Typ, Kommentar, Arrays als Block).                                                       |
-| übrige Treiber | –                          | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix und S5 liefern keine Namen; Adressen laut Programm bzw. Gerätehandbuch von Hand eintragen. |
+| Treiber | Knopf | Herkunft der Variablen |
+|----|----|----|
+| `tia` | Aus Variablenliste wählen… | Variablenliste direkt aus der CPU (alle Datenbausteine, Merker, Ein- und Ausgänge mit Struktur und Typ, auch optimierte Bausteine). |
+| `clx` | Aus Tag-Liste wählen… | Tag-Liste direkt aus der Steuerung (pycomm3): Controller- und Programm-Tags, UDTs, Arrays. |
+| `s7` | Aus DB-Quelle wählen… | Exportierte DB-Quellen aus TIA Portal/STEP 7 (die SPS liefert über PUT/GET keine Namen); Abgleich der DB-Größen mit der SPS, Arrays als Block. |
+| `opcua` | Aus OPC-UA-Server wählen… | Adressraum des Servers (Ordner, Variablen mit Datentyp, Arrays als Block). |
+| `ads` | Aus TwinCAT wählen… | Symboltabelle der TwinCAT-Steuerung (Baum nach Namensteilen, Typ, Kommentar, Arrays als Block). |
+| übrige Treiber | – | Modbus, MELSEC, Omron, KEYENCE, TOYOPUC, LOGO!, MicroLogix und S5 liefern keine Namen; Adressen laut Programm bzw. Gerätehandbuch von Hand eintragen. |
 
 Allgemeines Vorgehen:
 
@@ -442,23 +442,14 @@ Das Menü **Datei** des Konfigurationsprogramms enthält:
 
 Der Titel des Fensters zeigt Projektname und Dateiname. Die zuletzt benutzte Datei wird gemerkt (Datei `plc_last.txt`); Logger und Konfigurationsprogramm öffnen sie beim nächsten Start ohne Parameter wieder.
 
-<div class="note">
-
-<div class="title">
-
-Note
-
-</div>
-
-Der Logger liest die Konfiguration bei jedem **Start**. Änderungen wirken daher erst nach erneutem Drücken von **▶ Start**.
-
-</div>
+> [!NOTE]
+> Der Logger liest die Konfiguration bei jedem **Start**. Änderungen wirken daher erst nach erneutem Drücken von **▶ Start**.
 
 ## Variablen importieren und exportieren
 
 Der Knopf **Import/Export** unter der Variablentabelle tauscht die Variablenliste mit einer **Excel-** (`.xlsx`) oder **CSV-Datei** aus – praktisch, um lange Listen in Excel zu bearbeiten oder aus einer Adressliste der Steuerung zu übernehmen. Eingelesen werden zusätzlich **ODS-Dateien** (LibreOffice/OpenOffice Calc, `.ods`).
 
-- **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](#blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` und `Formel`.
+- **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](##REF##blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` und `Formel`.
 - **Variablen importieren (CSV/Excel/ODS) …** liest eine solche Datei. Die erste Zeile enthält die Spaltennamen; Pflicht ist nur `Name`, Reihenfolge und Groß-/Kleinschreibung sind egal. CSV-Dateien dürfen Semikolon, Komma oder Tabulator als Trennzeichen haben.
 
 Beim Import gilt:
@@ -627,15 +618,15 @@ Die Konfiguration wird als **JSON-Datei** gespeichert (UTF-8, eingerückt) und k
 
 Aufbau:
 
-| Schlüssel           | Inhalt                                                                                                                                                                                         |
-|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `format`, `version` | Kennung der Datei und Version des Aufbaus (derzeit 1).                                                                                                                                         |
-| `einstellungen`     | Projekt, Aufzeichnung (CSV, Archiv, Datenbank), Anzeige, Webserver, Headless.                                                                                                                  |
-| `steuerungen`       | Liste der Steuerungen (Reihenfolge = Nummer, auf die `steuerung` verweist).                                                                                                                    |
-| `diagramme`         | Liste der Diagramme, je Diagramm die Liste `achsen` (Y-Achsen) und ggf. die PID-Einstellungen (`pid_…`).                                                                                       |
-| `variablen`         | Normale und berechnete Variablen (`formel` nicht leer).                                                                                                                                        |
-| `bloecke`           | Blöcke des Blocklesemodus; `elementnamen` = eigene Namen einzelner Elemente (`{"1": "Druck Vorlauf"}`), `elementziele` = abweichendes Diagramm und Achse einzelner Elemente (`{"3": [2, 1]}`). |
-| `trigger`           | Trigger des Ereignisprotokolls.                                                                                                                                                                |
+| Schlüssel | Inhalt |
+|----|----|
+| `format`, `version` | Kennung der Datei und Version des Aufbaus (derzeit 1). |
+| `einstellungen` | Projekt, Aufzeichnung (CSV, Archiv, Datenbank), Anzeige, Webserver, Headless. |
+| `steuerungen` | Liste der Steuerungen (Reihenfolge = Nummer, auf die `steuerung` verweist). |
+| `diagramme` | Liste der Diagramme, je Diagramm die Liste `achsen` (Y-Achsen) und ggf. die PID-Einstellungen (`pid_…`). |
+| `variablen` | Normale und berechnete Variablen (`formel` nicht leer). |
+| `bloecke` | Blöcke des Blocklesemodus; `elementnamen` = eigene Namen einzelner Elemente (`{"1": "Druck Vorlauf"}`), `elementziele` = abweichendes Diagramm und Achse einzelner Elemente (`{"3": [2, 1]}`). |
+| `trigger` | Trigger des Ereignisprotokolls. |
 
 Zahlen und Wahrheitswerte stehen mit ihrem Typ in der Datei (`200`, `1.5`, `true`/`false`). Fehlende Schlüssel erhalten beim Laden ihren Standardwert, unbekannte werden ignoriert. Ist die Datei kein gültiges JSON (z. B. ein vergessenes Komma), meldet das Programm die Zeile der Fehlerstelle.
 
