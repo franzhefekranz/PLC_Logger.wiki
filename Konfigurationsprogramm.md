@@ -439,6 +439,7 @@ Das Menü **Datei** des Konfigurationsprogramms enthält:
 - **Logger mit dieser Konfiguration starten** (`Strg+R`) – speichert und startet den Logger mit dieser Datei.
 - **IO-Check mit dieser Konfiguration starten** – speichert und startet den [IO-Check](IO-Check-Inbetriebnahme) mit den Steuerungen dieser Datei (eigenes Programm).
 - **Headless-Logger anzeigen/beenden …** – laufende Headless-Logger anzeigen und sauber beenden (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).
+- **Grafana-Dashboard exportieren …** – Dashboard mit der Anordnung des Loggers als JSON-Datei für Grafana (siehe [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung)).
 
 Der Titel des Fensters zeigt Projektname und Dateiname. Die zuletzt benutzte Datei wird gemerkt (Datei `plc_last.txt`); Logger und Konfigurationsprogramm öffnen sie beim nächsten Start ohne Parameter wieder.
 

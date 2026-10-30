@@ -439,6 +439,7 @@ The **File** menu of the configuration program contains:
 - **Start logger with this configuration** (`Ctrl+R`) – saves and starts the logger with this file.
 - **Start IO check with this configuration** – saves and starts the [IO check](en-IO-check-commissioning) with the controllers of this file (separate program).
 - **Show/stop headless loggers …** – show running headless loggers and stop them cleanly (see [Headless operation (recording only)](en-Headless-operation-recording-only)).
+- **Export Grafana dashboard …** – dashboard with the layout of the logger as a JSON file for Grafana (see [Database recording](en-Database-recording)).
 
 The window title shows project name and file name. The last used file is remembered (file `plc_last.txt`); the logger and the configuration program open it again at the next start without parameters.
 
