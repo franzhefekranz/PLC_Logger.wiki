@@ -47,7 +47,7 @@ Which systems are suitable? As with the AppImage, the program needs at least the
 
 Step by step from an empty Raspberry Pi 4 (or 5) to continuous operation: logger without user interface as a service, values in VictoriaMetrics, display in the browser (the logger's web server, Grafana). Everything is on an **SSD on the USB 3 port** – it copes with constant writing much better than an SD card.
 
-**Which system?** Recommended: **Ubuntu Server 24.04 LTS (64 bit)** – the logger has been tried on it, updates are available until 2029. The Pi boots **without desktop**; a desktop (XFCE) only runs when needed via **remote desktop (xrdp)**. On a connected **touchscreen** the **network panel** shows the IP addresses and sets up Ethernet and WLAN (step 5). Alternatives: Raspberry Pi OS Lite (64 bit, already includes NetworkManager) or DietPi (very lean) – the `.deb` fits both, but the logger has not been tried there yet.
+**Which system?** Recommended: **Ubuntu Server 24.04 LTS (64 bit)** – the logger has been tried on it, updates are available until 2029. The Pi boots **without desktop**; a desktop (XFCE) only runs when needed via **remote desktop (xrdp)**. On a connected **touchscreen** the **network panel** shows the IP addresses and sets up Ethernet and WLAN (step 6). Alternatives: Raspberry Pi OS Lite (64 bit, already includes NetworkManager) or DietPi (very lean) – the `.deb` fits both, but the logger has not been tried there yet.
 
 **Hardware:** Raspberry Pi 4 with at least 4 GB (2 GB are enough without remote desktop and Grafana), power supply 5.1 V/3 A, heat sink or fan, SSD in a USB 3 enclosure on a **blue** USB port, optionally a touchscreen (e.g. Waveshare, HDMI with USB touch or DSI).
 
@@ -80,7 +80,7 @@ timedatectl                                  # time zone and "System clock synch
 
 - **Time:** the Pi 4 has no battery-backed clock. Without a time server the time is wrong after a power failure – and with it the time stamps. In a plant network without internet, enter a reachable time server (`/etc/systemd/timesyncd.conf`, line `NTP=192.168.0.1`, then `sudo systemctl restart systemd-timesyncd`) or use an RTC module.
 
-- **Network via NetworkManager:** the network panel (step 5) and `nmcli` set up Ethernet and WLAN. Ubuntu Server uses systemd-networkd at first; switch over (preferably with keyboard and screen on the Pi, the SSH connection may drop):
+- **Network via NetworkManager:** the network panel (step 6) and `nmcli` set up Ethernet and WLAN. Ubuntu Server uses systemd-networkd at first; switch over (preferably with keyboard and screen on the Pi, the SSH connection may drop):
 
   ``` console
   sudo apt install -y network-manager
@@ -144,21 +144,30 @@ sudo systemctl stop plc-datenlogger              # stop (the CSV file is closed 
 
 `Restart=on-failure` only restarts after a crash – if the logger is stopped in the configuration program ([Headless operation](en-Headless-operation-recording-only)) or with `systemctl stop`, it stays off.
 
-**5. VictoriaMetrics and Grafana** (Docker; with `restart: unless-stopped` the programs keep running after every reboot):
+**5. VictoriaMetrics and Grafana** (Docker). VictoriaMetrics runs permanently and starts again after every reboot; **Grafana only when needed** – the logger's web server is there for the live display (`http://logger-kessel:8080`):
 
 ``` console
-sudo apt install -y docker.io docker-compose-v2 git
+sudo apt install -y docker.io docker-compose-v2 git curl
 sudo usermod -aG docker $USER  # then log out and in again (ssh)
 git clone --depth 1 https://github.com/franzhefekranz/PLC_Logger.git ~/plc-docker
 cd ~/plc-docker/docker && cp .env.example .env
 nano .env                     # set GRAFANA_PASSWORD, VM_RETENTION (e.g. 1y)
-docker compose up -d --no-deps victoriametrics grafana
+cp grafana-bei-bedarf.yml docker-compose.override.yml   # do not start Grafana automatically
+docker compose up -d --no-deps victoriametrics
 docker compose ps
 ```
 
-`--no-deps` only starts these two services (without the other databases of the test environment). Grafana: `http://logger-kessel:3000`, the data source *VictoriaMetrics* is already set up; upload the dashboard from **File › Export Grafana dashboard …** via *Dashboards › New › Import*. The logger's web server: `http://logger-kessel:8080`.
+`--no-deps` only starts VictoriaMetrics (without the other databases of the test environment). Start and stop **Grafana**:
 
-**5. Network panel on the touchscreen** (`plc-netzwerk`): full screen, without desktop. It shows host name, time, Ethernet and WLAN with IP addresses, the state of the logger service and the address of the web server with a QR code (to open it on a tablet). The buttons **Ethernet** and **WLAN** set DHCP or a fixed address (IP/prefix, gateway, DNS), search for WLANs and connect with a password – input via the on-screen keyboard. The settings are kept after a reboot.
+``` console
+~/plc-docker/docker/grafana.sh start     # starts, waits until ready, opens the browser on the desktop
+~/plc-docker/docker/grafana.sh stop      # stop (VictoriaMetrics keeps running)
+~/plc-docker/docker/desktop-starter.sh   # once in the remote desktop: launchers "Grafana starten/beenden"
+```
+
+The launchers are then on the desktop and in the application menu of the remote desktop session (step 7); without desktop, `grafana.sh start` via SSH and the browser on the PC are enough. Grafana: `http://logger-kessel:3000`, the data source *VictoriaMetrics* is already set up; upload the dashboard from **File › Export Grafana dashboard …** via *Dashboards › New › Import*. After a reboot of the Pi, Grafana is off.
+
+**6. Network panel on the touchscreen** (`plc-netzwerk`): full screen, without desktop. It shows host name, time, Ethernet and WLAN with IP addresses, the state of the logger service and the address of the web server with a QR code (to open it on a tablet). The buttons **Ethernet** and **WLAN** set DHCP or a fixed address (IP/prefix, gateway, DNS), search for WLANs and connect with a password – input via the on-screen keyboard. The settings are kept after a reboot.
 
 - **Display:** for Waveshare HDMI displays enter the lines for the respective model from the Waveshare wiki in `/boot/firmware/config.txt` (resolution); touch works via USB without driver. DSI displays need the `dtoverlay` according to the wiki.
 
@@ -186,7 +195,7 @@ docker compose ps
 
 - Rotate the picture by 180°: add `Environment=QT_QPA_EGLFS_ROTATION=180`. If the panel does not start (`journalctl -u plc-netzwerk`), try `QT_QPA_PLATFORM=linuxfb` instead of `eglfs`. To try it in the remote desktop: `plc-netzwerk --fenster`.
 
-**6. Remote desktop (xrdp)** – a desktop only when needed, the Pi itself keeps booting without user interface:
+**7. Remote desktop (xrdp)** – a desktop only when needed, the Pi itself keeps booting without user interface:
 
 ``` console
 sudo apt install -y xfce4 xfce4-terminal xrdp dbus-x11
@@ -205,9 +214,9 @@ echo startlxqt > ~/.xsession
 
 On the PC, connect to `logger-kessel` with *Remote Desktop Connection* (Windows: `mstsc`) and log in with the Pi's user. The configuration program, the logger's user interface, the IO check and Grafana in the browser run there; **File › Show/stop headless loggers …** sees the logger service because it runs under the same user.
 
-**7. Operation:**
+**8. Operation:**
 
-- Updates: `sudo apt update && sudo apt full-upgrade`, a new logger with the newer `.deb` file, Docker: `docker compose pull && docker compose up -d --no-deps victoriametrics grafana`.
+- Updates: `sudo apt update && sudo apt full-upgrade`, a new logger with the newer `.deb` file, Docker: `docker compose pull && docker compose up -d --no-deps victoriametrics` (Grafana uses the new version at the next `grafana.sh start`).
 - Check the space needed after a few hours with **Storage …** (tab *Database*).
 - Backup: `~/PLCDatenlogger` (configuration, CSV) and the data folder of VictoriaMetrics (`docker compose stop victoriametrics`, copy the volume, start again).
 
