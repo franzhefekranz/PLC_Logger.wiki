@@ -13,7 +13,7 @@ The measurements can be written to a database **in addition to or instead of** t
 | Write changes only | A value is only written if it has changed, but at least every minute. Saves a lot of space for slowly changing values. |
 | Delete after, Use at most | Delete old values automatically (see [Cleaning up old recordings](en-CSV-files#cleaning-up-old-recordings)): after *n days* (SQLite, MariaDB, PostgreSQL/TimescaleDB, QuestDB) or when the values take up more than *n MB* (SQLite only). |
 | Test database | Connects, creates the table and reports the result. |
-| Storage … | Shows the space used by the table and the whole database and the number of values. SQLite: file size, table, exact count. MariaDB and PostgreSQL/TimescaleDB: table and database, count estimated. QuestDB (from 8.2) and InfluxDB 3: table and count (InfluxDB without the values of the last minutes). VictoriaMetrics and Prometheus: only the whole database. |
+| Storage … | Shows the space used by the table and the whole database and the number of values. SQLite: file size, table, exact count. MariaDB and PostgreSQL/TimescaleDB: table and database, count estimated. QuestDB (from 8.2) and InfluxDB 3: table and count (InfluxDB without the values of the last minutes). Prometheus: only the whole database. **VictoriaMetrics:** whole database (space, values, bytes per value, retention, free space), the metric per project (values, variables, oldest value), the growth of the last 24 hours and the space needed at full retention estimated from it. |
 
 **Table structure** (one row per value, “narrow” format):
 

@@ -13,7 +13,7 @@ Die Messwerte lassen sich **zusätzlich oder statt** der CSV-Datei in eine Daten
 | Nur Änderungen schreiben | Ein Wert wird nur geschrieben, wenn er sich geändert hat, spätestens aber jede Minute. Spart bei langsam veränderlichen Werten viel Platz. |
 | Löschen nach, Höchstens belegen | Alte Werte automatisch löschen (siehe [Alte Aufzeichnungen aufräumen](CSV-Dateien#alte-aufzeichnungen-aufräumen)): nach *n Tagen* (SQLite, MariaDB, PostgreSQL/TimescaleDB, QuestDB) bzw. wenn die Werte mehr als *n MB* belegen (nur SQLite). |
 | Datenbank testen | Verbindet sich, legt die Tabelle an und meldet das Ergebnis. |
-| Speicherplatz … | Zeigt den belegten Platz der Tabelle und der ganzen Datenbank sowie die Anzahl der Werte. SQLite: Dateigröße, Tabelle, genaue Anzahl. MariaDB und PostgreSQL/TimescaleDB: Tabelle und Datenbank, Anzahl geschätzt. QuestDB (ab 8.2) und InfluxDB 3: Tabelle und Anzahl (InfluxDB ohne die Werte der letzten Minuten). VictoriaMetrics und Prometheus: nur die ganze Datenbank. |
+| Speicherplatz … | Zeigt den belegten Platz der Tabelle und der ganzen Datenbank sowie die Anzahl der Werte. SQLite: Dateigröße, Tabelle, genaue Anzahl. MariaDB und PostgreSQL/TimescaleDB: Tabelle und Datenbank, Anzahl geschätzt. QuestDB (ab 8.2) und InfluxDB 3: Tabelle und Anzahl (InfluxDB ohne die Werte der letzten Minuten). Prometheus: nur die ganze Datenbank. **VictoriaMetrics:** ganze Datenbank (Platz, Werte, Byte je Wert, Aufbewahrung, freier Platz), die Metrik je Projekt (Werte, Variablen, ältester Wert), der Zuwachs der letzten 24 Stunden und der daraus geschätzte Platzbedarf bei voller Aufbewahrung. |
 
 **Tabellenaufbau** (eine Zeile je Wert, „schmales“ Format):
 
