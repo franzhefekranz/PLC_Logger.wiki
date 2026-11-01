@@ -169,13 +169,21 @@ Die Starter liegen danach auf dem Desktop und im Anwendungsmenü der Remotedeskt
 
 **6. Netzwerk-Panel auf dem Touchscreen** (`plc-netzwerk`): bildschirmfüllend, ohne Desktop. Es zeigt Rechnername, Uhrzeit, Ethernet und WLAN mit IP-Adressen, den Zustand des Logger-Dienstes und die Adresse des Webservers mit QR-Code (zum Öffnen am Tablet). Die Schaltflächen **Ethernet** und **WLAN** stellen DHCP oder eine feste Adresse (IP/Präfix, Gateway, DNS) ein, suchen WLANs und verbinden mit Passwort – Eingabe über die Bildschirmtastatur. Die Einstellungen bleiben nach einem Neustart erhalten.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel.png" style="width:60.0%" alt="images/netzpanel.png" />
+<figcaption>Netzwerk-Panel (800 × 480): Übersicht mit IP-Adressen, Logger-Dienst und Webserver.</figcaption>
+</figure>
+
 **Uhrzeit** stellt Datum und Uhrzeit ein – wichtig, weil der Raspberry Pi 4 keine batteriegepufferte Uhr hat und ohne Internet nach einem Neustart mit einer falschen Zeit startet (die Zeitstempel der Aufzeichnung kommen vom Pi):
 
 - **Von Hand:** Tag, Monat, Jahr, Stunde und Minute mit ▲/▼ wählen, **Uhr stellen**. Die Internetzeit wird dabei ausgeschaltet; **Internetzeit (NTP)** schaltet sie wieder ein. **Zeitzone** wählt die Zeitzone aus einer Liste (z. B. `Europe/Berlin`).
-
 - **Von der Steuerung:** Die Zeile darunter erscheint, wenn die Konfiguration eine aktive Steuerung mit dem Treiber `s7`, `clx` oder `opcua` enthält (bei mehreren wählt ein Antippen des Namens die nächste). **Lesen** zeigt die Uhrzeit der Steuerung und die Abweichung zum Pi, **Übernehmen** stellt den Pi danach. `clx` (Systemuhr) und `opcua` (Serverzeit) liefern UTC, das Panel rechnet in die Zeitzone des Pi um. Bei `s7` gilt die Uhrzeit der CPU als Ortszeit; läuft die CPU-Uhr in UTC (häufig bei S7-1200/1500 – erkennbar an einer Abweichung von ganzen Stunden), **UTC** einschalten. `tia` kann die Uhrzeit nicht lesen; ist in der CPU PUT/GET freigegeben, genügt eine zusätzliche Steuerung mit dem Treiber `s7` (gleiche IP-Adresse) ohne Variablen.
-
 - **Automatisch:** übernimmt die Uhrzeit der Steuerung beim Start des Panels und danach stündlich, solange keine Internetzeit synchronisiert ist und die Abweichung größer als 2 s ist (Meldung in der Übersicht). Die Einstellungen des Panels stehen in `plc_netzwerk.json` im Datenordner von root.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel_uhrzeit.png" style="width:60.0%" alt="images/netzpanel_uhrzeit.png" />
+<figcaption>Datum und Uhrzeit: von Hand stellen oder die gelesene Uhrzeit der Steuerung übernehmen.</figcaption>
+</figure>
 
 - **Display:** Bei Waveshare-HDMI-Displays die Zeilen für das jeweilige Modell aus dem Waveshare-Wiki in `/boot/firmware/config.txt` eintragen (Auflösung); der Touch läuft über USB ohne Treiber. DSI-Displays brauchen das `dtoverlay` laut Wiki.
 
