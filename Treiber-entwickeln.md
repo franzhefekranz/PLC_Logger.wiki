@@ -91,6 +91,7 @@ Klasse `Driver` – Attribute
 | `check_block(block)`, `type_size(dtype)` | Prüfung eines Blocks; Größe eines Typs in Bytes (für die Anzeige). |
 | `check_library()` | Prüft die Bibliothek (`import …`); Ausnahme mit Hinweis, wenn sie fehlt. Bibliotheken möglichst erst hier bzw. in `connect()` importieren, damit der Treiber auch ohne sie geladen wird. |
 | `read_once(plc, variables)` | Verbindungstest; Standard: `connect` + `read` + `close`. |
+| `read_clock(plc)` | Uhrzeit der Steuerung als `datetime` (mit Zeitzone, wenn bekannt, sonst Ortszeit) für das Netzwerk-Panel; dazu `clock_support = True` setzen. |
 | `browse(parent, ctx)` | Auswahldialog (Qt). `ctx`: `BrowseContext` mit `plc`, `existing` (vorhandene Adressen), `target_labels`, `default_target` und `store` (treibereigene, in der Konfiguration gespeicherte Werte). Rückgabe: `BrowseResult` mit `variables` = `[(Name, Adresse, Typ)]`, `blocks` = `[(Name, Adresse, erster Index, Anzahl, Typ)]`, `target_index` und geändertem `store` – oder `None` bei Abbruch. |
 
 Klasse `Driver` – Methoden (alle optional außer `create_reader`)

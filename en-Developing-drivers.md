@@ -91,6 +91,7 @@ Class `Driver` – attributes
 | `check_block(block)`, `type_size(dtype)` | Check of a block; size of a type in bytes (for display). |
 | `check_library()` | Checks the library (`import …`); exception with a hint if it is missing. Import libraries only here or in `connect()` if possible, so that the driver is also loaded without them. |
 | `read_once(plc, variables)` | Connection test; default: `connect` + `read` + `close`. |
+| `read_clock(plc)` | Time of the controller as `datetime` (with time zone if known, otherwise local time) for the network panel; set `clock_support = True` as well. |
 | `browse(parent, ctx)` | Browse dialog (Qt). `ctx`: `BrowseContext` with `plc`, `existing` (existing addresses), `target_labels`, `default_target` and `store` (driver-specific values stored in the configuration). Return value: `BrowseResult` with `variables` = `[(name, address, type)]`, `blocks` = `[(name, address, first index, count, type)]`, `target_index` and changed `store` – or `None` on cancel. |
 
 Class `Driver` – methods (all optional except `create_reader`)
