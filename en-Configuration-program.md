@@ -210,6 +210,8 @@ Each row of the variable table describes one value of a controller:
 | Address | Address in the driver's notation, e.g. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) or `40001` (`modbus`). The cell's tooltip shows examples for the driver of the selected controller. Details in the chapter [Controllers and drivers](en-Controllers-and-drivers). |
 | Type | Data type, choice of the types the driver can read (e.g. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). If the controller of a variable is changed and the new driver does not know the type, it stays visible and is reported as an error when saving. |
 | Colour | Line colour; a click opens the colour picker. |
+| Record | Active (default): the variable is read from the controller and stored (CSV file, database, report). Off: the variable stays in the configuration with all its settings but is **not read** – this way variables can be prepared and added to or removed from the recording as needed. Formulas, triggers and PID tuning cannot use variables that are not recorded (message when saving). |
+| Display | Active (default): the variable appears in the charts and in the value/ruler table (logger, web server, report, Grafana dashboard). Off: the variable is recorded but not displayed. Only recorded variables can be displayed. |
 | Value display | Active: the variable appears in the logger's value/ruler table. |
 | Bars | Active: a narrow bar is shown for the variable next to the chart. |
 | Test value | Result of **Test connection**. |
@@ -226,7 +228,9 @@ Above the variable table there are a **search field** and two choice lists (`Ctr
 
 - **Search text** – searches name, address, formula, assignment (chart › Y axis), type and controller; case does not matter. Several words must all match (`temp db10`), `*` and `?` are wildcards (`DB?.DBD*`), a word with a leading `-` excludes (`temp -setpoint`).
 - **Controller** – only variables of one controller (calculated variables stay visible).
-- **Kind** – *read only*, *computed only* or *without address* (incomplete rows).
+- **Kind** – *read only*, *computed only*, *without address* (incomplete rows), *not recorded* or *not displayed*.
+
+In the variable tree on the left, variables that are not recorded or not displayed are shown in grey with the note *(not recorded)* or *(not displayed)*.
 
 On the right you see how many variables are currently shown (*12 of 340*); the search field has a yellow background while a filter is active. Hidden variables stay in the configuration and are saved as well. **Remove** deletes only selected, visible rows. A newly created variable that does not match the filter resets the filter.
 
@@ -333,11 +337,12 @@ With `tia`, `clx`, `opcua`, `ads` and `s7` (from the DB source), arrays can also
 Notes:
 
 - The block elements are normal variables: they appear in charts, legend, value table, bars and CSV file and can be used in **formulas**, e.g. `{Messwerte[3]} - {Messwerte[4]}`.
+- **Record and display per element:** In the tree of the block editor every element has the check boxes *Record* and *Display*. Elements that are not recorded are not stored (CSV file, database, report); recorded elements without *Display* do not appear in the charts and the value table. **The block is always read completely** – elements that are not recorded are therefore still available to formulas and triggers. The displayed elements are distributed over the charts as usual. Below the tree, **Set for all** sets *record and display*, *record only* or *do not record* for all elements of the selected block. The block row in the tree shows how many elements are recorded and displayed; in the configuration file the exceptions are stored under `nicht_aufzeichnen` and `nicht_anzeigen` (list of element indices).
 - **Renaming elements:** In the lower part of the block editor a **tree** shows all blocks with their elements. Double-click the *Name* column to give an element a name of its own, e.g. `Supply pressure` instead of `Messwerte[1]`. An empty name restores the default name. The names must be unique and must not contain `; { }`. In the configuration file they are stored under `elementnamen` of the block.
 - **Elements in different charts:** In the tree of the block editor every element has a choice list *Chart › Y axis* in the last column. *(like block)* uses the target of the block, every other entry shows this element in another chart or on another Y axis. **Set for all elements of the selected block** applies the chosen target to all elements. In the configuration file different targets are stored under `elementziele` (index: \[chart, axis\]).
 - In the variable tree of the configuration each block appears as one row (`▦ Block …`) under its Y axis. **Remove** deletes the selected block.
 - The range must exist completely in the controller (array large enough, DB long enough, registers present), otherwise reading the block fails; the other variables are still read.
-- Many elements mean many curves: split large blocks over several charts or Y axes or switch off *value display*.
+- Many elements mean many curves: split large blocks over several charts or Y axes or switch off *Display* or *value display* for individual elements.
 
 ## Ring buffer (cycle-synchronous recording)
 
@@ -450,7 +455,7 @@ The window title shows project name and file name. The last used file is remembe
 
 The **Import/Export** button below the variable table exchanges the variable list with an **Excel** (`.xlsx`) or **CSV file** – useful for editing long lists in Excel or for taking over an address list of the controller. **ODS files** (LibreOffice/OpenOffice Calc, `.ods`) can be read as well.
 
-- **Export variables (CSV/Excel) …** writes all variables of the table (without block elements, see [Block read mode](#block-read-mode)) with the columns `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` and `Formel`. The column names are always German, so files can be exchanged between languages.
+- **Export variables (CSV/Excel) …** writes all variables of the table (without block elements, see [Block read mode](#block-read-mode)) with the columns `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Aufzeichnen`, `Anzeigen`, `Werteanzeige`, `Balken` and `Formel`. The column names are always German, so files can be exchanged between languages.
 - **Import variables (CSV/Excel/ODS) …** reads such a file. The first row contains the column names; only `Name` is mandatory, order and case do not matter. CSV files may use semicolon, comma or tab as separator.
 
 When importing:
@@ -459,7 +464,7 @@ When importing:
 - `Steuerung` is the name of a controller from the controller table; empty or unknown = first controller (unknown names are reported).
 - `Diagramm` and `Y-Achse` are names; missing charts and axes are created, empty = first chart or first axis.
 - `Typ` empty = default type of the driver; `Farbe` as `#rrggbb`, empty = colour from the palette.
-- `Werteanzeige` and `Balken`: `ja`/`nein` (also `yes`/`no`, `1`/`0`, `x`); empty = yes.
+- `Aufzeichnen`, `Anzeigen`, `Werteanzeige` and `Balken`: `ja`/`nein` (also `yes`/`no`, `1`/`0`, `x`); empty = yes.
 - If `Formel` is filled, a calculated variable is created (`Adresse` and `Typ` are then ignored).
 
 As with manual input, addresses and formulas are only checked when **saving**.

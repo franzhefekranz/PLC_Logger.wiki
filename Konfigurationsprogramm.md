@@ -210,6 +210,8 @@ Jede Zeile der Variablentabelle beschreibt einen Wert einer Steuerung:
 | Adresse | Adresse in der Schreibweise des Treibers, z. B. `DB10.DBD4` (`s7`), `Anlage_DB.Motor[2].Drehzahl` (`tia`), `Program:Main.Druck` (`clx`) oder `40001` (`modbus`). Der Tooltip der Zelle zeigt Beispiele für den Treiber der gewählten Steuerung. Einzelheiten im Kapitel [Steuerungen und Treiber](Steuerungen-und-Treiber). |
 | Typ | Datentyp, Auswahl aus den Typen, die der Treiber lesen kann (z. B. `BOOL`, `INT`, `DINT`, `REAL`, `LREAL` …). Wird die Steuerung einer Variable geändert und kennt der neue Treiber den Typ nicht, bleibt er sichtbar stehen und wird beim Speichern als Fehler gemeldet. |
 | Farbe | Linienfarbe; Klick öffnet die Farbauswahl. |
+| Aufzeichnen | Aktiv (Vorgabe): Die Variable wird aus der Steuerung gelesen und gespeichert (CSV-Datei, Datenbank, Bericht). Aus: Die Variable bleibt mit allen Einstellungen in der Konfiguration, wird aber **nicht gelesen** – so lassen sich Variablen vorbereiten und bei Bedarf zur Aufzeichnung hinzunehmen oder wieder herausnehmen. Formeln, Trigger und die PID-Optimierung können nicht aufgezeichnete Variablen nicht verwenden (Meldung beim Speichern). |
+| Anzeigen | Aktiv (Vorgabe): Die Variable erscheint in den Diagrammen und in der Werte-/Lineal-Tabelle (Logger, Webserver, Bericht, Grafana-Dashboard). Aus: Die Variable wird aufgezeichnet, aber nicht angezeigt. Nur aufgezeichnete Variablen können angezeigt werden. |
 | Werteanzeige | Aktiv: Die Variable erscheint in der Werte-/Lineal-Tabelle des Loggers. |
 | Balken | Aktiv: Für die Variable wird ein schmaler Balken neben dem Diagramm angezeigt. |
 | Testwert | Ergebnis von **Verbindung testen**. |
@@ -226,7 +228,9 @@ Jede Zeile der Variablentabelle beschreibt einen Wert einer Steuerung:
 
 - **Suchtext** – durchsucht Name, Adresse, Formel, Zuordnung (Diagramm › Y-Achse), Typ und Steuerung; Groß-/Kleinschreibung egal. Mehrere Wörter müssen alle vorkommen (`temp db10`), `*` und `?` sind Platzhalter (`DB?.DBD*`), ein Wort mit vorangestelltem `-` schließt aus (`temp -soll`).
 - **Steuerung** – nur Variablen einer Steuerung (berechnete Variablen bleiben sichtbar).
-- **Art** – *nur gelesene*, *nur berechnete* oder *ohne Adresse* (noch unvollständige Zeilen).
+- **Art** – *nur gelesene*, *nur berechnete*, *ohne Adresse* (noch unvollständige Zeilen), *nicht aufgezeichnet* oder *nicht angezeigt*.
+
+Im Variablenbaum links erscheinen nicht aufgezeichnete bzw. nicht angezeigte Variablen grau mit dem Zusatz *(nicht aufgezeichnet)* bzw. *(nicht angezeigt)*.
 
 Rechts steht, wie viele Variablen gerade zu sehen sind (*12 von 340*); das Suchfeld ist gelb hinterlegt, solange ein Filter wirkt. Ausgeblendete Variablen bleiben in der Konfiguration und werden mitgespeichert. **Entfernen** löscht nur markierte, sichtbare Zeilen. Eine neu angelegte Variable, die nicht zum Filter passt, setzt den Filter zurück.
 
@@ -333,11 +337,12 @@ Arrays lassen sich bei `tia`, `clx`, `opcua`, `ads` und `s7` (aus der DB-Quelle)
 Hinweise:
 
 - Die Block-Elemente sind normale Variablen: Sie erscheinen in Diagrammen, Legende, Wertetabelle, Balken und CSV-Datei und können in **Formeln** verwendet werden, z. B. `{Messwerte[3]} - {Messwerte[4]}`.
+- **Aufzeichnen und Anzeigen je Element:** Im Baum des Blockeditors hat jedes Element die Kontrollkästchen *Aufzeichnen* und *Anzeigen*. Nicht aufgezeichnete Elemente werden nicht gespeichert (CSV-Datei, Datenbank, Bericht), nur aufgezeichnete Elemente ohne *Anzeigen* erscheinen nicht in den Diagrammen und der Wertetabelle. **Gelesen wird der Block immer vollständig** – auch nicht aufgezeichnete Elemente stehen deshalb für Formeln und Trigger bereit. Die angezeigten Elemente lassen sich wie gewohnt auf die Diagramme verteilen. Unter dem Baum setzt **Für alle setzen** *aufzeichnen und anzeigen*, *nur aufzeichnen* oder *nicht aufzeichnen* für alle Elemente des markierten Blocks. Die Blockzeile im Baum zeigt, wie viele Elemente aufgezeichnet bzw. angezeigt werden; in der Konfigurationsdatei stehen die Ausnahmen unter `nicht_aufzeichnen` und `nicht_anzeigen` (Liste der Elementindizes).
 - **Elementnamen ändern:** Im unteren Teil des Blockeditors zeigt ein **Baum** alle Blöcke mit ihren Elementen. Per Doppelklick auf die Spalte *Name* erhält ein Element einen eigenen Namen, z. B. `Druck Vorlauf` statt `Messwerte[1]`. Ein leerer Name stellt den Standardnamen wieder her. Die Namen müssen eindeutig sein und dürfen `; { }` nicht enthalten. In der Konfigurationsdatei stehen sie unter `elementnamen` des Blocks.
 - **Elemente in verschiedenen Diagrammen:** Im Baum des Blockeditors hat jedes Element in der letzten Spalte *Diagramm › Y-Achse* eine Auswahlliste. *(wie Block)* verwendet das Ziel des Blocks, jeder andere Eintrag stellt dieses Element in einem anderen Diagramm bzw. an einer anderen Y-Achse dar. Mit **Für alle Elemente des markierten Blocks setzen** wird das gewählte Ziel für alle Elemente übernommen. In der Konfigurationsdatei stehen abweichende Ziele unter `elementziele` (Index: \[Diagramm, Achse\]).
 - Im Variablenbaum der Konfiguration erscheint jeder Block als eine Zeile (`▦ Block …`) unter seiner Y-Achse. Mit **Entfernen** wird der markierte Block gelöscht.
 - Der Bereich muss vollständig in der Steuerung vorhanden sein (Array groß genug, DB lang genug, Register vorhanden), sonst schlägt das Lesen des Blocks fehl; die übrigen Variablen werden weiter gelesen.
-- Viele Elemente bedeuten viele Kurven: Teilen Sie große Blöcke auf mehrere Diagramme bzw. Y-Achsen auf oder schalten Sie *Werteanzeige* ab.
+- Viele Elemente bedeuten viele Kurven: Teilen Sie große Blöcke auf mehrere Diagramme bzw. Y-Achsen auf oder schalten Sie *Anzeigen* bzw. *Werteanzeige* für einzelne Elemente ab.
 
 ## Ringpuffer (zyklussynchrone Aufzeichnung)
 
@@ -450,7 +455,7 @@ Der Titel des Fensters zeigt Projektname und Dateiname. Die zuletzt benutzte Dat
 
 Der Knopf **Import/Export** unter der Variablentabelle tauscht die Variablenliste mit einer **Excel-** (`.xlsx`) oder **CSV-Datei** aus – praktisch, um lange Listen in Excel zu bearbeiten oder aus einer Adressliste der Steuerung zu übernehmen. Eingelesen werden zusätzlich **ODS-Dateien** (LibreOffice/OpenOffice Calc, `.ods`).
 
-- **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](##REF##blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Werteanzeige`, `Balken` und `Formel`.
+- **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](##REF##blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Aufzeichnen`, `Anzeigen`, `Werteanzeige`, `Balken` und `Formel`.
 - **Variablen importieren (CSV/Excel/ODS) …** liest eine solche Datei. Die erste Zeile enthält die Spaltennamen; Pflicht ist nur `Name`, Reihenfolge und Groß-/Kleinschreibung sind egal. CSV-Dateien dürfen Semikolon, Komma oder Tabulator als Trennzeichen haben.
 
 Beim Import gilt:
@@ -459,7 +464,7 @@ Beim Import gilt:
 - `Steuerung` ist der Name einer Steuerung aus der Steuerungstabelle; leer oder unbekannt = erste Steuerung (unbekannte Namen werden gemeldet).
 - `Diagramm` und `Y-Achse` sind Namen; fehlende Diagramme und Achsen werden angelegt, leer = erstes Diagramm bzw. erste Achse.
 - `Typ` leer = Standardtyp des Treibers; `Farbe` als `#rrggbb`, leer = Farbe aus der Palette.
-- `Werteanzeige` und `Balken`: `ja`/`nein` (auch `1`/`0`, `x`); leer = ja.
+- `Aufzeichnen`, `Anzeigen`, `Werteanzeige` und `Balken`: `ja`/`nein` (auch `1`/`0`, `x`); leer = ja.
 - Ist `Formel` gefüllt, entsteht eine berechnete Variable (`Adresse` und `Typ` werden dann ignoriert).
 
 Adressen und Formeln werden wie bei der Eingabe von Hand erst beim **Speichern** geprüft.
