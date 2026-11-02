@@ -108,12 +108,14 @@ wget https://github.com/franzhefekranz/PLC_Logger/releases/download/v$VER/plc-da
 sudo apt install ./plc-datenlogger_${VER}_arm64.deb
 ```
 
-Die Konfiguration am PC mit dem Konfigurationsprogramm erstellen (Steuerungen, Variablen, Reiter *Webserver & Headless*: Webserver an, Reiter *Datenbank*: VictoriaMetrics, Server `127.0.0.1`, Port 8428) und auf den Pi kopieren:
+Die Konfiguration am PC mit dem Konfigurationsprogramm erstellen (Steuerungen, Variablen, Reiter *Webserver & Headless*: Webserver an, *Headless-Modus* an, Reiter *Datenbank*: VictoriaMetrics, Server `127.0.0.1`, Port 8428) und auf den Pi kopieren:
 
 ``` console
 scp anlage.json benutzer@logger-kessel:~/PLCDatenlogger/   # am PC
-plc-datenlogger --headless ~/PLCDatenlogger/anlage.json     # am Pi: Probelauf, Strg+C beendet
+plc-datenlogger ~/PLCDatenlogger/anlage.json     # am Pi per SSH: Probelauf, Strg+C beendet
 ```
+
+Ob der Logger mit oder ohne Oberfläche läuft, bestimmt der Schalter *Headless-Modus* in der Konfiguration. Ohne grafische Sitzung (Dienst, SSH) läuft er immer headless; im Remotedesktop (Schritt 7) öffnet `plc-datenlogger` mit ausgeschaltetem Schalter die Oberfläche – dann vorher den Dienst beenden, sonst lesen zwei Logger dieselben Steuerungen.
 
 **4. Logger als Dienst** – startet beim Einschalten und nach einem Absturz neu. Datei `/etc/systemd/system/plc-datenlogger.service` (Benutzername anpassen):
 
@@ -125,7 +127,7 @@ Wants=network-online.target
 
 [Service]
 User=benutzer
-ExecStart=/usr/bin/plc-datenlogger --headless /home/benutzer/PLCDatenlogger/anlage.json
+ExecStart=/usr/bin/plc-datenlogger /home/benutzer/PLCDatenlogger/anlage.json
 Restart=on-failure
 RestartSec=10
 TimeoutStopSec=60
@@ -231,7 +233,7 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
   sudo systemctl daemon-reload && sudo systemctl enable --now plc-netzwerk
   ```
 
-- Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), statt `eglfs` `QT_QPA_PLATFORM=linuxfb` versuchen. Von Hand an der Textkonsole des Pi: `sudo plc-netzwerk` (bildschirmfüllend; mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Im Remotedesktop als Fenster: `sudo plc-netzwerk --fenster`.
+- Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), statt `eglfs` `QT_QPA_PLATFORM=linuxfb` versuchen. Ohne Grafiktreiber (kein `/dev/dri/card…`) nimmt das Panel `linuxfb` von selbst. Von Hand (ohne Dienst): `sudo plc-netzwerk` – an der Textkonsole, per SSH oder aus einem Terminal im Remotedesktop, das Panel erscheint immer bildschirmfüllend auf dem Display des Pi (mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Als Fenster im Remotedesktop: `sudo plc-netzwerk --fenster`.
 
 **7. Remotedesktop (XFCE und xrdp)** – ein Desktop nur bei Bedarf: Der Pi startet weiter ohne Oberfläche (auf dem Display läuft das Netzwerk-Panel), am PC öffnet eine Remotedesktopverbindung eine XFCE-Sitzung auf dem Pi.
 
