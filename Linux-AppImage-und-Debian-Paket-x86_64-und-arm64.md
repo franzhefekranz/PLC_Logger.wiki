@@ -221,7 +221,6 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
 
   [Service]
   ExecStart=/usr/bin/plc-netzwerk /home/benutzer/PLCDatenlogger/anlage.json
-  Environment=QT_QPA_PLATFORM=eglfs
   Restart=always
   RestartSec=5
 
@@ -233,7 +232,7 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
   sudo systemctl daemon-reload && sudo systemctl enable --now plc-netzwerk
   ```
 
-- Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), statt `eglfs` `QT_QPA_PLATFORM=linuxfb` versuchen. Ohne Grafiktreiber (kein `/dev/dri/card…`) nimmt das Panel `linuxfb` von selbst. Von Hand (ohne Dienst): `sudo plc-netzwerk` – an der Textkonsole, per SSH oder aus einem Terminal im Remotedesktop, das Panel erscheint immer bildschirmfüllend auf dem Display des Pi (mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Als Fenster im Remotedesktop: `sudo plc-netzwerk --fenster`.
+- Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), `Environment=QT_QPA_PLATFORM=linuxfb` ergänzen. Ohne Grafiktreiber (kein `/dev/dri/card…`) nimmt das Panel `linuxfb` von selbst. Von Hand (ohne Dienst): `sudo plc-netzwerk` – an der Textkonsole, per SSH oder aus einem Terminal im Remotedesktop, das Panel erscheint immer bildschirmfüllend auf dem Display des Pi (mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Als Fenster im Remotedesktop: `sudo plc-netzwerk --fenster`.
 
 **7. Remotedesktop (XFCE und xrdp)** – ein Desktop nur bei Bedarf: Der Pi startet weiter ohne Oberfläche (auf dem Display läuft das Netzwerk-Panel), am PC öffnet eine Remotedesktopverbindung eine XFCE-Sitzung auf dem Pi.
 
