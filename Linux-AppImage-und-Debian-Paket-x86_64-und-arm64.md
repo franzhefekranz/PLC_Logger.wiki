@@ -69,7 +69,7 @@ sudo systemctl daemon-reload && sudo mount -a && df -h /data
 mkdir -p /data/PLCDatenlogger && ln -s /data/PLCDatenlogger ~/PLCDatenlogger
 ```
 
-`nofail` sorgt dafür, dass der Pi auch ohne SSD startet; Docker legt seine Daten mit `{"data-root": "/data/docker"}` in `/etc/docker/daemon.json` ebenfalls auf die SSD.
+`nofail` sorgt dafür, dass der Pi auch ohne SSD startet. Der Link legt Konfiguration, CSV-Dateien, Archiv und Logdatei des Loggers auf die SSD (die SD-Karte nutzt sich sonst ab); die Daten von VictoriaMetrics kommen in Schritt 5 dazu.
 
 **2. Grundeinrichtung:**
 
@@ -159,7 +159,44 @@ docker compose up -d --no-deps victoriametrics
 docker compose ps
 ```
 
-`--no-deps` startet nur VictoriaMetrics (ohne die übrigen Datenbanken der Testumgebung). **Grafana** starten und beenden:
+`--no-deps` startet nur VictoriaMetrics (ohne die übrigen Datenbanken der Testumgebung).
+
+*System auf SD-Karte, Daten auf der SSD* (Variante aus Schritt 1): VictoriaMetrics speichert sonst in einem Docker-Volume auf der SD-Karte. So kommen die Daten nach `/data`:
+
+1.  **Docker auf die SSD warten lassen** – sonst startet VictoriaMetrics nach dem Booten eventuell, bevor die SSD eingehängt ist, und schreibt unbemerkt auf die SD-Karte. `sudo systemctl edit docker` und zwischen den Kommentarzeilen eintragen:
+
+    ``` ini
+    [Unit]
+    RequiresMountsFor=/data
+    ```
+
+2.  **Ordner statt Volume:** in `~/plc-docker/docker/docker-compose.override.yml` (oben aus `grafana-bei-bedarf.yml` angelegt; `docker-compose.yml` bleibt unverändert, `git pull` geht weiter) ergänzen:
+
+    ``` yaml
+    services:
+      grafana:
+        restart: "no"
+      victoriametrics:
+        volumes:
+          - /data/victoriametrics:/storage
+    ```
+
+3.  **Vorhandene Daten mitnehmen** (nur wenn schon aufgezeichnet wurde) und neu starten:
+
+    ``` console
+    docker compose stop victoriametrics
+    docker volume ls | grep victoria             # Name, meist docker_victoriametrics-data
+    sudo mkdir -p /data/victoriametrics
+    sudo cp -a /var/lib/docker/volumes/docker_victoriametrics-data/_data/. /data/victoriametrics/
+    docker compose up -d --no-deps victoriametrics
+    docker inspect plc-victoriametrics --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{end}}'
+    ```
+
+    Die letzte Zeile muss `/data/victoriametrics -> /storage` zeigen. **Speicherplatz …** im Konfigurationsprogramm zeigt, ob die Aufzeichnungen da sind; danach das alte Volume löschen: `docker volume rm docker_victoriametrics-data`.
+
+Alternativ zieht `{"data-root": "/data/docker"}` in `/etc/docker/daemon.json` Docker komplett auf die SSD (mit Grafana und den Images; `RequiresMountsFor` ist auch dann nötig).
+
+**Grafana** starten und beenden:
 
 ``` console
 ~/plc-docker/docker/grafana.sh start     # startet, wartet bis bereit, öffnet im Desktop den Browser
