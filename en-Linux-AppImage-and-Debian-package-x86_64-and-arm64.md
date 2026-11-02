@@ -231,7 +231,7 @@ A firewall such as `ufw` does not help here: Docker adds published ports to the 
   sudo systemctl daemon-reload && sudo systemctl enable --now plc-netzwerk
   ```
 
-- Rotate the picture by 180°: add `Environment=QT_QPA_EGLFS_ROTATION=180`. If the panel does not start (`journalctl -u plc-netzwerk`), try `QT_QPA_PLATFORM=linuxfb` instead of `eglfs`. To try it in the remote desktop: `plc-netzwerk --fenster`.
+- Rotate the picture by 180°: add `Environment=QT_QPA_EGLFS_ROTATION=180`. If the panel does not start (`journalctl -u plc-netzwerk`), try `QT_QPA_PLATFORM=linuxfb` instead of `eglfs`. By hand on the Pi's text console: `sudo plc-netzwerk` (full screen; `sudo timeout 600 plc-netzwerk` ends it after 10 minutes by itself). In the remote desktop as a window: `sudo plc-netzwerk --fenster`.
 
 **7. Remote desktop (XFCE and xrdp)** – a desktop only when needed: the Pi keeps booting without user interface (the network panel runs on the display), and a remote desktop connection from the PC opens an XFCE session on the Pi.
 
