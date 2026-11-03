@@ -41,7 +41,7 @@ Bei Verbindungsverlust versucht der Logger selbstständig, die Verbindung wieder
 
 Das Lesen, die Berechnung der Formeln und das Schreiben der CSV-Datei laufen in eigenen Threads, getrennt von der Oberfläche. Die Anzeige holt sich nur etwa zehnmal pro Sekunde einen Ausschnitt der Daten und zeichnet unsichtbare Kurven nicht neu; dadurch bleibt die Bedienung auch bei vielen Variablen flüssig.
 
-Menü **Datei** des Loggers: **Config laden …** (`Strg+O`, Dateidialog für eine beliebig benannte Konfigurationsdatei), **Konfiguration neu laden** (`F5`), **Konfig-Editor**, **CSV laden**, **Webserver-Adresse …** und **Beenden**. Der Fenstertitel zeigt den Projektnamen und die Konfigurationsdatei.
+Menü **Datei** des Loggers: **Config laden …** (`Strg+O`, Dateidialog für eine beliebig benannte Konfigurationsdatei), **Konfiguration neu laden** (`F5`), **Konfig-Editor**, **Mit Logger verbinden (Client) …** (`Strg+K`, [Logger als Client](#logger-als-client)), **CSV laden**, **Webserver-Adresse …** und **Beenden**. Der Fenstertitel zeigt den Projektnamen und die Konfigurationsdatei.
 
 ## Status-LEDs der Verbindungen
 

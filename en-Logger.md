@@ -41,7 +41,7 @@ If the connection is lost, the logger tries to restore it by itself and reports 
 
 Reading, calculating the formulas and writing the CSV file run in separate threads, independent of the user interface. The display fetches a section of the data only about ten times per second and does not redraw invisible curves; this keeps operation smooth even with many variables.
 
-**File** menu of the logger: **Load config …** (`Ctrl+O`, file dialog for a configuration file with any name), **Reload configuration** (`F5`), **Config editor**, **Load CSV**, **Join CSV files and save …**, **Load from database …**, **Export values (CSV/Excel) …**, **Web server address …**, **Event log …**, **Note to the event log …** and **Exit**. The window title shows the project name and the configuration file.
+**File** menu of the logger: **Load config …** (`Ctrl+O`, file dialog for a configuration file with any name), **Reload configuration** (`F5`), **Config editor**, **Connect to logger (client) …** (`Ctrl+K`, [Logger as client](#logger-as-client)), **Load CSV**, **Join CSV files and save …**, **Load from database …**, **Export values (CSV/Excel) …**, **Web server address …**, **Event log …**, **Note to the event log …** and **Exit**. The window title shows the project name and the configuration file.
 
 ## Status LEDs of the connections
 
