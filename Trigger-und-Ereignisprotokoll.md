@@ -1,6 +1,6 @@
 # Trigger und Ereignisprotokoll
 
-Ein **Trigger** überwacht eine Bedingung über die Variablen, z. B. `{Temperatur} > 80`. Sobald sie erfüllt ist, schreibt der Logger einen Eintrag mit Zeitstempel in das **Ereignisprotokoll** (eine Textdatei). Die Zahl der noch nicht quittierten Ereignisse steht in der Statusleiste des Loggers; quittiert wird im **Ereignis-Viewer**.
+Ein **Trigger** überwacht eine Bedingung über die Variablen, z. B. `{Temperatur} > 80`. Sobald sie erfüllt ist, schreibt der Logger einen Eintrag mit Zeitstempel in das **Ereignisprotokoll** (eine Textdatei). Die Zahl der noch nicht quittierten Ereignisse steht in der Statusleiste des Loggers; quittiert wird im **Ereignis-Viewer** oder im Browser ([Auswerten im Browser](#auswerten-im-browser)).
 
 ## Trigger anlegen
 

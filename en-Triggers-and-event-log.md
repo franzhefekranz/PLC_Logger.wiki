@@ -1,6 +1,6 @@
 # Triggers and event log
 
-A **trigger** monitors a condition on the variables, e.g. `{Temperatur} > 80`. As soon as it is met, the logger writes an entry with timestamp to the **event log** (a text file). The number of events not yet acknowledged is shown in the logger's status bar; acknowledgement is done in the **event viewer**.
+A **trigger** monitors a condition on the variables, e.g. `{Temperatur} > 80`. As soon as it is met, the logger writes an entry with timestamp to the **event log** (a text file). The number of events not yet acknowledged is shown in the logger's status bar; acknowledgement is done in the **event viewer** or in the browser ([Analysing in the browser](#analysing-in-the-browser)).
 
 ## Creating triggers
 
