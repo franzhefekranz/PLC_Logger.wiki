@@ -116,7 +116,7 @@ timedatectl                                  # Zeitzone und „System clock sync
 **3. Logger installieren** (Versionsnummer anpassen):
 
 ``` console
-VER=3.9.0
+VER=3.10.0
 wget https://github.com/franzhefekranz/PLC_Logger/releases/download/v$VER/plc-datenlogger_${VER}_arm64.deb
 sudo apt install ./plc-datenlogger_${VER}_arm64.deb
 ```
@@ -251,7 +251,17 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
 
 **Logger** listet die Konfigurationsdateien im Ordner `PLCDatenlogger` (im Home-Ordner der Benutzer und neben der beim Start angegebenen Datei) mit ihrem Projektnamen. Eine wählen und **Starten (headless)** – ein schon laufender Logger wird vorher beendet. Ist der Dienst `plc-datenlogger` (Schritt 4) eingerichtet, stellt das Panel ihn auf die gewählte Datei um (Ergänzung `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), schaltet ihn ein und startet ihn neu – die Datei startet dann auch nach dem Booten. Ohne Dienst startet das Panel den Logger direkt unter dem Besitzer der Datei, bis zum nächsten Neustart. **Stoppen** beendet den Logger und schaltet den Dienst aus. Webserver-Adresse und Uhrzeit-Steuerung richten sich danach nach der gewählten Konfiguration.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel_logger.png" style="width:60.0%" alt="images/netzpanel_logger.png" />
+<figcaption>Seite Logger: Konfiguration wählen, headless starten oder stoppen.</figcaption>
+</figure>
+
 **Display** dunkelt den Bildschirm nach einer einstellbaren Zeit ohne Berührung ab (Vorgabe 5 Minuten, 0 = nie); die erste Berührung schaltet ihn wieder ein, ohne einen Knopf auszulösen, und zeigt die Übersicht. Einstellbar sind außerdem die Helligkeit im Betrieb und im abgedunkelten Zustand (0 % = Hintergrundbeleuchtung aus). Dafür braucht das Panel eine einstellbare Hintergrundbeleuchtung unter `/sys/class/backlight` (bei DSI-Displays mit dem `dtoverlay` laut Wiki vorhanden, z. B. `10-0045`); ohne sie wird das Bild nur schwarz.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel_display.png" style="width:60.0%" alt="images/netzpanel_display.png" />
+<figcaption>Seite Display: Zeit bis zum Abdunkeln, Helligkeit im Betrieb und abgedunkelt.</figcaption>
+</figure>
 
 **Uhrzeit** stellt Datum und Uhrzeit ein – wichtig, weil der Raspberry Pi 4 keine batteriegepufferte Uhr hat und ohne Internet nach einem Neustart mit einer falschen Zeit startet (die Zeitstempel der Aufzeichnung kommen vom Pi):
 

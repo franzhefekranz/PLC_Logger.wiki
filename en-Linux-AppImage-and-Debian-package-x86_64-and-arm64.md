@@ -116,7 +116,7 @@ timedatectl                                  # time zone and "System clock synch
 **3. Install the logger** (adjust the version number):
 
 ``` console
-VER=3.9.0
+VER=3.10.0
 wget https://github.com/franzhefekranz/PLC_Logger/releases/download/v$VER/plc-datenlogger_${VER}_arm64.deb
 sudo apt install ./plc-datenlogger_${VER}_arm64.deb
 ```
@@ -251,7 +251,17 @@ A firewall such as `ufw` does not help here: Docker adds published ports to the 
 
 **Logger** lists the configuration files in the folder `PLCDatenlogger` (in the users' home folders and next to the file given at start) with their project name. Choose one and **Start (headless)** – a logger that is already running is stopped first. If the service `plc-datenlogger` (step 4) is set up, the panel switches it to the chosen file (drop-in `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), enables and restarts it – the file then also starts after booting. Without the service the panel starts the logger directly under the file's owner, until the next reboot. **Stop** stops the logger and disables the service. The web server address and the controller for the time then follow the chosen configuration.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzpanel_logger.png" style="width:60.0%" alt="images/en/netzpanel_logger.png" />
+<figcaption>Page Logger: choose a configuration, start or stop it headless.</figcaption>
+</figure>
+
 **Display** dims the screen after an adjustable time without touch (default 5 minutes, 0 = never); the first touch switches it on again without triggering a button and shows the overview. Brightness in operation and in the dimmed state can also be set (0 % = backlight off). This needs an adjustable backlight under `/sys/class/backlight` (present for DSI displays with the `dtoverlay` according to the wiki, e.g. `10-0045`); without it the picture only turns black.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzpanel_display.png" style="width:60.0%" alt="images/en/netzpanel_display.png" />
+<figcaption>Page Display: time until dimming, brightness in operation and dimmed.</figcaption>
+</figure>
 
 **Time** sets date and time – important because the Raspberry Pi 4 has no battery-backed clock and, without internet, starts with a wrong time after a reboot (the time stamps of the recording come from the Pi):
 
