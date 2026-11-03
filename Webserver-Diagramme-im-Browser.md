@@ -35,6 +35,21 @@ Die Webseite bietet die wichtigsten Auswertungen des Loggers – am PC, Tablet o
 - **Export:** **⇩ Export** speichert die Werte des angezeigten Zeitbereichs, zwischen den Linealen oder eines freien Zeitraums als **Excel**- oder **CSV**-Datei (Rohdaten, auch aus der Datenbank), wahlweise nur die angezeigten Kurven. **PDF-Bericht** erstellt für denselben Zeitraum den Bericht wie im Logger (Statistik, Diagramme, Ereignisse).
 - **Ereignisse:** **🔔 Ereignisse** (oder ein Klick auf die rote Anzeige *offen*) listet Ereignisse und Notizen des letzten Tags bis Jahres, wahlweise nur offene. **⌖** springt zur Stelle im Diagramm (Lineal 1 am Zeitpunkt). Mit Schreibrecht: **✓ Quittieren** (einzeln oder alle) und **✎ Notiz …** (zum Zeitpunkt von Lineal 1, sonst jetzt); die Quittierung trägt den angemeldeten Benutzer ein. Ereignisse und Notizen erscheinen als gestrichelte Marken in den Diagrammen.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/web_lineale.png" style="width:95.0%" alt="images/web_lineale.png" />
+<figcaption>Lineale: Werte an beiden Zeitpunkten und Differenz in der Legende, Ereignis-Marken (gestrichelt).</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/web_ereignisse.png" style="width:80.0%" alt="images/web_ereignisse.png" />
+<figcaption>Ereignisse und Notizen: ⌖ springt ins Diagramm, Quittieren mit Schreibrecht.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/web_export.png" style="width:80.0%" alt="images/web_export.png" />
+<figcaption>Export des Zeitbereichs als Excel/CSV oder PDF-Bericht.</figcaption>
+</figure>
+
 ## HTTPS und Anmeldung
 
 <figure class="align-center">

@@ -35,6 +35,21 @@ The web page offers the most important analyses of the logger – on PC, tablet 
 - **Export:** **⇩ Export** saves the values of the displayed time range, between the rulers or of a free period as an **Excel** or **CSV** file (raw data, also from the database), optionally only the displayed curves. **PDF report** creates the report for the same period as in the logger (statistics, charts, events).
 - **Events:** **🔔 Events** (or a click on the red *open* badge) lists events and notes of the last day up to year, optionally only open ones. **⌖** jumps to the point in the chart (ruler 1 at that time). With write access: **✓ Acknowledge** (single or all) and **✎ Note …** (at the time of ruler 1, otherwise now); the acknowledgement records the logged-in user. Events and notes appear as dashed marks in the charts.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/web_lineale.png" style="width:95.0%" alt="images/en/web_lineale.png" />
+<figcaption>Rulers: values at both points in time and difference in the legend, event marks (dashed).</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/web_ereignisse.png" style="width:80.0%" alt="images/en/web_ereignisse.png" />
+<figcaption>Events and notes: ⌖ jumps into the chart, acknowledging with write access.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/web_export.png" style="width:80.0%" alt="images/en/web_export.png" />
+<figcaption>Export of the time range as Excel/CSV or PDF report.</figcaption>
+</figure>
+
 ## HTTPS and login
 
 <figure class="align-center">
