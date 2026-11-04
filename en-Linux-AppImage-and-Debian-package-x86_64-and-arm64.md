@@ -297,6 +297,24 @@ A firewall such as `ufw` does not help here: Docker adds published ports to the 
   sudo systemctl daemon-reload && sudo systemctl enable --now plc-netzwerk
   ```
 
+- **"System policy prevents Wi-Fi scans"** or *no permission*: the panel runs without root – e.g. started by hand without `sudo` or via the desktop or xrdp. Best start it as a service (above) or with `sudo plc-netzwerk --fenster`. If it is to run as a normal user, a polkit rule allows the members of the group `netdev` to set network and time (file `/etc/polkit-1/rules.d/50-plc-netzwerk.rules`):
+
+  ``` javascript
+  polkit.addRule(function(action, subject) {
+      if (subject.isInGroup("netdev") &&
+          (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 ||
+           action.id.indexOf("org.freedesktop.timedate1.") == 0)) {
+          return polkit.Result.YES;
+      }
+  });
+  ```
+
+  ``` console
+  sudo usermod -aG netdev benutzer          # then log out and in again
+  ```
+
+  Switching the logger service (page *Logger*) and shutting down still need root.
+
 - Rotate the picture by 180°: add `Environment=QT_QPA_EGLFS_ROTATION=180`. If the panel does not start (`journalctl -u plc-netzwerk`), add `Environment=QT_QPA_PLATFORM=linuxfb`. Without a graphics driver (no `/dev/dri/card…`) the panel uses `linuxfb` by itself. By hand (without service): `sudo plc-netzwerk` – on the text console, via SSH or from a terminal in the remote desktop, the panel always appears full screen on the Pi's display (`sudo timeout 600 plc-netzwerk` ends it after 10 minutes by itself). As a window in the remote desktop: `sudo plc-netzwerk --fenster`.
 
 **7. Remote desktop (XFCE and xrdp)** – a desktop only when needed: the Pi keeps booting without user interface (the network panel runs on the display), and a remote desktop connection from the PC opens an XFCE session on the Pi.
