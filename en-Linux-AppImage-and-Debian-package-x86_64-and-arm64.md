@@ -242,11 +242,11 @@ The launchers are then on the desktop and in the application menu of the remote 
 
 A firewall such as `ufw` does not help here: Docker adds published ports to the rules itself and bypasses it.
 
-**6. Network panel on the touchscreen** (`plc-netzwerk`): full screen, without desktop. It shows host name, time, Ethernet and WLAN with IP addresses, the state of the logger service and the address of the web server with a QR code (to open it on a tablet). The buttons **Ethernet** and **WLAN** set DHCP or a fixed address (IP/prefix, gateway, DNS), search for WLANs and connect with a password – input via the on-screen keyboard. The settings are kept after a reboot.
+**6. Network panel on the touchscreen** (`plc-netzwerk`): full screen, without desktop. It shows host name, time, Ethernet and WLAN with IP addresses, the state of the logger service and the address of the web server with a QR code (to open it on a tablet). The buttons **Ethernet** and **WLAN** set DHCP or a fixed address (IP/prefix, gateway, DNS), search for WLANs and connect with a password – input via the on-screen keyboard. The settings are kept after a reboot. Next to the host name at the top the installed version is shown. **⏻** opens the page *Power off* with **Restart** and **Shut down** (the logger service is stopped properly); only unplug once the green LED has stopped blinking.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/netzpanel.png" style="width:60.0%" alt="images/en/netzpanel.png" />
-<figcaption>Network panel (800 × 480): overview with IP addresses, logger service and web server.</figcaption>
+<figcaption>Network panel (800 × 480): overview with IP addresses, logger service and web server; at the top host name, installed version and time.</figcaption>
 </figure>
 
 **Logger** lists the configuration files in the folder `PLCDatenlogger` (in the users' home folders and next to the file given at start) with their project name. Choose one and **Start (headless)** – a logger that is already running is stopped first. If the service `plc-datenlogger` (step 4) is set up, the panel switches it to the chosen file (drop-in `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), enables and restarts it – the file then also starts after booting. Without the service the panel starts the logger directly under the file's owner, until the next reboot. **Stop** stops the logger and disables the service. The web server address and the controller for the time then follow the chosen configuration.

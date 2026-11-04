@@ -242,11 +242,11 @@ Die Starter liegen danach auf dem Desktop und im Anwendungsmenü der Remotedeskt
 
 Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbst in die Regeln ein und umgeht sie.
 
-**6. Netzwerk-Panel auf dem Touchscreen** (`plc-netzwerk`): bildschirmfüllend, ohne Desktop. Es zeigt Rechnername, Uhrzeit, Ethernet und WLAN mit IP-Adressen, den Zustand des Logger-Dienstes und die Adresse des Webservers mit QR-Code (zum Öffnen am Tablet). Die Schaltflächen **Ethernet** und **WLAN** stellen DHCP oder eine feste Adresse (IP/Präfix, Gateway, DNS) ein, suchen WLANs und verbinden mit Passwort – Eingabe über die Bildschirmtastatur. Die Einstellungen bleiben nach einem Neustart erhalten.
+**6. Netzwerk-Panel auf dem Touchscreen** (`plc-netzwerk`): bildschirmfüllend, ohne Desktop. Es zeigt Rechnername, Uhrzeit, Ethernet und WLAN mit IP-Adressen, den Zustand des Logger-Dienstes und die Adresse des Webservers mit QR-Code (zum Öffnen am Tablet). Die Schaltflächen **Ethernet** und **WLAN** stellen DHCP oder eine feste Adresse (IP/Präfix, Gateway, DNS) ein, suchen WLANs und verbinden mit Passwort – Eingabe über die Bildschirmtastatur. Die Einstellungen bleiben nach einem Neustart erhalten. Oben neben dem Rechnernamen steht die installierte Version. **⏻** öffnet die Seite *Ausschalten* mit **Neu starten** und **Herunterfahren** (der Logger-Dienst wird dabei ordnungsgemäß beendet); erst ausstecken, wenn die grüne LED nicht mehr blinkt.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel.png" style="width:60.0%" alt="images/netzpanel.png" />
-<figcaption>Netzwerk-Panel (800 × 480): Übersicht mit IP-Adressen, Logger-Dienst und Webserver.</figcaption>
+<figcaption>Netzwerk-Panel (800 × 480): Übersicht mit IP-Adressen, Logger-Dienst und Webserver; oben Rechnername, installierte Version und Uhrzeit.</figcaption>
 </figure>
 
 **Logger** listet die Konfigurationsdateien im Ordner `PLCDatenlogger` (im Home-Ordner der Benutzer und neben der beim Start angegebenen Datei) mit ihrem Projektnamen. Eine wählen und **Starten (headless)** – ein schon laufender Logger wird vorher beendet. Ist der Dienst `plc-datenlogger` (Schritt 4) eingerichtet, stellt das Panel ihn auf die gewählte Datei um (Ergänzung `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), schaltet ihn ein und startet ihn neu – die Datei startet dann auch nach dem Booten. Ohne Dienst startet das Panel den Logger direkt unter dem Besitzer der Datei, bis zum nächsten Neustart. **Stoppen** beendet den Logger und schaltet den Dienst aus. Webserver-Adresse und Uhrzeit-Steuerung richten sich danach nach der gewählten Konfiguration.
