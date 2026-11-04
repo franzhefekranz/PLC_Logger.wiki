@@ -11,6 +11,7 @@ Die Messwerte lassen sich **zusätzlich oder statt** der CSV-Datei in eine Daten
 | SQLite-Datei | Dateiname der SQLite-Datenbank; ein relativer Pfad gilt im Datenordner des Programms. |
 | Tabelle | Name der Tabelle (Standard `messwerte`; Buchstaben, Ziffern, `_`). VictoriaMetrics und Prometheus: die Metrik heißt *Tabelle* + `_wert`, also `messwerte_wert`. |
 | Nur Änderungen schreiben | Ein Wert wird nur geschrieben, wenn er sich geändert hat, spätestens aber jede Minute. Spart bei langsam veränderlichen Werten viel Platz. |
+| Ereignisse und Notizen mitschreiben | Ereignisse der Trigger und Notizen zusätzlich in die Datenbank schreiben (Standard: ein, siehe unten *Ereignisse in der Datenbank*). |
 | Löschen nach, Höchstens belegen | Alte Werte automatisch löschen (siehe [Alte Aufzeichnungen aufräumen](CSV-Dateien#alte-aufzeichnungen-aufräumen)): nach *n Tagen* (SQLite, MariaDB, PostgreSQL/TimescaleDB, QuestDB) bzw. wenn die Werte mehr als *n MB* belegen (nur SQLite). |
 | Datenbank testen | Verbindet sich, legt die Tabelle an und meldet das Ergebnis. |
 | Speicherplatz … | Zeigt den belegten Platz der Tabelle und der ganzen Datenbank sowie die Anzahl der Werte. SQLite: Dateigröße, Tabelle, genaue Anzahl. MariaDB und PostgreSQL/TimescaleDB: Tabelle und Datenbank, Anzahl geschätzt. QuestDB (ab 8.2) und InfluxDB 3: Tabelle und Anzahl (InfluxDB ohne die Werte der letzten Minuten). Prometheus: nur die ganze Datenbank. **VictoriaMetrics:** ganze Datenbank (Platz, Werte, Byte je Wert, Aufbewahrung, freier Platz), die Metrik je Projekt (Werte, Variablen, ältester Wert), der Zuwachs der letzten 24 Stunden und der daraus geschätzte Platzbedarf bei voller Aufbewahrung. |
@@ -72,6 +73,22 @@ avg_over_time(messwerte_wert{variable="Temperatur"}[1m])       # Minutenmittel
 last_over_time(messwerte_wert{projekt="Anlage 1"}[1h])         # letzter Wert je Variable
 ```
 
+**Ereignisse in der Datenbank:** Mit *Ereignisse und Notizen mitschreiben* stehen die Ereignisse der Trigger und die Notizen zusätzlich zum Ereignisprotokoll (Datei) in der Datenbank – etwa für eigene Auswertungen oder als Markierungen in Grafana.
+
+- **SQLite, MariaDB, PostgreSQL/TimescaleDB, QuestDB, InfluxDB 3:** Tabelle *Tabelle* + `_ereignisse` (also `messwerte_ereignisse`), ein Datensatz je Ereignis mit `zeit` (gekommen, UTC), `projekt`, `id`, `trigger_name`, `prioritaet`, `meldung`, `gegangen`, `quittiert`, `benutzer` (quittiert von bzw. Verfasser der Notiz), `notiz` und `quittierpflicht` (InfluxDB: Zeitspalte `time`, gegangen/quittiert als Text, dazu `dauer_s`). Geht oder wird ein Ereignis quittiert, wird der Datensatz aktualisiert. Beim Start gleicht der Logger alle Ereignisse des Protokolls ab – auch ältere und solche, die inzwischen im Ereignis-Viewer quittiert wurden.
+- **VictoriaMetrics, Prometheus:** Metriken *Tabelle* + `_ereignisse_aktiv` (1 beim Kommen, 0 beim Gehen; Notizen 1) und `_ereignisse_quittiert` (1, Label `benutzer`) mit den Labels `projekt`, `id`, `trigger_name`, `prioritaet` und `meldung`. Geschrieben werden nur neue Übergänge; beim Start die der letzten 10 Minuten.
+- Ein Projektname sollte je Logger eindeutig sein: der Datensatz ist über Projekt, ID und Zeit bestimmt.
+
+``` sql
+-- Offene (nicht quittierte) Alarme
+SELECT zeit, trigger_name, meldung FROM messwerte_ereignisse
+ WHERE quittierpflicht = 1 AND quittiert IS NULL AND prioritaet = 'Alarm' ORDER BY zeit;
+
+-- Häufigste Ereignisse der letzten 30 Tage (PostgreSQL)
+SELECT trigger_name, count(*) FROM messwerte_ereignisse
+ WHERE notiz = 0 AND zeit > now() - interval '30 days' GROUP BY 1 ORDER BY 2 DESC;
+```
+
 **Betrieb:**
 
 - Geschrieben wird in einem eigenen Thread etwa einmal pro Sekunde in Stapeln; die Anzeige und das Lesen aus der Steuerung werden dadurch nicht gebremst.
@@ -79,7 +96,7 @@ last_over_time(messwerte_wert{projekt="Anlage 1"}[1h])         # letzter Wert je
 - Ist die Datenbank nicht erreichbar, bleiben die Werte im Speicher (bis etwa 2 Millionen Werte) und werden nach dem erneuten Verbinden nachgetragen. Beim Beenden noch nicht geschriebene Werte meldet die Statuszeile.
 - **Treiber:** SQLite ist in Python enthalten. MariaDB braucht `PyMySQL`, TimescaleDB/PostgreSQL `psycopg` (`pip install PyMySQL "psycopg[binary]"`); in der Installationsdatei sind beide enthalten. QuestDB, InfluxDB 3, VictoriaMetrics und Prometheus brauchen keine Bibliothek.
 - Für Grafana: Datenquelle *MySQL* bzw. *PostgreSQL* anlegen (QuestDB: Plugin *QuestDB* oder *PostgreSQL* auf Port 8812; InfluxDB 3: *InfluxDB* mit Abfragesprache *SQL*; VictoriaMetrics und Prometheus: *Prometheus*); die Zeitspalte ist `zeit` (InfluxDB: `time`, UTC).
-- **Grafana-Dashboard wie im Logger:** **Datei › Grafana-Dashboard exportieren …** im Konfigurationsprogramm speichert ein Dashboard als JSON-Datei; in Grafana über *Dashboards › New › Import* hochladen und die Datenquelle der Datenbank wählen. Übernommen werden Seiten (als Zeilen; Anordnung *Tabs*: nur die erste aufgeklappt), die Anordnung der Diagramme (untereinander, nebeneinander, Raster), je Diagramm die Variablen mit Farben, Y-Achsen (links/rechts, feste Grenzen, Achsenname) und BOOL als Treppenlinie, der Zeitbereich (*Fenster \[s\]*) und eine Auswahl **Projekt** oben im Dashboard – so dient ein Dashboard mehreren Anlagen mit gleicher Konfiguration. Möglich mit VictoriaMetrics, Prometheus, TimescaleDB/PostgreSQL, MariaDB, QuestDB und InfluxDB 3 (nicht SQLite). Nach Änderungen an Diagrammen erneut exportieren und beim Import überschreiben.
+- **Grafana-Dashboard wie im Logger:** **Datei › Grafana-Dashboard exportieren …** im Konfigurationsprogramm speichert ein Dashboard als JSON-Datei; in Grafana über *Dashboards › New › Import* hochladen und die Datenquelle der Datenbank wählen. Übernommen werden Seiten (als Zeilen; Anordnung *Tabs*: nur die erste aufgeklappt), die Anordnung der Diagramme (untereinander, nebeneinander, Raster), je Diagramm die Variablen mit Farben, Y-Achsen (links/rechts, feste Grenzen, Achsenname) und BOOL als Treppenlinie, der Zeitbereich (*Fenster \[s\]*) und eine Auswahl **Projekt** oben im Dashboard – so dient ein Dashboard mehreren Anlagen mit gleicher Konfiguration. Möglich mit VictoriaMetrics, Prometheus, TimescaleDB/PostgreSQL, MariaDB, QuestDB und InfluxDB 3 (nicht SQLite). Nach Änderungen an Diagrammen erneut exportieren und beim Import überschreiben. Mit *Ereignisse und Notizen mitschreiben* enthält das Dashboard die Markierung **Ereignisse**: Trigger und Notizen als senkrechte Linie bzw. Bereich (kommt bis geht) in allen Diagrammen, Priorität als Tag (oben im Dashboard abschaltbar).
 - **Aktualität in Grafana:** Das Dashboard fragt alle **5 s** neu ab (kleinste Vorgabe von Grafana). VictoriaMetrics zeigt in Abfragen die **letzten 30 s** noch nicht an. Für die laufende Anzeige ist der Webserver des Loggers gedacht; wer Grafana trotzdem schneller will, stellt *optional* um: in Grafana `min_refresh_interval = 1s` (`grafana.ini` bzw. `GF_DASHBOARDS_MIN_REFRESH_INTERVAL`) und die Aktualisierung des Dashboards oben rechts, bei VictoriaMetrics den Startparameter `-search.latencyOffset=2s`. In `docker/docker-compose.yml` stehen beide Zeilen auskommentiert bereit.
 - **Testumgebung:** Im Ordner `docker` startet `docker compose up -d` TimescaleDB, QuestDB, InfluxDB 3 Core, VictoriaMetrics, Prometheus und Grafana mit fertig eingerichteten Datenquellen (Zugangsdaten in `docker/.env`). SQLite-Dateien lassen sich mit dem SQLite-Plugin von Grafana lesen.
 
