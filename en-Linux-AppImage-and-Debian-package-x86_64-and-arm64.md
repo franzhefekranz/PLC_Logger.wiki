@@ -303,7 +303,9 @@ A firewall such as `ufw` does not help here: Docker adds published ports to the 
   polkit.addRule(function(action, subject) {
       if (subject.isInGroup("netdev") &&
           (action.id.indexOf("org.freedesktop.NetworkManager.") == 0 ||
-           action.id.indexOf("org.freedesktop.timedate1.") == 0)) {
+           action.id.indexOf("org.freedesktop.timedate1.") == 0 ||
+           action.id.indexOf("org.freedesktop.login1.power-off") == 0 ||
+           action.id.indexOf("org.freedesktop.login1.reboot") == 0)) {
           return polkit.Result.YES;
       }
   });
@@ -313,7 +315,7 @@ A firewall such as `ufw` does not help here: Docker adds published ports to the 
   sudo usermod -aG netdev benutzer          # then log out and in again
   ```
 
-  Switching the logger service (page *Logger*) and shutting down still need root.
+  This also allows **Restart** and **Shut down**. Switching the logger service (page *Logger*) still needs root.
 
 - Rotate the picture by 180°: add `Environment=QT_QPA_EGLFS_ROTATION=180`. If the panel does not start (`journalctl -u plc-netzwerk`), add `Environment=QT_QPA_PLATFORM=linuxfb`. Without a graphics driver (no `/dev/dri/card…`) the panel uses `linuxfb` by itself. By hand (without service): `sudo plc-netzwerk` – on the text console, via SSH or from a terminal in the remote desktop, the panel always appears full screen on the Pi's display (`sudo timeout 600 plc-netzwerk` ends it after 10 minutes by itself). As a window in the remote desktop: `sudo plc-netzwerk --fenster`.
 
