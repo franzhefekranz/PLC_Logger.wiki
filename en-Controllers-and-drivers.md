@@ -6,8 +6,8 @@ Each controller of the configuration has exactly one driver. It defines which co
 
 | Driver | Tested |
 |----|----|
-| `s7` | **With a controller** (S7-300/400, also ring buffer; Windows and Raspberry Pi with Ubuntu 24.04); automatically against the S7 server of python-snap7 (single values, bits, blocks, ring buffer). |
-| `clx` | **With a controller** (normal reading and blocks; Windows and Raspberry Pi with Ubuntu 24.04; ControlLogix also with the macOS app on a Mac Neo); the ring buffer only against a simulated libplctag. |
+| `s7` | **With a controller** (S7-300/400, also ring buffer; Windows and Raspberry Pi with Ubuntu 24.04); on Linux (Ubuntu Studio) with PLCSIM via NetToPLCsim; automatically against the S7 server of python-snap7 (single values, bits, blocks, ring buffer). |
+| `clx` | **With a controller** (normal reading and blocks; Windows and Raspberry Pi with Ubuntu 24.04; ControlLogix also on Linux (Ubuntu Studio) and with the macOS app on a Mac Neo); the ring buffer only against a simulated libplctag. |
 | `tia` | **With a PLC:** S7-1516-3 PN/DP, firmware 2.9: memory bits/words (M) read successfully (feedback from the SPS-Forum); optimized DBs on a real CPU not yet tried. **With S7-PLCSIM Advanced** (simulated S7-1500) tried successfully: without PUT/GET, with TLS, variable list from the CPU, reading from two optimized DBs, ring buffer by its name, different access levels of the CPU without password (reading or message). Not yet tried: login with password, S7-1200. Automatically: ring buffer with absolute address against the S7CommPlus emulator of s7commplus, with a name (optimized) against a simulated controller. |
 | `modbus` | Automatically against the Modbus TCP server of pymodbus (all four tables, bits, REAL/DINT, word order). |
 | `opcua` | **Over the network against the logger's own OPC UA server** (Raspberry Pi as server, PC as client): selection dialog, cyclic read, subscription, reconnect after a server failure, Basic256Sha256 (sign and encrypt) with login. Not yet tried: array as block, the server of a real PLC. Automatically against an OPC UA server of asyncua (numbers, BOOL, array as block). |
