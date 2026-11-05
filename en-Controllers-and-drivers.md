@@ -10,7 +10,7 @@ Each controller of the configuration has exactly one driver. It defines which co
 | `clx` | **With a controller** (normal reading and blocks; Windows and Raspberry Pi with Ubuntu 24.04); the ring buffer only against a simulated libplctag. |
 | `tia` | **With S7-PLCSIM Advanced** (simulated S7-1500) tried successfully: without PUT/GET, with TLS, variable list from the CPU, reading from two optimized DBs, ring buffer by its name, different access levels of the CPU without password (reading or message). Not yet tried: login with password, real CPU. Automatically: ring buffer with absolute address against the S7CommPlus emulator of s7commplus, with a name (optimized) against a simulated controller. |
 | `modbus` | Automatically against the Modbus TCP server of pymodbus (all four tables, bits, REAL/DINT, word order). |
-| `opcua` | Automatically against an OPC UA server of asyncua (numbers, BOOL, array as block). |
+| `opcua` | **Over the network against the logger's own OPC UA server** (Raspberry Pi as server, PC as client): selection dialog, cyclic read, subscription, reconnect after a server failure, Basic256Sha256 (sign and encrypt) with login. Not yet tried: array as block, the server of a real PLC. Automatically against an OPC UA server of asyncua (numbers, BOOL, array as block). |
 | `logo`, `pccc`, `modbus_rtu`, `ads`, `slmp`, `fins`, `kvhostlink`, `toyopuc`, `s5as511` | Not yet tried with a controller or a simulator. Experience reports and error reports (e.g. via GitHub) are welcome. |
 
 ## Driver `s7` – Siemens S7 (PUT/GET, snap7)
