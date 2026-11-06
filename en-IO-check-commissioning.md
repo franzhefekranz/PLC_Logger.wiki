@@ -35,7 +35,15 @@ Opening:
 | Controller | Controller, PLC, Steuerung – name of the controller in the configuration; empty = first |
 | Measuring range | Range / Messbereich (e.g. `0 … 10 bar`, `4-20 mA`) or separate *Eng min/max*, *Unit*; raw values with *Raw min/max* (default 0 … 27648) |
 
-If type and data type are missing, they are derived from the address: `E0.0`/`%I0.0` = digital input, `A4.0`/`%Q4.0` = digital output, `EW256`/`%IW256`/`PEW256` = analog input, `AW`/`%QW` = analog output. For the driver `s7` `%` and `P` are removed, for `ads` the TwinCAT notation (`%IX0.1`) and for `tia` the symbol name (`IArea.<Name>`) is used. Rows without address (intermediate headings) and duplicate addresses are skipped. On a second import the list can be replaced or extended. The message after the import names the recognized columns.
+If type and data type are missing, they are derived from the address: `E0.0`/`%I0.0` = digital input, `A4.0`/`%Q4.0` = digital output, `EW256`/`%IW256`/`PEW256` = analog input, `AW`/`%QW` = analog output. For the driver `s7` `%` and `P` are removed, for `ads` the TwinCAT notation (`%IX0.1`) and for `tia` the symbol name (`IArea.<Name>`) is used. Rows without address (intermediate headings) and duplicate addresses are skipped. The message after the import names the recognized columns.
+
+**Taking over a changed IO list:** if a list already exists, a second import asks:
+
+- **Update list** (default) – the new list applies: changed symbols, comments, device tags, groups and measuring ranges, new and removed signals. **Status, check time, checker, remark and test points** are kept for all signals with the same address (also in a different notation, e.g. `%I0.0` instead of `E0.0`). The message names the number of test entries taken over and the signals that are no longer in the list.
+- **Replace** – the new list without the previous test entries.
+- **Add** – only add signals with new addresses.
+
+Single changes can be made directly in the table without an import (see below).
 
 **Own column headings:** **Columns …** lists per field the headings it is looked for in the list (several separated by commas; case, spaces and special characters do not matter). If a column is called e.g. “I/O” or “Plain text” in your own lists, enter it here once. **An empty field switches the column off:** it is neither imported nor shown in the signal list (e.g. device tag or controller if they do not exist). The address is required. **Default** restores the built-in names. The setting applies to all test files of this user.
 
@@ -45,7 +53,7 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 
 - **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **Reset** (Ctrl+0) – for the selected rows. Time and checker are entered.
 - **Checked by: …** in the toolbar sets who is entered when signals are checked off on the PC: full name (e.g. “John Smith”) or initials (“JS”). The default is the Windows or Linux user logged in; an empty field restores it. The setting applies to all test progress files of this user; on smartphone and tablet the login name in the web server is used.
-- The **remark** can be edited directly in the table by double-click.
+- **Address, symbol, comment, device tag, group** and **remark** can be changed directly in the table by double-click (or F2), e.g. when a device tag has changed; the test entry is kept. A **new address** must not exist yet; if the area changes (e.g. `E` → `A`), type and data type are derived again. If the signal has already been checked, the IO check asks whether the test entry is reset (*Yes*: check again; *No*: keep it, e.g. for a typo in the list). Addresses from scan ranges result from the range. Edited signals from scan ranges are also saved with the test progress file.
 - **Check off signals automatically** (optional, off): a signal with status *open* becomes OK as soon as a digital signal has changed 0→1→0 (sensor actuated and released) or an analog input has passed the wire break test (see below). Only signals in the IO list or a scan range are checked off; the list therefore determines which signals are to be tested.
 
 ## What has moved? (swapped signals)
