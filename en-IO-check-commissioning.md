@@ -90,7 +90,7 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 
 ## Saving and result
 
-**Save** stores the test progress as `*.iocheck.json` (signals, status, remarks, test points, scan ranges, options). After the first save, every change is saved immediately – you can stop at any time and continue the next day with **Open …**. **Export result …** writes the list with status, check time, checker, remark and test points as Excel or CSV file.
+**Save** stores the test progress as `*.iocheck.json` (signals, status, remarks, test points, scan ranges, options). After the first save, every change is saved immediately – you can stop at any time and continue the next day with **Open …**. **Export result …** writes the list with status, check time, checker, remark and test points as Excel or CSV file; in Excel with the colours of the signal list (rows green/red/grey per status, status bold in colour).
 
 ## Checking on a smartphone or tablet
 
