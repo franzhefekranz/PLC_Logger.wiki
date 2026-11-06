@@ -116,7 +116,7 @@ timedatectl                                  # Zeitzone und „System clock sync
 **3. Logger installieren** (Versionsnummer anpassen):
 
 ``` console
-VER=3.13.0
+VER=3.14.0
 wget https://github.com/franzhefekranz/PLC_Logger/releases/download/v$VER/plc-datenlogger_${VER}_arm64.deb
 sudo apt install ./plc-datenlogger_${VER}_arm64.deb
 ```
