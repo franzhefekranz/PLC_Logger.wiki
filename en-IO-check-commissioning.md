@@ -43,7 +43,8 @@ If type and data type are missing, they are derived from the address: `E0.0`/`%I
 
 The table shows per signal the status, live value (digital: LED and 0/1; analog: value in engineering units and raw value), address, symbol, comment, device tag, group, type, check time, checker and remark. A change flashes yellow briefly. Above the table: search field, filters for group, type and status and the progress (“312 of 480 checked – 305 OK, 4 faults, 3 skipped”).
 
-- **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **Reset** (Ctrl+0) – for the selected rows. Time and checker (Windows or Linux user) are entered.
+- **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **Reset** (Ctrl+0) – for the selected rows. Time and checker are entered.
+- **Checked by: …** in the toolbar sets who is entered when signals are checked off on the PC: full name (e.g. “John Smith”) or initials (“JS”). The default is the Windows or Linux user logged in; an empty field restores it. The setting applies to all test progress files of this user; on smartphone and tablet the login name in the web server is used.
 - The **remark** can be edited directly in the table by double-click.
 - **Check off signals automatically** (optional, off): a signal with status *open* becomes OK as soon as a digital signal has changed 0→1→0 (sensor actuated and released) or an analog input has passed the wire break test (see below). Only signals in the IO list or a scan range are checked off; the list therefore determines which signals are to be tested.
 
@@ -120,12 +121,12 @@ The technician at the machine sees live what arrives and checks off right there;
 <figcaption>First page of an acceptance protocol.</figcaption>
 </figure>
 
-**Protocol (PDF) …** creates the acceptance protocol and opens it:
+**Protocol (PDF) …** creates the acceptance protocol and opens it. The arrow on the button offers **Landscape** (A4 landscape, more room for symbol, comment and remark); the choice is remembered and also applies to **PDF** on the mobile page.
 
 - Header: project, test progress file, controllers, test period and result (checked in %, OK, faults, skipped, open); above it the customer logo and logo of the configuration.
 - **Summary** per signal type and per group, **checkers** with the number of checked signals (PC user or login name in the web server).
 - **Faults and open signals** – the remaining items.
-- **All signals** per group with address, symbol, comment, device tag, type, status, check time, checker and remark or test points of the analog values.
+- **All signals** per group with address, symbol, comment, device tag, type, status, check date (without time), checker and remark or test points of the analog values. Comment and remark are printed on several lines, other long entries are shortened (“…”).
 - **Confirmation:** signature fields for the checker and the acceptance (customer).
 
 From scan ranges only edited signals appear. The protocol is created without additional programs (like the PDF reports); characters outside the Western European character set appear as “?”. The texts in the protocol follow the language of the program.

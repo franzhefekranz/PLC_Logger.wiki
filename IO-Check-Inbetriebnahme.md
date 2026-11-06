@@ -43,7 +43,8 @@ Fehlen Typ und Datentyp, werden sie aus der Adresse abgeleitet: `E0.0`/`%I0.0` =
 
 Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wert in technischer Einheit und Rohwert), Adresse, Symbol, Kommentar, BMK, Gruppe, Typ, Prüfzeit, Prüfer und Bemerkung. Ein Wechsel leuchtet kurz gelb auf. Über der Tabelle: Suchfeld, Filter nach Gruppe, Typ und Status sowie der Fortschritt („312 von 480 geprüft – 305 OK, 4 Fehler, 3 übersprungen“).
 
-- **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **Zurücksetzen** (Strg+0) – für die markierten Zeilen. Zeit und Prüfer (Windows- bzw. Linux-Benutzer) werden eingetragen.
+- **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **Zurücksetzen** (Strg+0) – für die markierten Zeilen. Zeit und Prüfer werden eingetragen.
+- **Prüfer: …** in der Werkzeugleiste legt fest, wer beim Abhaken am PC eingetragen wird: Klartextname (z. B. „Max Mustermann“) oder Kürzel („MM“). Vorgabe ist der angemeldete Windows- bzw. Linux-Benutzer; ein leeres Feld stellt ihn wieder her. Die Einstellung gilt für alle Prüfstände dieses Benutzers; auf Smartphone und Tablet gilt der Anmeldename im Webserver.
 - Die **Bemerkung** lässt sich per Doppelklick direkt in der Tabelle bearbeiten.
 - **Signale automatisch abhaken** (optional, aus): Ein Signal mit Status *offen* wird OK, sobald ein Digitalsignal 0→1→0 gewechselt hat (Sensor betätigt und losgelassen) bzw. ein Analogeingang die Drahtbruchprüfung bestanden hat (siehe unten). Abgehakt werden nur Signale, die in der IO-Liste bzw. einem Scan-Bereich stehen; welche Signale zu prüfen sind, bestimmt also die Liste.
 
@@ -126,12 +127,12 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 <figcaption>Erste Seite eines Abnahmeprotokolls.</figcaption>
 </figure>
 
-**Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es:
+**Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es. Über den Pfeil am Knopf lässt sich **Querformat** wählen (A4 quer, mehr Platz für Symbol, Kommentar und Bemerkung); die Wahl wird gemerkt und gilt auch für **PDF** auf der Mobilseite.
 
 - Kopf: Projekt, Prüfstand, Steuerungen, Prüfzeitraum und Ergebnis (geprüft in %, OK, Fehler, übersprungen, offen); darüber Kundenlogo und Logo der Konfiguration.
 - **Zusammenfassung** je Signalart und je Gruppe, **Prüfer** mit Anzahl der geprüften Signale (PC-Benutzer bzw. Anmeldename im Webserver).
 - **Fehler und offene Signale** – die Restpunkte.
-- **Alle Signale** je Gruppe mit Adresse, Symbol, Kommentar, BMK, Typ, Status, Prüfzeit, Prüfer und Bemerkung bzw. Messpunkten der Analogwerte.
+- **Alle Signale** je Gruppe mit Adresse, Symbol, Kommentar, BMK, Typ, Status, Prüfdatum (ohne Uhrzeit), Prüfer und Bemerkung bzw. Messpunkten der Analogwerte. Kommentar und Bemerkung werden mehrzeilig gedruckt, andere zu lange Einträge gekürzt („…“).
 - **Bestätigung:** Unterschriftsfelder für Prüfer und Abnahme (Auftraggeber).
 
 Aus Scan-Bereichen erscheinen nur bearbeitete Signale. Das Protokoll entsteht ohne Zusatzprogramm (wie die PDF-Berichte); Zeichen außerhalb des westeuropäischen Zeichensatzes erscheinen als „?“.
