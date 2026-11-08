@@ -22,6 +22,7 @@ Er ersetzt die früheren Einzelprogramme *S7 Datenlogger*, *TIA Datenlogger* und
 | `pccc` | Allen-Bradley MicroLogix 1100/1400, SLC 5/05 (EtherNet/IP, PCCC) | pycomm3; `N7:0`, `F8:2`, `B3:0/5`, `T4:0.ACC` |
 | `ads` | Beckhoff TwinCAT 2/3 über ADS (AMS/TCP) | keine Zusatzbibliothek; `MAIN.fTemperatur`, `GVL.aWerte[3]`, `%MW10`; Auswahl aus der Symboltabelle |
 | `fins` | Omron CJ, CS, CP, NJ/NX über FINS/TCP oder FINS/UDP | keine Zusatzbibliothek; `D100`, `W10`, `CIO0.05`, `E0_100` |
+| `mqtt` | MQTT-Broker: Sensoren, IoT-Geräte, Node-RED, Steuerungen mit MQTT | paho-mqtt; Topic wie `halle1/temperatur`, Zahl in JSON `tele/sonoff/SENSOR|AM2301.Temperature`; Auswahl durch Mithören |
 
 Weitere Treiber lassen sich **ohne Änderung des Programms** ergänzen: Eine Python-Datei im Ordner `treiber` des Datenordners genügt (siehe [Treiber entwickeln](Treiber-entwickeln)).
 

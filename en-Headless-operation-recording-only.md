@@ -15,4 +15,4 @@ Without user interface the logger only records: reading from the controllers, fo
 
 ---
 
-← [OPC UA server](en-OPC-UA-server) · [Database recording](en-Database-recording) →
+← [MQTT](en-MQTT) · [Database recording](en-Database-recording) →

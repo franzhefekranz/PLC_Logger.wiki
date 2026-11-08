@@ -12,6 +12,7 @@ Jede Steuerung der Konfiguration hat genau einen Treiber. Er legt fest, welche V
 | `modbus` | Automatisch gegen den Modbus-TCP-Server von pymodbus (alle vier Tabellen, Bits, REAL/DINT, Wortfolge). |
 | `opcua` | **Über das Netz gegen den OPC-UA-Server des Loggers** (Raspberry Pi als Server, Kubuntu in einer virtuellen Maschine als Client): Auswahldialog, zyklisch lesen, Subscription, Wiederverbinden nach Ausfall des Servers, Basic256Sha256 (signieren und verschlüsseln) mit Anmeldung. Noch nicht erprobt: Array als Block, Server einer echten Steuerung. Automatisch gegen einen OPC-UA-Server von asyncua (Zahlen, BOOL, Array als Block). |
 | `ads` | **Mit TwinCAT 3.1.4026.25** auf demselben Rechner (Windows, Anmeldung beim lokalen AMS-Router, ohne Route): Symbolauswahl, Lesen und Aufzeichnen, auch mit einem großen Projekt; ebenso eine entfernte Steuerung über eine Route (Rückmeldungen aus dem SPS-Forum). Noch nicht erprobt: TwinCAT 2. |
+| `mqtt` | Automatisch gegen Mosquitto und einen Test-Broker: Topics, JSON-Pfade, Höchstalter, Anmeldung, Wiederverbinden, Auswahl durch Mithören; ebenso der MQTT-Ausgang mit Home-Assistant-Discovery. Noch nicht erprobt: Home Assistant selbst. |
 | `logo`, `pccc`, `modbus_rtu`, `slmp`, `fins`, `kvhostlink`, `toyopuc`, `s5as511` | Noch weder mit Steuerung noch mit Simulator erprobt. Erfahrungen und Fehlermeldungen (z. B. über GitHub) sind willkommen. |
 
 ## Treiber `s7` – Siemens S7 (PUT/GET, snap7)
@@ -439,6 +440,36 @@ Verbindungsparameter
 - Die PG-Schnittstelle ist langsam (9600 Baud, Quittungsverkehr): Ein Auftrag dauert etwa 50–100 ms. Für viele Werte ein Intervall von 1 s oder mehr wählen und Werte möglichst zusammenhängend anlegen.
 - Solange der Logger liest, ist die PG-Schnittstelle belegt – zum Programmieren mit STEP 5 den Logger stoppen.
 - Fehlt ein Datenbaustein, meldet die Variable „DB… nicht vorhanden“; Adressen hinter dem Ende des DB „Adresse außerhalb von DB…“.
+
+## Treiber `mqtt` – MQTT-Broker
+
+Zeichnet Werte auf, die Geräte an einen **MQTT-Broker** senden (z. B. Mosquitto, den Broker von Home Assistant, Node-RED, HiveMQ): Sensoren und IoT-Geräte (Tasmota, Shelly, ESPHome), Steuerungen mit MQTT-Bibliothek (z. B. S7-1500 mit LMQTT, Codesys, Node-RED als Brücke). Bibliothek: `paho-mqtt`. Die Werte lassen sich mit allen anderen Steuerungen in **einer** Aufzeichnung mischen.
+
+| Parameter | Bedeutung |
+|----|----|
+| Broker (Host), Port | Rechnername oder IP-Adresse des Brokers; Port 1883 (mit TLS meist 8883). |
+| TLS | Verschlüsselte Verbindung. |
+| Benutzer, Passwort | Anmeldung am Broker; leer = ohne Anmeldung. |
+| Zertifikat prüfen, CA-Zertifikat (Erweitert) | Bei TLS: Zertifikat des Brokers prüfen (aus = auch selbstsignierte annehmen); eigene Zertifizierungsstelle als Datei, leer = Zertifikate des Systems. |
+| Client-ID, QoS (Erweitert) | Leer = automatisch; QoS der Abonnements (0, 1, 2). |
+| Höchstalter eines Werts (Erweitert) | Werte, die länger nicht gekommen sind, gelten als „kein Wert“ (Sender ausgefallen); 0 = unbegrenzt. |
+| Zeitlimit (Erweitert) | Wartezeit auf die Antwort des Brokers beim Verbinden (5 s). |
+
+Verbindungsparameter
+
+**Adressen:** das **Topic**, bei JSON-Nachrichten mit `|` und dem Pfad zur Zahl:
+
+| Adresse | Nachricht |
+|----|----|
+| `halle1/temperatur` | `21.5` (auch `21,5`; `true`/`false`, `on`/`off`, `ein`/`aus` → 1/0) |
+| `tele/sonoff/SENSOR|AM2301.Temperature` | `{"AM2301": {"Temperature": 21.5, "Humidity": 40}}` |
+| `werte|daten[2].wert` | Listenelement 2 (ab 0) von `daten`, darin `wert` |
+
+Platzhalter (`+`, `#`) sind in einer Variable nicht erlaubt. Typen: `REAL`, `LREAL`, `BOOL`, `INT`, `DINT` (gelesen wird immer als Zahl).
+
+**Ablauf:** Der Treiber abonniert alle Topics und liefert in jedem Lesezyklus den zuletzt empfangenen Wert. Bis zur ersten Nachricht hat eine Variable keinen Wert; vom Broker gespeicherte Nachrichten (*retained*) kommen sofort. Bricht die Verbindung ab, zeigt die Status-LED den Fehler und der Logger verbindet neu.
+
+**Topics vom Broker …** hört eine einstellbare Zeit (Vorgabe 5 s) auf einen Filter (`#` = alles, `halle1/#` = alles unter `halle1`) und listet die empfangenen Zahlen – bei JSON-Nachrichten jede Zahl einzeln mit Pfad. Abhaken, **Auswahl übernehmen**.
 
 ---
 

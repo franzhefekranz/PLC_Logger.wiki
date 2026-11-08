@@ -15,4 +15,4 @@ Ohne Oberfläche zeichnet der Logger nur auf: Lesen aus den Steuerungen, Formeln
 
 ---
 
-← [OPC-UA-Server](OPC-UA-Server) · [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) →
+← [MQTT](MQTT) · [Datenbank-Aufzeichnung](Datenbank-Aufzeichnung) →

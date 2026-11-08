@@ -12,6 +12,7 @@ Each controller of the configuration has exactly one driver. It defines which co
 | `modbus` | Automatically against the Modbus TCP server of pymodbus (all four tables, bits, REAL/DINT, word order). |
 | `opcua` | **Over the network against the logger's own OPC UA server** (Raspberry Pi as server, Kubuntu in a virtual machine as client): selection dialog, cyclic read, subscription, reconnect after a server failure, Basic256Sha256 (sign and encrypt) with login. Not yet tried: array as block, the server of a real PLC. Automatically against an OPC UA server of asyncua (numbers, BOOL, array as block). |
 | `ads` | **With TwinCAT 3.1.4026.25** on the same computer (Windows, registration with the local AMS router, without route): symbol selection, reading and recording, also with a large project; likewise a remote controller via a route (feedback from the SPS-Forum). Not yet tried: TwinCAT 2. |
+| `mqtt` | Automatically against Mosquitto and a test broker: topics, JSON paths, maximum age, login, reconnecting, selection by listening; likewise the MQTT output with Home Assistant discovery. Not yet tried: Home Assistant itself. |
 | `logo`, `pccc`, `modbus_rtu`, `slmp`, `fins`, `kvhostlink`, `toyopuc`, `s5as511` | Not yet tried with a controller or a simulator. Experience reports and error reports (e.g. via GitHub) are welcome. |
 
 ## Driver `s7` – Siemens S7 (PUT/GET, snap7)
@@ -409,6 +410,36 @@ Connection parameters
 - The PG interface is slow (9600 baud, handshaking): one job takes about 50–100 ms. For many values choose an interval of 1 s or more and create values as contiguously as possible.
 - While the logger is reading, the PG interface is occupied – stop the logger to program with STEP 5.
 - If a data block is missing, the variable reports “DB… does not exist”; addresses beyond the end of the DB “address outside DB…”.
+
+## Driver `mqtt` – MQTT broker
+
+Records values that devices send to an **MQTT broker** (e.g. Mosquitto, the Home Assistant broker, Node-RED, HiveMQ): sensors and IoT devices (Tasmota, Shelly, ESPHome), controllers with an MQTT library (e.g. S7-1500 with LMQTT, Codesys, Node-RED as a bridge). Library: `paho-mqtt`. The values can be mixed with all other controllers in **one** recording.
+
+| Parameter | Meaning |
+|----|----|
+| Broker (host), Port | Host name or IP address of the broker; port 1883 (with TLS usually 8883). |
+| TLS | Encrypted connection. |
+| User, Password | Login at the broker; empty = without login. |
+| Check certificate, CA certificate (Advanced) | With TLS: verify the broker's certificate (off = also accept self-signed ones); own certificate authority as a file, empty = certificates of the system. |
+| Client ID, QoS (Advanced) | Empty = automatic; QoS of the subscriptions (0, 1, 2). |
+| Maximum age of a value (Advanced) | Values that have not arrived for longer count as “no value” (sender failed); 0 = unlimited. |
+| Timeout (Advanced) | Time to wait for the broker's answer when connecting (5 s). |
+
+Connection parameters
+
+**Addresses:** the **topic**, for JSON messages with `|` and the path to the number:
+
+| Address | Message |
+|----|----|
+| `hall1/temperature` | `21.5` (also `21,5`; `true`/`false`, `on`/`off` → 1/0) |
+| `tele/sonoff/SENSOR|AM2301.Temperature` | `{"AM2301": {"Temperature": 21.5, "Humidity": 40}}` |
+| `values|data[2].value` | list element 2 (from 0) of `data`, in it `value` |
+
+Wildcards (`+`, `#`) are not allowed in a variable. Types: `REAL`, `LREAL`, `BOOL`, `INT`, `DINT` (always read as a number).
+
+**Operation:** the driver subscribes to all topics and returns the last received value in every read cycle. Until the first message a variable has no value; messages stored by the broker (*retained*) arrive immediately. If the connection breaks, the status LED shows the error and the logger reconnects.
+
+**Topics from broker …** listens for an adjustable time (default 5 s) to a filter (`#` = everything, `hall1/#` = everything below `hall1`) and lists the received numbers – for JSON messages each number separately with its path. Tick them and click **Apply selection**.
 
 ---
 

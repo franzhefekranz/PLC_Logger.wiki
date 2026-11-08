@@ -19,6 +19,7 @@
   pip install pycomm3                                     # driver clx (tag list), driver pccc
   pip install pymodbus pyserial                           # driver modbus_rtu
   pip install asyncua                                     # driver opcua
+  pip install paho-mqtt                                   # driver mqtt, MQTT output
   pip install pyserial                                    # driver s5as511
   pip install cryptography                                # web server with HTTPS
   ```

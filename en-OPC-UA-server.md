@@ -36,4 +36,4 @@ The NodeId of a variable is its name (`ns=<index>;s=<name>`; the client gets the
 
 ---
 
-← [Web server (charts in the browser)](en-Web-server-charts-in-the-browser) · [Headless operation (recording only)](en-Headless-operation-recording-only) →
+← [Web server (charts in the browser)](en-Web-server-charts-in-the-browser) · [MQTT](en-MQTT) →

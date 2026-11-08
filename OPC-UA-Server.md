@@ -36,4 +36,4 @@ Die NodeId einer Variable ist ihr Name (`ns=<Index>;s=<Name>`; den Index liefert
 
 ---
 
-← [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser) · [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung) →
+← [Webserver (Diagramme im Browser)](Webserver-Diagramme-im-Browser) · [MQTT](MQTT) →
