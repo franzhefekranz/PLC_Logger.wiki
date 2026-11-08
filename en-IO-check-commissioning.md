@@ -119,7 +119,7 @@ The technician at the machine sees live what arrives and checks off right there;
 </figure>
 
 - The selected signal is *expected* on this device: if another digital input changes, the warning “Swapped?” appears and the device vibrates.
-- The **checker** is the **login name** in the web server (create users in the configuration program, see [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login)); it appears in the list, the result and the protocol. Without login “Web (Zugriffscode)” or “Web (IP address)” is entered – then anybody in the network can change the status, so create users.
+- The **checker** is the **login name** in the web server (create users in the configuration program, see [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login)); it appears in the list, the result and the protocol. Without login “Web (Zugriffscode)” or “Web (IP address)” is entered – then anybody in the network can change the status, so create users. Users with the right **read** see list, matrix, values, photos and the protocol but cannot change anything (no status buttons, remarks, test points or photos).
 - **📷 Photo** takes a photo of the selected signal with the camera, **🖼 Choose image** takes one from the gallery. The image is scaled down on the device to at most 1600 pixels (saves data volume) and saved in the photo folder of the test progress file on the PC; the thumbnails appear below the remark field (tap: large, **×**: remove). The test progress file must have been saved on the PC.
 - **PDF** at the top right opens the acceptance protocol on the device.
 - The IO check window on the PC takes over and saves the changes; it must stay open for this.

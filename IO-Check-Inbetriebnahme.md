@@ -125,7 +125,7 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 </figure>
 
 - Das gewählte Signal gilt auf diesem Gerät als *erwartet*: Wechselt ein anderer Digitaleingang, erscheint die Warnung „Vertauschung?“ und das Gerät vibriert.
-- **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen.
+- **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen. Benutzer mit dem Recht **lesen** sehen Liste, Matrix, Werte, Fotos und das Protokoll, können aber nichts ändern (keine Statusknöpfe, Bemerkungen, Messpunkte oder Fotos).
 - **📷 Foto** nimmt mit der Kamera ein Foto zum gewählten Signal auf, **🖼 Bild wählen** nimmt eines aus der Galerie. Das Bild wird auf dem Gerät auf höchstens 1600 Pixel verkleinert (spart Datenvolumen) und im Fotoordner des Prüfstands am PC gespeichert; die Vorschaubilder erscheinen unter dem Bemerkungsfeld (Antippen: groß, **×**: entfernen). Der Prüfstand muss am PC gespeichert sein.
 - **PDF** oben rechts öffnet das Abnahmeprotokoll auf dem Gerät.
 - Die Änderungen übernimmt das IO-Check-Fenster am PC und speichert sie; es muss dafür geöffnet bleiben.
