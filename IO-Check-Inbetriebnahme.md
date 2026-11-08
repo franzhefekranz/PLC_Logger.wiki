@@ -54,6 +54,7 @@ Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wer
 - **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **Zurücksetzen** (Strg+0) – für die markierten Zeilen. Zeit und Prüfer werden eingetragen.
 - **Prüfer: …** in der Werkzeugleiste legt fest, wer beim Abhaken am PC eingetragen wird: Klartextname (z. B. „Max Mustermann“) oder Kürzel („MM“). Vorgabe ist der angemeldete Windows- bzw. Linux-Benutzer; ein leeres Feld stellt ihn wieder her. Die Einstellung gilt für alle Prüfstände dieses Benutzers; auf Smartphone und Tablet gilt der Anmeldename im Webserver.
 - **Adresse, Symbol, Kommentar, BMK, Gruppe** und **Bemerkung** lassen sich per Doppelklick (oder F2) direkt in der Tabelle ändern, z. B. wenn sich ein BMK geändert hat; der Prüfeintrag bleibt. Eine **neue Adresse** darf es noch nicht geben; wechselt dabei der Bereich (z. B. `E` → `A`), werden Typ und Datentyp neu abgeleitet. Ist das Signal schon geprüft, fragt der IO-Check, ob der Prüfeintrag zurückgesetzt wird (*Ja*: neu prüfen; *Nein*: behalten, z. B. bei einem Schreibfehler in der Liste). Adressen aus Scan-Bereichen ergeben sich aus dem Bereich. Auch bearbeitete Signale aus Scan-Bereichen werden mit dem Prüfstand gespeichert.
+- **Fotos …** (oder Doppelklick in die Spalte *Fotos*) zeigt die Fotos des markierten Signals: **Hinzufügen …** (JPEG, PNG und andere Bildformate; Bilder über 1920 Pixel werden verkleinert), **Öffnen**, **Entfernen** (löscht die Datei). Die Spalte *Fotos* zeigt die Anzahl. Die Bilder liegen im Ordner **\<Prüfstand\>\_fotos** neben der Prüfstand-Datei (`Anlage.iocheck.json` → `Anlage_fotos`), der Prüfstand muss daher gespeichert sein; *Speichern unter* kopiert sie in den neuen Ordner. Am Smartphone geht es direkt mit der Kamera (siehe unten).
 - **Signale automatisch abhaken** (optional, aus): Ein Signal mit Status *offen* wird OK, sobald ein Digitalsignal 0→1→0 gewechselt hat (Sensor betätigt und losgelassen) bzw. ein Analogeingang die Drahtbruchprüfung bestanden hat (siehe unten). Abgehakt werden nur Signale, die in der IO-Liste bzw. einem Scan-Bereich stehen; welche Signale zu prüfen sind, bestimmt also die Liste.
 
 ## Was hat sich bewegt? (Vertauschungen)
@@ -125,6 +126,7 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 
 - Das gewählte Signal gilt auf diesem Gerät als *erwartet*: Wechselt ein anderer Digitaleingang, erscheint die Warnung „Vertauschung?“ und das Gerät vibriert.
 - **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen.
+- **📷 Foto** nimmt mit der Kamera ein Foto zum gewählten Signal auf, **🖼 Bild wählen** nimmt eines aus der Galerie. Das Bild wird auf dem Gerät auf höchstens 1600 Pixel verkleinert (spart Datenvolumen) und im Fotoordner des Prüfstands am PC gespeichert; die Vorschaubilder erscheinen unter dem Bemerkungsfeld (Antippen: groß, **×**: entfernen). Der Prüfstand muss am PC gespeichert sein.
 - **PDF** oben rechts öffnet das Abnahmeprotokoll auf dem Gerät.
 - Die Änderungen übernimmt das IO-Check-Fenster am PC und speichert sie; es muss dafür geöffnet bleiben.
 
@@ -135,13 +137,14 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 <figcaption>Erste Seite eines Abnahmeprotokolls.</figcaption>
 </figure>
 
-**Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es. Über den Pfeil am Knopf lässt sich **Querformat** wählen (A4 quer, mehr Platz für Symbol, Kommentar und Bemerkung); die Wahl wird gemerkt und gilt auch für **PDF** auf der Mobilseite.
+**Protokoll (PDF) …** erzeugt das Abnahmeprotokoll und öffnet es. Über den Pfeil am Knopf lässt sich **Querformat** wählen (A4 quer, mehr Platz für Symbol, Kommentar und Bemerkung) und **Fotos anhängen** ab- oder einschalten (Vorgabe: an); beide Einstellungen werden gemerkt und gelten auch für **PDF** auf der Mobilseite.
 
 - Kopf: Projekt, Prüfstand, Steuerungen, Prüfzeitraum und Ergebnis (geprüft in %, OK, Fehler, übersprungen, offen); darüber Kundenlogo und Logo der Konfiguration.
 - **Zusammenfassung** je Signalart und je Gruppe, **Prüfer** mit Anzahl der geprüften Signale (PC-Benutzer bzw. Anmeldename im Webserver).
 - **Fehler und offene Signale** – die Restpunkte.
 - **Alle Signale** je Gruppe mit Adresse, Symbol, Kommentar, BMK, Typ, Status, Prüfdatum (ohne Uhrzeit), Prüfer und Bemerkung bzw. Messpunkten der Analogwerte. Kommentar und Bemerkung werden mehrzeilig gedruckt, andere zu lange Einträge gekürzt („…“).
 - **Bestätigung:** Unterschriftsfelder für Prüfer und Abnahme (Auftraggeber).
+- **Anhang: Fotos** (wenn eingeschaltet): alle Fotos fortlaufend nummeriert, zwei nebeneinander (quer: drei), darunter Signal, BMK, Status und Bemerkung; in der Spalte Bemerkung steht der Verweis („Foto 3“).
 
 Aus Scan-Bereichen erscheinen nur bearbeitete Signale. Das Protokoll entsteht ohne Zusatzprogramm (wie die PDF-Berichte); Zeichen außerhalb des westeuropäischen Zeichensatzes erscheinen als „?“.
 

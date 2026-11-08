@@ -54,6 +54,7 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 - **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **Reset** (Ctrl+0) – for the selected rows. Time and checker are entered.
 - **Checked by: …** in the toolbar sets who is entered when signals are checked off on the PC: full name (e.g. “John Smith”) or initials (“JS”). The default is the Windows or Linux user logged in; an empty field restores it. The setting applies to all test progress files of this user; on smartphone and tablet the login name in the web server is used.
 - **Address, symbol, comment, device tag, group** and **remark** can be changed directly in the table by double-click (or F2), e.g. when a device tag has changed; the test entry is kept. A **new address** must not exist yet; if the area changes (e.g. `E` → `A`), type and data type are derived again. If the signal has already been checked, the IO check asks whether the test entry is reset (*Yes*: check again; *No*: keep it, e.g. for a typo in the list). Addresses from scan ranges result from the range. Edited signals from scan ranges are also saved with the test progress file.
+- **Photos …** (or double-click in the *Photos* column) shows the photos of the selected signal: **Add …** (JPEG, PNG and other image formats; images larger than 1920 pixels are scaled down), **Open**, **Remove** (deletes the file). The *Photos* column shows the number. The images are kept in the folder **\<test progress file\>\_fotos** next to the test progress file (`Plant.iocheck.json` → `Plant_fotos`), so the file must have been saved; *Save as* copies them to the new folder. On the phone the camera can be used directly (see below).
 - **Check off signals automatically** (optional, off): a signal with status *open* becomes OK as soon as a digital signal has changed 0→1→0 (sensor actuated and released) or an analog input has passed the wire break test (see below). Only signals in the IO list or a scan range are checked off; the list therefore determines which signals are to be tested.
 
 ## What has moved? (swapped signals)
@@ -119,6 +120,7 @@ The technician at the machine sees live what arrives and checks off right there;
 
 - The selected signal is *expected* on this device: if another digital input changes, the warning “Swapped?” appears and the device vibrates.
 - The **checker** is the **login name** in the web server (create users in the configuration program, see [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login)); it appears in the list, the result and the protocol. Without login “Web (Zugriffscode)” or “Web (IP address)” is entered – then anybody in the network can change the status, so create users.
+- **📷 Photo** takes a photo of the selected signal with the camera, **🖼 Choose image** takes one from the gallery. The image is scaled down on the device to at most 1600 pixels (saves data volume) and saved in the photo folder of the test progress file on the PC; the thumbnails appear below the remark field (tap: large, **×**: remove). The test progress file must have been saved on the PC.
 - **PDF** at the top right opens the acceptance protocol on the device.
 - The IO check window on the PC takes over and saves the changes; it must stay open for this.
 
@@ -129,13 +131,14 @@ The technician at the machine sees live what arrives and checks off right there;
 <figcaption>First page of an acceptance protocol.</figcaption>
 </figure>
 
-**Protocol (PDF) …** creates the acceptance protocol and opens it. The arrow on the button offers **Landscape** (A4 landscape, more room for symbol, comment and remark); the choice is remembered and also applies to **PDF** on the mobile page.
+**Protocol (PDF) …** creates the acceptance protocol and opens it. The arrow on the button offers **Landscape** (A4 landscape, more room for symbol, comment and remark) and **Attach photos** (switch off or on, default: on); both settings are remembered and also apply to **PDF** on the mobile page.
 
 - Header: project, test progress file, controllers, test period and result (checked in %, OK, faults, skipped, open); above it the customer logo and logo of the configuration.
 - **Summary** per signal type and per group, **checkers** with the number of checked signals (PC user or login name in the web server).
 - **Faults and open signals** – the remaining items.
 - **All signals** per group with address, symbol, comment, device tag, type, status, check date (without time), checker and remark or test points of the analog values. Comment and remark are printed on several lines, other long entries are shortened (“…”).
 - **Confirmation:** signature fields for the checker and the acceptance (customer).
+- **Appendix: photos** (if switched on): all photos numbered consecutively, two side by side (landscape: three), below them signal, device tag, status and remark; the remark column contains the reference (“Photo 3”).
 
 From scan ranges only edited signals appear. The protocol is created without additional programs (like the PDF reports); characters outside the Western European character set appear as “?”. The texts in the protocol follow the language of the program.
 
