@@ -47,7 +47,7 @@ Welche Systeme passen? Wie beim AppImage braucht das Programm mindestens die gli
 
 Schritt für Schritt vom leeren Raspberry Pi 4 (oder 5) zum Dauerbetrieb: Logger ohne Oberfläche als Dienst, Werte in VictoriaMetrics, Anzeige im Browser (Webserver des Loggers, Grafana). Alles liegt auf einer **SSD am USB-3-Anschluss** – sie hält das ständige Schreiben viel besser aus als eine SD-Karte.
 
-**Welches System?** Empfohlen: **Ubuntu Server 24.04 LTS (64 Bit)** – darauf ist der Logger erprobt, Updates gibt es bis 2029. Der Pi startet **ohne Desktop**; ein Desktop (XFCE) läuft nur bei Bedarf über **Remotedesktop (xrdp)**. Auf einem angeschlossenen **Touchscreen** zeigt das **Netzwerk-Panel** die IP-Adressen und stellt Ethernet und WLAN ein (Schritt 6). Alternativen: Raspberry Pi OS Lite (64 Bit, bringt NetworkManager schon mit) oder DietPi (sehr schlank) – das `.deb` passt zu beiden, dort ist der Logger aber noch nicht erprobt.
+**Welches System?** Empfohlen: **Ubuntu Server 24.04 LTS (64 Bit)** – darauf ist der Logger erprobt, Updates gibt es bis 2029. Der Pi startet **ohne Desktop**; ein Desktop (XFCE) läuft nur bei Bedarf über **Remotedesktop (xrdp)**. Auf einem angeschlossenen **Touchscreen** zeigt das **Netzwerk-Panel** die IP-Adressen und stellt Ethernet und WLAN ein (Schritt 7). Alternativen: Raspberry Pi OS Lite (64 Bit, bringt NetworkManager schon mit) oder DietPi (sehr schlank) – das `.deb` passt zu beiden, dort ist der Logger aber noch nicht erprobt.
 
 **Hardware:** Raspberry Pi 4 mit mindestens 4 GB (2 GB genügen ohne Remotedesktop und Grafana), Netzteil 5,1 V/3 A, Kühlkörper oder Lüfter, SSD im USB-3-Gehäuse an einem **blauen** USB-Anschluss, optional ein Touchscreen (z. B. Waveshare, HDMI mit USB-Touch oder DSI).
 
@@ -71,7 +71,7 @@ ln -s /data/PLCDatenlogger ~/PLCDatenlogger      # gibt es ~/PLCDatenlogger scho
 ls -l ~/PLCDatenlogger                           # zeigt -> /data/PLCDatenlogger
 ```
 
-`nofail` sorgt dafür, dass der Pi auch ohne SSD startet. Der Link legt Konfiguration, CSV-Dateien, Archiv und Logdatei des Loggers auf die SSD (die SD-Karte nutzt sich sonst ab); die Daten von VictoriaMetrics kommen in Schritt 5 dazu. Gibt es `~/PLCDatenlogger` schon (Logger lief bereits), zuerst den Logger beenden und den Ordner umziehen:
+`nofail` sorgt dafür, dass der Pi auch ohne SSD startet. Der Link legt Konfiguration, CSV-Dateien, Archiv und Logdatei des Loggers auf die SSD (die SD-Karte nutzt sich sonst ab); die Daten von VictoriaMetrics kommen in Schritt 6 dazu. Gibt es `~/PLCDatenlogger` schon (Logger lief bereits), zuerst den Logger beenden und den Ordner umziehen:
 
 ``` console
 sudo systemctl stop plc-datenlogger              # bzw. Headless-Logger im Konfigurationsprogramm beenden
@@ -82,7 +82,7 @@ sudo systemctl start plc-datenlogger
 rm -r ~/PLCDatenlogger.alt                       # erst wenn alles läuft
 ```
 
-Der Pfad `~/PLCDatenlogger/…` bleibt dabei gleich – Dienste und Starter brauchen keine Änderung, nur im Dienst des Loggers (Schritt 4) die Zeile `RequiresMountsFor=/data`.
+Der Pfad `~/PLCDatenlogger/…` bleibt dabei gleich – Dienste und Starter brauchen keine Änderung, nur im Dienst des Loggers (Schritt 5) die Zeile `RequiresMountsFor=/data`.
 
 **2. Grundeinrichtung:**
 
@@ -93,7 +93,7 @@ timedatectl                                  # Zeitzone und „System clock sync
 
 - **Uhrzeit:** Der Pi 4 hat keine batteriegepufferte Uhr. Ohne Zeitserver stimmt die Zeit nach einem Stromausfall nicht – und damit die Zeitstempel. Im Anlagennetz ohne Internet einen erreichbaren Zeitserver eintragen (`/etc/systemd/timesyncd.conf`, Zeile `NTP=192.168.0.1`, dann `sudo systemctl restart systemd-timesyncd`) oder ein RTC-Modul verwenden.
 
-- **Netzwerk über NetworkManager:** Das Netzwerk-Panel (Schritt 6) und `nmcli` stellen Ethernet und WLAN ein. Ubuntu Server nutzt dafür zunächst systemd-networkd; umstellen (am besten mit Tastatur und Bildschirm am Pi, die SSH-Verbindung kann dabei abbrechen):
+- **Netzwerk über NetworkManager:** Das Netzwerk-Panel (Schritt 7) und `nmcli` stellen Ethernet und WLAN ein. Ubuntu Server nutzt dafür zunächst systemd-networkd; umstellen (am besten mit Tastatur und Bildschirm am Pi, die SSH-Verbindung kann dabei abbrechen):
 
   ``` console
   sudo apt install -y network-manager
@@ -113,7 +113,55 @@ timedatectl                                  # Zeitzone und „System clock sync
   sudo nmcli connection up "Wired connection 1"
   ```
 
-**3. Logger installieren** (Versionsnummer anpassen):
+**3. Remotedesktop (XFCE und xrdp)** – ein Desktop nur bei Bedarf: Der Pi startet weiter ohne Oberfläche (auf dem Display läuft das Netzwerk-Panel), am PC öffnet eine Remotedesktopverbindung eine XFCE-Sitzung auf dem Pi.
+
+*a) Pakete installieren* – mit `--no-install-recommends`, sonst holt `xfce4` den Anmeldebildschirm `lightdm` mit, der beim Start den Desktop auf dem Display des Pi öffnen würde. `xorgxrdp` ist der Grafikteil von xrdp und muss deshalb ausdrücklich dabei sein:
+
+``` console
+sudo apt update
+sudo apt install -y --no-install-recommends xfce4 xfce4-terminal xfce4-taskmanager \
+     thunar mousepad dbus-x11 xrdp xorgxrdp fonts-dejavu adwaita-icon-theme
+sudo snap install firefox                        # Browser für Grafana (optional)
+```
+
+*b) Beim Start keinen Desktop* – der Pi bleibt im Textmodus, auch wenn später doch ein Anmeldebildschirm installiert wird:
+
+``` console
+sudo systemctl set-default multi-user.target
+systemctl get-default                            # muss multi-user.target zeigen
+```
+
+*c) xrdp einrichten* – XFCE als Sitzung für den Benutzer, Zugriff auf das Zertifikat, Dienst einschalten:
+
+``` console
+echo xfce4-session > ~/.xsession                 # für jeden Benutzer, der sich anmeldet
+sudo adduser xrdp ssl-cert
+sudo systemctl enable --now xrdp
+systemctl status xrdp                            # active (running)
+```
+
+*d) Rückfrage „Authentifizierung erforderlich“ abstellen* – ohne diese Regel fragt XFCE in der Remotesitzung nach jedem Anmelden nach dem Passwort für ein „farbverwaltetes Gerät“ (colord). Datei `/etc/polkit-1/rules.d/45-xrdp-colord.rules`:
+
+``` javascript
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.color-manager.") == 0 && subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});
+```
+
+*e) Verbinden:* Am PC mit *Remotedesktopverbindung* (Windows: `mstsc`, Linux: Remmina, macOS: *Windows App*) zu `logger-kessel` (Port 3389) verbinden, Sitzung *Xorg*, Benutzer und Passwort des Pi. Die folgenden Schritte lassen sich dann bequem im Terminal der Sitzung erledigen; anschließend laufen dort Konfigurationsprogramm, Logger-Oberfläche, IO-Check und Grafana im Browser (Starter aus Schritt 6); **Datei › Headless-Logger anzeigen/beenden …** sieht den Logger-Dienst, weil er unter demselben Benutzer läuft. Abmelden über das XFCE-Menü beendet die Sitzung; nur das Fenster zu schließen lässt sie weiterlaufen (beim nächsten Verbinden geht es dort weiter).
+
+Bleibt das Fenster nach der Anmeldung schwarz oder schließt sich sofort: `~/.xsession` prüfen und die Meldungen ansehen (`cat ~/.xsession-errors`, `sudo journalctl -u xrdp-sesman`). Derselbe Benutzer darf nicht gleichzeitig am Display des Pi grafisch angemeldet sein – das ist hier wegen `multi-user.target` ohnehin nicht der Fall.
+
+*Alternative Lubuntu (LXQt):* sieht wie die Programme des Loggers aus (ebenfalls Qt), ist aber deutlich größer (viele Zusatzprogramme, eigener Anmeldebildschirm `sddm`, der wegen `multi-user.target` ungenutzt bleibt); XFCE läuft mit xrdp am zuverlässigsten. Statt a) und der ersten Zeile von c):
+
+``` console
+sudo apt install -y lubuntu-desktop xrdp xorgxrdp
+echo startlxqt > ~/.xsession
+```
+
+**4. Logger installieren** (Versionsnummer anpassen):
 
 ``` console
 VER=3.18.1
@@ -128,9 +176,9 @@ scp anlage.json benutzer@logger-kessel:~/PLCDatenlogger/   # am PC
 plc-datenlogger ~/PLCDatenlogger/anlage.json     # am Pi per SSH: Probelauf, Strg+C beendet
 ```
 
-Ob der Logger mit oder ohne Oberfläche läuft, bestimmt der Schalter *Headless-Modus* in der Konfiguration. Ohne grafische Sitzung (Dienst, SSH) läuft er immer headless; im Remotedesktop (Schritt 7) öffnet `plc-datenlogger` mit ausgeschaltetem Schalter die Oberfläche – dann vorher den Dienst beenden, sonst lesen zwei Logger dieselben Steuerungen.
+Ob der Logger mit oder ohne Oberfläche läuft, bestimmt der Schalter *Headless-Modus* in der Konfiguration. Ohne grafische Sitzung (Dienst, SSH) läuft er immer headless; im Remotedesktop (Schritt 3) öffnet `plc-datenlogger` mit ausgeschaltetem Schalter die Oberfläche – dann vorher den Dienst beenden, sonst lesen zwei Logger dieselben Steuerungen.
 
-**4. Logger als Dienst** – startet beim Einschalten und nach einem Absturz neu. Datei `/etc/systemd/system/plc-datenlogger.service` (Benutzername anpassen):
+**5. Logger als Dienst** – startet beim Einschalten und nach einem Absturz neu. Datei `/etc/systemd/system/plc-datenlogger.service` (Benutzername anpassen):
 
 ``` ini
 [Unit]
@@ -160,7 +208,7 @@ sudo systemctl stop plc-datenlogger              # beenden (CSV wird sauber gesc
 
 `Restart=on-failure` startet nur nach einem Absturz neu – wird der Logger im Konfigurationsprogramm ([Headless-Betrieb](Headless-Betrieb-nur-Aufzeichnung)) oder mit `systemctl stop` beendet, bleibt er aus.
 
-**5. VictoriaMetrics und Grafana** (Docker). VictoriaMetrics läuft dauerhaft und startet nach jedem Neustart wieder; **Grafana nur bei Bedarf** – für die laufende Anzeige gibt es den Webserver des Loggers (`http://logger-kessel:8080`):
+**6. VictoriaMetrics und Grafana** (Docker). VictoriaMetrics läuft dauerhaft und startet nach jedem Neustart wieder; **Grafana nur bei Bedarf** – für die laufende Anzeige gibt es den Webserver des Loggers (`http://logger-kessel:8080`):
 
 ``` console
 sudo apt install -y docker.io docker-compose-v2 git curl
@@ -218,7 +266,7 @@ Alternativ zieht `{"data-root": "/data/docker"}` in `/etc/docker/daemon.json` Do
 ~/plc-docker/docker/desktop-starter.sh   # einmal im Remotedesktop: Starter „Grafana starten/beenden“
 ```
 
-Die Starter liegen danach auf dem Desktop und im Anwendungsmenü der Remotedesktop-Sitzung (Schritt 7); ohne Desktop genügt `grafana.sh start` per SSH und der Browser am PC. Grafana: `http://logger-kessel:3000`, die Datenquelle *VictoriaMetrics* ist schon eingerichtet; das Dashboard aus **Datei › Grafana-Dashboard exportieren …** über *Dashboards › New › Import* hochladen. Nach einem Neustart des Pi ist Grafana aus.
+Die Starter liegen danach auf dem Desktop und im Anwendungsmenü der Remotedesktop-Sitzung (Schritt 3); ohne Desktop genügt `grafana.sh start` per SSH und der Browser am PC. Grafana: `http://logger-kessel:3000`, die Datenquelle *VictoriaMetrics* ist schon eingerichtet; das Dashboard aus **Datei › Grafana-Dashboard exportieren …** über *Dashboards › New › Import* hochladen. Nach einem Neustart des Pi ist Grafana aus.
 
 **Vom PC auf die Datenbank zugreifen:** VictoriaMetrics ist im ganzen Netzwerk erreichbar (Docker gibt Port 8428 auf allen Schnittstellen des Pi frei).
 
@@ -242,14 +290,14 @@ Die Starter liegen danach auf dem Desktop und im Anwendungsmenü der Remotedeskt
 
 Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbst in die Regeln ein und umgeht sie.
 
-**6. Netzwerk-Panel auf dem Touchscreen** (`plc-netzwerk`): bildschirmfüllend, ohne Desktop. Es zeigt Rechnername, Uhrzeit, Ethernet und WLAN mit IP-Adressen, den Zustand des Logger-Dienstes und die Adresse des Webservers mit QR-Code (zum Öffnen am Tablet). Die Schaltflächen **Ethernet** und **WLAN** stellen DHCP oder eine feste Adresse (IP/Präfix, Gateway, DNS) ein, suchen WLANs und verbinden mit Passwort – Eingabe über die Bildschirmtastatur. Die Einstellungen bleiben nach einem Neustart erhalten. Oben neben dem Rechnernamen steht die installierte Version. **⏻** öffnet die Seite *Ausschalten* mit **Neu starten** und **Herunterfahren** (der Logger-Dienst wird dabei ordnungsgemäß beendet); erst ausstecken, wenn die grüne LED nicht mehr blinkt.
+**7. Netzwerk-Panel auf dem Touchscreen** (`plc-netzwerk`): bildschirmfüllend, ohne Desktop. Es zeigt Rechnername, Uhrzeit, Ethernet und WLAN mit IP-Adressen, den Zustand des Logger-Dienstes und die Adresse des Webservers mit QR-Code (zum Öffnen am Tablet). Die Schaltflächen **Ethernet** und **WLAN** stellen DHCP oder eine feste Adresse (IP/Präfix, Gateway, DNS) ein, suchen WLANs und verbinden mit Passwort – Eingabe über die Bildschirmtastatur. Die Einstellungen bleiben nach einem Neustart erhalten. Oben neben dem Rechnernamen steht die installierte Version. **⏻** öffnet die Seite *Ausschalten* mit **Neu starten** und **Herunterfahren** (der Logger-Dienst wird dabei ordnungsgemäß beendet); erst ausstecken, wenn die grüne LED nicht mehr blinkt.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel.png" style="width:60.0%" alt="images/netzpanel.png" />
 <figcaption>Netzwerk-Panel (800 × 480): Übersicht mit IP-Adressen, Logger-Dienst und Webserver; oben Rechnername, installierte Version und Uhrzeit.</figcaption>
 </figure>
 
-**Logger** listet die Konfigurationsdateien im Ordner `PLCDatenlogger` (im Home-Ordner der Benutzer und neben der beim Start angegebenen Datei) mit ihrem Projektnamen. Eine wählen und **Starten (headless)** – ein schon laufender Logger wird vorher beendet. Ist der Dienst `plc-datenlogger` (Schritt 4) eingerichtet, stellt das Panel ihn auf die gewählte Datei um (Ergänzung `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), schaltet ihn ein und startet ihn neu – die Datei startet dann auch nach dem Booten. Ohne Dienst startet das Panel den Logger direkt unter dem Besitzer der Datei, bis zum nächsten Neustart. **Stoppen** beendet den Logger und schaltet den Dienst aus. Webserver-Adresse und Uhrzeit-Steuerung richten sich danach nach der gewählten Konfiguration.
+**Logger** listet die Konfigurationsdateien im Ordner `PLCDatenlogger` (im Home-Ordner der Benutzer und neben der beim Start angegebenen Datei) mit ihrem Projektnamen. Eine wählen und **Starten (headless)** – ein schon laufender Logger wird vorher beendet. Ist der Dienst `plc-datenlogger` (Schritt 5) eingerichtet, stellt das Panel ihn auf die gewählte Datei um (Ergänzung `/etc/systemd/system/plc-datenlogger.service.d/konfig.conf`), schaltet ihn ein und startet ihn neu – die Datei startet dann auch nach dem Booten. Ohne Dienst startet das Panel den Logger direkt unter dem Besitzer der Datei, bis zum nächsten Neustart. **Stoppen** beendet den Logger und schaltet den Dienst aus. Webserver-Adresse und Uhrzeit-Steuerung richten sich danach nach der gewählten Konfiguration.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/netzpanel_logger.png" style="width:60.0%" alt="images/netzpanel_logger.png" />
@@ -318,54 +366,6 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
   Damit gehen auch **Neu starten** und **Herunterfahren**. Den Logger-Dienst umstellen (Seite *Logger*) geht weiterhin nur als root.
 
 - Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), `Environment=QT_QPA_PLATFORM=linuxfb` ergänzen. Ohne Grafiktreiber (kein `/dev/dri/card…`) nimmt das Panel `linuxfb` von selbst, ebenso wenn die Bibliotheken für `eglfs` fehlen (Meldung „Failed to load EGL device integration eglfs_kms“ bzw. „Could not open display“ bei älteren Versionen; besser: `sudo apt install libgbm1 libdrm2 libegl1`). Von Hand (ohne Dienst): `sudo plc-netzwerk` – an der Textkonsole, per SSH oder aus einem Terminal im Remotedesktop, das Panel erscheint immer bildschirmfüllend auf dem Display des Pi (mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Als Fenster im Remotedesktop: `sudo plc-netzwerk --fenster`.
-
-**7. Remotedesktop (XFCE und xrdp)** – ein Desktop nur bei Bedarf: Der Pi startet weiter ohne Oberfläche (auf dem Display läuft das Netzwerk-Panel), am PC öffnet eine Remotedesktopverbindung eine XFCE-Sitzung auf dem Pi.
-
-*a) Pakete installieren* – mit `--no-install-recommends`, sonst holt `xfce4` den Anmeldebildschirm `lightdm` mit, der beim Start den Desktop auf dem Display des Pi öffnen würde. `xorgxrdp` ist der Grafikteil von xrdp und muss deshalb ausdrücklich dabei sein:
-
-``` console
-sudo apt update
-sudo apt install -y --no-install-recommends xfce4 xfce4-terminal xfce4-taskmanager \
-     thunar mousepad dbus-x11 xrdp xorgxrdp fonts-dejavu adwaita-icon-theme
-sudo snap install firefox                        # Browser für Grafana (optional)
-```
-
-*b) Beim Start keinen Desktop* – der Pi bleibt im Textmodus, auch wenn später doch ein Anmeldebildschirm installiert wird:
-
-``` console
-sudo systemctl set-default multi-user.target
-systemctl get-default                            # muss multi-user.target zeigen
-```
-
-*c) xrdp einrichten* – XFCE als Sitzung für den Benutzer, Zugriff auf das Zertifikat, Dienst einschalten:
-
-``` console
-echo xfce4-session > ~/.xsession                 # für jeden Benutzer, der sich anmeldet
-sudo adduser xrdp ssl-cert
-sudo systemctl enable --now xrdp
-systemctl status xrdp                            # active (running)
-```
-
-*d) Rückfrage „Authentifizierung erforderlich“ abstellen* – ohne diese Regel fragt XFCE in der Remotesitzung nach jedem Anmelden nach dem Passwort für ein „farbverwaltetes Gerät“ (colord). Datei `/etc/polkit-1/rules.d/45-xrdp-colord.rules`:
-
-``` javascript
-polkit.addRule(function(action, subject) {
-    if (action.id.indexOf("org.freedesktop.color-manager.") == 0 && subject.isInGroup("sudo")) {
-        return polkit.Result.YES;
-    }
-});
-```
-
-*e) Verbinden:* Am PC mit *Remotedesktopverbindung* (Windows: `mstsc`, Linux: Remmina, macOS: *Windows App*) zu `logger-kessel` (Port 3389) verbinden, Sitzung *Xorg*, Benutzer und Passwort des Pi. Dort laufen Konfigurationsprogramm, Logger-Oberfläche, IO-Check und Grafana im Browser (Starter aus Schritt 5); **Datei › Headless-Logger anzeigen/beenden …** sieht den Logger-Dienst, weil er unter demselben Benutzer läuft. Abmelden über das XFCE-Menü beendet die Sitzung; nur das Fenster zu schließen lässt sie weiterlaufen (beim nächsten Verbinden geht es dort weiter).
-
-Bleibt das Fenster nach der Anmeldung schwarz oder schließt sich sofort: `~/.xsession` prüfen und die Meldungen ansehen (`cat ~/.xsession-errors`, `sudo journalctl -u xrdp-sesman`). Derselbe Benutzer darf nicht gleichzeitig am Display des Pi grafisch angemeldet sein – das ist hier wegen `multi-user.target` ohnehin nicht der Fall.
-
-*Alternative Lubuntu (LXQt):* sieht wie die Programme des Loggers aus (ebenfalls Qt), ist aber deutlich größer (viele Zusatzprogramme, eigener Anmeldebildschirm `sddm`, der wegen `multi-user.target` ungenutzt bleibt); XFCE läuft mit xrdp am zuverlässigsten. Statt a) und der ersten Zeile von c):
-
-``` console
-sudo apt install -y lubuntu-desktop xrdp xorgxrdp
-echo startlxqt > ~/.xsession
-```
 
 **8. Betrieb:**
 
