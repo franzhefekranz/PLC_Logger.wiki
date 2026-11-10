@@ -103,7 +103,7 @@ QArea.Lampe                      output
 
 ## Driver `logo` – Siemens LOGO! (0BA7/0BA8)
 
-For LOGO! 7 (0BA7) and LOGO! 8 (0BA8, 8.FS4, 8.3, 8.4) via S7 communication; library `python-snap7` (as for the `s7` driver).
+For LOGO! 7 (0BA7) and LOGO! 8 (0BA8, 8.FS4, 8.3, 8.4) via S7 communication; library `python-snap7` (as for the `s7` driver). Tested with a real LOGO! 8.4 (digital inputs and analog input AI1).
 
 **Set up in the LOGO!:** In LOGO!Soft Comfort under *Tools › Ethernet Connections* (LOGO! 8: *Online Settings › Access control*) enable HMI access or create a **server connection (S7)**. The TSAP values of this connection must match the parameters here: *Local TSAP* of the LOGO! = **TSAP of the LOGO!**, *Remote TSAP* = **TSAP of the logger**. LOGO! 8 with HMI access enabled: `02.00` and `01.00` (default).
 
