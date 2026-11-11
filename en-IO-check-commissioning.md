@@ -53,6 +53,11 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 
 **Sorting and column filters:** a click on a column header sorts (click again: descending). Addresses and texts are sorted naturally (`E0.2` before `E0.10`), the status in check order (open, fault, skipped, OK), values as numbers. **Right-click on the header** opens the filter of this column: text (*contains …*) and/or a selection of the values present (*All*, *None*, tick single ones), then **Filter**; **Clear** removes the filter of the column, **Clear all column filters** all of them. Filtered columns are bold and marked with “▾”; the progress then also shows how many signals are displayed. Column filters, search field and selection lists work together.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_spaltenfilter.png" style="width:70.0%" alt="images/en/iocheck_spaltenfilter.png" />
+<figcaption>Column filter: right-click on the header, here the groups.</figcaption>
+</figure>
+
 **Read displayed only** (toolbar, saved with the test project): only the signals currently shown by the filters are read – e.g. just one cabinet or group; this relieves controller and network with large lists. When the filter changes, reading restarts with the new selection after a moment; signals not read show “–”.
 
 - **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **↻ Repeat** (Ctrl+4), **Reset** (Ctrl+0) – for the selected rows (also via right-click in the list). Time and checker are entered. **Repeat** marks a signal that has to be checked again (e.g. after the wiring was repaired): it does not count as checked, is highlighted orange, listed with the open signals in the protocol and, like an open signal, checked off automatically or reported under “What has moved?”; time and checker show who ordered the repetition.
@@ -62,6 +67,16 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 - **Address, symbol, comment, device tag, group** and **remark** can be changed directly in the table by double-click (or F2), e.g. when a device tag has changed; the test entry is kept. A **new address** must not exist yet; if the area changes (e.g. `E` → `A`), type and data type are derived again. If the signal has already been checked, the IO check asks whether the test entry is reset (*Yes*: check again; *No*: keep it, e.g. for a typo in the list). Addresses from scan ranges result from the range. Edited signals from scan ranges are also saved with the test progress file.
 - **Photos …** (or double-click in the *Photos* column) shows the photos of the selected signal: **Add …** (JPEG, PNG and other image formats; images larger than 1920 pixels are scaled down), **Open**, **Remove** (deletes the file). The *Photos* column shows the number. The images are kept in the folder **\<test progress file\>\_fotos** next to the test progress file (`Plant.iocheck.json` → `Plant_fotos`), so the file must have been saved; *Save as* copies them to the new folder. On the phone the camera can be used directly (see below).
 - **Check off signals automatically** (optional, off): a signal with status *open* becomes OK as soon as a digital signal has changed 0→1→0 (sensor actuated and released) or an analog input has passed the wire break test (see below). Only signals in the IO list or a scan range are checked off; the list therefore determines which signals are to be tested.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_signal_neu.png" style="width:55.0%" alt="images/en/iocheck_signal_neu.png" />
+<figcaption>Adding a signal by hand; type and data type follow from the address.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_fotos.png" style="width:65.0%" alt="images/en/iocheck_fotos.png" />
+<figcaption>Photos of a signal (added on the PC or taken with the smartphone).</figcaption>
+</figure>
 
 ## What has moved? (swapped signals)
 

@@ -4,6 +4,11 @@ The logger can send its values to an **MQTT broker** – for Home Assistant, Nod
 
 **Switching on:** configuration program, tab *Web server & headless*, **MQTT …**:
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/mqtt.png" style="width:60.0%" alt="images/en/mqtt.png" />
+<figcaption>MQTT dialog: broker, topics, sending and Home Assistant discovery.</figcaption>
+</figure>
+
 - **Broker:** address and port (1883, with TLS usually 8883), **TLS** with *Check certificate* (off = also accept self-signed ones) and optionally an own CA certificate, **User**/\*\*Password\*\*, **Client ID** (empty = automatic). **Test connection** logs in with these data.
 - **Base topic** – start of all topics, default `plc-logger/<project>`.
 - **Send** – *On change* (only changed values, per variable at most once per interval) or *Cyclic* (all values in every interval). **Interval** default 1 s.

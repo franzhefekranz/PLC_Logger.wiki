@@ -4,6 +4,11 @@ Der Logger kann seine Werte an einen **MQTT-Broker** senden – für Home Assist
 
 **Einschalten:** Konfigurationsprogramm, Reiter *Webserver & Headless*, **MQTT …**:
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/mqtt.png" style="width:60.0%" alt="images/mqtt.png" />
+<figcaption>Dialog MQTT: Broker, Topics, Senden und Home-Assistant-Discovery.</figcaption>
+</figure>
+
 - **Broker:** Adresse und Port (1883, mit TLS meist 8883), **TLS** mit *Zertifikat prüfen* (aus = auch selbstsignierte annehmen) und optional eigenem CA-Zertifikat, **Benutzer**/\*\*Passwort\*\*, **Client-ID** (leer = automatisch). **Verbindung testen** meldet sich mit diesen Daten an.
 - **Basis-Topic** – Anfang aller Topics, Vorgabe `plc-logger/<Projekt>`.
 - **Senden** – *Bei Änderung* (nur geänderte Werte, je Variable höchstens einmal je Intervall) oder *Zyklisch* (alle Werte in jedem Intervall). **Intervall** Vorgabe 1 s.

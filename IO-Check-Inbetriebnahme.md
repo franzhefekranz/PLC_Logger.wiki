@@ -53,6 +53,11 @@ Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wer
 
 **Sortieren und Spaltenfilter:** Klick auf eine Spaltenüberschrift sortiert (noch einmal klicken: absteigend). Adressen und Texte werden natürlich sortiert (`E0.2` vor `E0.10`), der Status in Prüfreihenfolge (offen, Fehler, übersprungen, OK), Werte als Zahl. **Rechtsklick auf die Überschrift** öffnet den Filter dieser Spalte: Text (*enthält …*) und/oder Auswahl der vorkommenden Werte (*Alle*, *Keine*, einzelne anhaken), dann **Filtern**; **Aufheben** nimmt den Filter der Spalte zurück, **Alle Spaltenfilter aufheben** alle. Gefilterte Spalten sind fett und mit „▾“ markiert; der Fortschritt zeigt dann zusätzlich, wie viele Signale angezeigt werden. Spaltenfilter, Suchfeld und Auswahllisten wirken zusammen.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_spaltenfilter.png" style="width:70.0%" alt="images/iocheck_spaltenfilter.png" />
+<figcaption>Spaltenfilter: Rechtsklick auf die Überschrift, hier die Gruppen.</figcaption>
+</figure>
+
 **Nur angezeigte lesen** (Werkzeugleiste, wird im Prüfstand gespeichert): Gelesen werden nur die Signale, die die Filter gerade zeigen – z. B. nur ein Schrank oder eine Gruppe; das entlastet Steuerung und Netz bei großen Listen. Ändert sich der Filter, startet das Lesen nach einem Augenblick mit der neuen Auswahl neu; nicht gelesene Signale zeigen „–“.
 
 - **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **↻ Wiederholen** (Strg+4), **Zurücksetzen** (Strg+0) – für die markierten Zeilen (auch per Rechtsklick in die Liste). Zeit und Prüfer werden eingetragen. **Wiederholen** markiert ein Signal, das noch einmal geprüft werden muss (z. B. nach einer Reparatur der Verdrahtung): Es zählt nicht als geprüft, wird orange hervorgehoben, im Protokoll bei den offenen Signalen aufgeführt und wie ein offenes Signal automatisch abgehakt bzw. unter „Was hat sich bewegt?“ gemeldet; Zeit und Prüfer zeigen, wer die Wiederholung angeordnet hat.
@@ -62,6 +67,16 @@ Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wer
 - **Adresse, Symbol, Kommentar, BMK, Gruppe** und **Bemerkung** lassen sich per Doppelklick (oder F2) direkt in der Tabelle ändern, z. B. wenn sich ein BMK geändert hat; der Prüfeintrag bleibt. Eine **neue Adresse** darf es noch nicht geben; wechselt dabei der Bereich (z. B. `E` → `A`), werden Typ und Datentyp neu abgeleitet. Ist das Signal schon geprüft, fragt der IO-Check, ob der Prüfeintrag zurückgesetzt wird (*Ja*: neu prüfen; *Nein*: behalten, z. B. bei einem Schreibfehler in der Liste). Adressen aus Scan-Bereichen ergeben sich aus dem Bereich. Auch bearbeitete Signale aus Scan-Bereichen werden mit dem Prüfstand gespeichert.
 - **Fotos …** (oder Doppelklick in die Spalte *Fotos*) zeigt die Fotos des markierten Signals: **Hinzufügen …** (JPEG, PNG und andere Bildformate; Bilder über 1920 Pixel werden verkleinert), **Öffnen**, **Entfernen** (löscht die Datei). Die Spalte *Fotos* zeigt die Anzahl. Die Bilder liegen im Ordner **\<Prüfstand\>\_fotos** neben der Prüfstand-Datei (`Anlage.iocheck.json` → `Anlage_fotos`), der Prüfstand muss daher gespeichert sein; *Speichern unter* kopiert sie in den neuen Ordner. Am Smartphone geht es direkt mit der Kamera (siehe unten).
 - **Signale automatisch abhaken** (optional, aus): Ein Signal mit Status *offen* wird OK, sobald ein Digitalsignal 0→1→0 gewechselt hat (Sensor betätigt und losgelassen) bzw. ein Analogeingang die Drahtbruchprüfung bestanden hat (siehe unten). Abgehakt werden nur Signale, die in der IO-Liste bzw. einem Scan-Bereich stehen; welche Signale zu prüfen sind, bestimmt also die Liste.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_signal_neu.png" style="width:55.0%" alt="images/iocheck_signal_neu.png" />
+<figcaption>Ein Signal von Hand hinzufügen; Typ und Datentyp ergeben sich aus der Adresse.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_fotos.png" style="width:65.0%" alt="images/iocheck_fotos.png" />
+<figcaption>Fotos eines Signals (am PC hinzugefügt oder mit dem Smartphone aufgenommen).</figcaption>
+</figure>
 
 ## Was hat sich bewegt? (Vertauschungen)
 
