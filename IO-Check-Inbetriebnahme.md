@@ -51,7 +51,13 @@ Einzelne Änderungen gehen ohne Import direkt in der Tabelle (siehe unten).
 
 Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wert in technischer Einheit und Rohwert), Adresse, Symbol, Kommentar, BMK, Gruppe, Typ, Prüfzeit, Prüfer und Bemerkung. Ein Wechsel leuchtet kurz gelb auf. Über der Tabelle: Suchfeld, Filter nach Gruppe, Typ und Status sowie der Fortschritt („312 von 480 geprüft – 305 OK, 4 Fehler, 3 übersprungen“).
 
-- **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **Zurücksetzen** (Strg+0) – für die markierten Zeilen. Zeit und Prüfer werden eingetragen.
+**Sortieren und Spaltenfilter:** Klick auf eine Spaltenüberschrift sortiert (noch einmal klicken: absteigend). Adressen und Texte werden natürlich sortiert (`E0.2` vor `E0.10`), der Status in Prüfreihenfolge (offen, Fehler, übersprungen, OK), Werte als Zahl. **Rechtsklick auf die Überschrift** öffnet den Filter dieser Spalte: Text (*enthält …*) und/oder Auswahl der vorkommenden Werte (*Alle*, *Keine*, einzelne anhaken), dann **Filtern**; **Aufheben** nimmt den Filter der Spalte zurück, **Alle Spaltenfilter aufheben** alle. Gefilterte Spalten sind fett und mit „▾“ markiert; der Fortschritt zeigt dann zusätzlich, wie viele Signale angezeigt werden. Spaltenfilter, Suchfeld und Auswahllisten wirken zusammen.
+
+**Nur angezeigte lesen** (Werkzeugleiste, wird im Prüfstand gespeichert): Gelesen werden nur die Signale, die die Filter gerade zeigen – z. B. nur ein Schrank oder eine Gruppe; das entlastet Steuerung und Netz bei großen Listen. Ändert sich der Filter, startet das Lesen nach einem Augenblick mit der neuen Auswahl neu; nicht gelesene Signale zeigen „–“.
+
+- **✓ OK** (Strg+1), **✗ Fehler …** (Strg+2, fragt nach einer Bemerkung), **– Übersprungen** (Strg+3), **↻ Wiederholen** (Strg+4), **Zurücksetzen** (Strg+0) – für die markierten Zeilen (auch per Rechtsklick in die Liste). Zeit und Prüfer werden eingetragen. **Wiederholen** markiert ein Signal, das noch einmal geprüft werden muss (z. B. nach einer Reparatur der Verdrahtung): Es zählt nicht als geprüft, wird orange hervorgehoben, im Protokoll bei den offenen Signalen aufgeführt und wie ein offenes Signal automatisch abgehakt bzw. unter „Was hat sich bewegt?“ gemeldet; Zeit und Prüfer zeigen, wer die Wiederholung angeordnet hat.
+- **＋ Signal …** (rechts unter der Liste, auch per Rechtsklick) legt ein Signal von Hand an: Adresse, Symbol, Kommentar, BMK, Gruppe, Typ (Vorgabe: aus der Adresse abgeleitet), bei Analogwerten der Messbereich (z. B. `0..10 bar`) und bei mehreren Steuerungen die Steuerung. Das Signal kommt in die IO-Liste des Prüfstands. Gibt es die Adresse schon, wird sie gewählt; stammt sie aus einem Scan-Bereich, wird sie mit den eingegebenen Texten in die Liste übernommen.
+- **Rechtsklick in die Liste:** Status setzen, Signal hinzufügen, **In die IO-Liste übernehmen** (Signale aus Scan-Bereichen fest übernehmen, siehe unten) und **Aus der IO-Liste entfernen …** (mit Rückfrage; ein Prüfeintrag geht dabei verloren).
 - **Prüfer: …** in der Werkzeugleiste legt fest, wer beim Abhaken am PC eingetragen wird: Klartextname (z. B. „Max Mustermann“) oder Kürzel („MM“). Vorgabe ist der angemeldete Windows- bzw. Linux-Benutzer; ein leeres Feld stellt ihn wieder her. Die Einstellung gilt für alle Prüfstände dieses Benutzers; auf Smartphone und Tablet gilt der Anmeldename im Webserver.
 - **Adresse, Symbol, Kommentar, BMK, Gruppe** und **Bemerkung** lassen sich per Doppelklick (oder F2) direkt in der Tabelle ändern, z. B. wenn sich ein BMK geändert hat; der Prüfeintrag bleibt. Eine **neue Adresse** darf es noch nicht geben; wechselt dabei der Bereich (z. B. `E` → `A`), werden Typ und Datentyp neu abgeleitet. Ist das Signal schon geprüft, fragt der IO-Check, ob der Prüfeintrag zurückgesetzt wird (*Ja*: neu prüfen; *Nein*: behalten, z. B. bei einem Schreibfehler in der Liste). Adressen aus Scan-Bereichen ergeben sich aus dem Bereich. Auch bearbeitete Signale aus Scan-Bereichen werden mit dem Prüfstand gespeichert.
 - **Fotos …** (oder Doppelklick in die Spalte *Fotos*) zeigt die Fotos des markierten Signals: **Hinzufügen …** (JPEG, PNG und andere Bildformate; Bilder über 1920 Pixel werden verkleinert), **Öffnen**, **Entfernen** (löscht die Datei). Die Spalte *Fotos* zeigt die Anzahl. Die Bilder liegen im Ordner **\<Prüfstand\>\_fotos** neben der Prüfstand-Datei (`Anlage.iocheck.json` → `Anlage_fotos`), der Prüfstand muss daher gespeichert sein; *Speichern unter* kopiert sie in den neuen Ordner. Am Smartphone geht es direkt mit der Kamera (siehe unten).
@@ -64,6 +70,8 @@ Rechts stehen die letzten Wechsel, der neueste groß oben (Zeit, Signal, z. B. `
 Das in der Liste oder Matrix **gewählte Signal** gilt als *erwartet*. Wechselt stattdessen ein anderer Digitaleingang (und das erwartete nicht), erscheint eine rote Warnung „Vertauschung? Erwartet B12, gekommen B13“ mit Signalton; der Eintrag wird rot markiert.
 
 **Nur offene Signale** (oben in der Seitenleiste, Vorgabe an, wird im Prüfstand gespeichert): Wechsel von Signalen mit Status *OK*, *Fehler* oder *übersprungen* werden nicht gemeldet – erledigte Signale stören dann nicht mehr, z. B. ein Analogeingang mit codiertem Signal, dessen Wert ständig springt: einfach auf *übersprungen* (oder nach der Prüfung *OK*) setzen. Das gewählte Signal wird immer gemeldet; zum erneuten Prüfen den Status auf *offen* zurücksetzen.
+
+**Signalton bei richtigem Wechsel** (Seitenleiste, aus; persönliche Einstellung): Hat das gewählte Digitalsignal 0→1→0 oder 1→0→1 gewechselt (Sensor betätigt und losgelassen), ertönt ein kurzer Zweiklang. Unter Windows über den Lautsprecher, unter Linux über `paplay`/`pw-play`/`aplay`, unter macOS über `afplay`. Auf dem Smartphone gibt es denselben Ton (siehe unten).
 
 Der Knopf **Was hat sich bewegt?** in der Werkzeugleiste blendet die Seitenleiste aus und wieder ein (mehr Platz für die Signalliste; die Wahl wird gemerkt). Die Warnung bei einer Vertauschung erscheint dann in der Statuszeile.
 
@@ -96,7 +104,7 @@ Ist ein Analogsignal gewählt, zeigt das Feld **Analogwert** den skalierten Wert
 Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen nach Byte (Zeile) und Bit (Spalte 0 … 7), getrennt nach Eingängen, Ausgängen und Merkern; andere Adressen der Reihe nach.
 
 - LED grün = Eingang 1, orange = Ausgang 1, grau = 0, rot = nicht lesbar.
-- Hintergrund grün mit ✓ = geprüft, rot mit ✗ = Fehler, grau mit – = übersprungen. Ein blauer Punkt bedeutet: 0→1 gesehen, aber noch nicht wieder 1→0. Ein gelber Rahmen markiert einen eben erfolgten Wechsel, ein blauer Rahmen das gewählte Signal.
+- Hintergrund grün mit ✓ = geprüft, rot mit ✗ = Fehler, grau mit – = übersprungen, orange mit ↻ = wiederholen. Ein blauer Punkt bedeutet: 0→1 gesehen, aber noch nicht wieder 1→0. Ein gelber Rahmen markiert einen eben erfolgten Wechsel, ein blauer Rahmen das gewählte Signal.
 - Klick wählt das Signal (auch in der Liste), Doppelklick schaltet OK ein/aus, Rechtsklick öffnet die Statusauswahl; der Tooltip zeigt Symbol, Kommentar, BMK und Status.
 
 <figure class="align-center">
@@ -105,6 +113,8 @@ Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen
 </figure>
 
 **Bereiche scannen …** liest zusammenhängende Bits auch ohne IO-Liste, z. B. Startadresse `E0.0` und 256 Bits (= E0.0 … E31.7) oder `A0.0` und 64 Bits – praktisch, wenn es noch keine Liste gibt. Adressen in der Schreibweise des Treibers der gewählten Steuerung; Signale, die in der IO-Liste stehen, behalten deren Symbol und Status. Für `s7` werden benachbarte Adressen mit einer Anfrage je Bereich gelesen.
+
+Gescannte Signale stehen sofort in der Signalliste und lassen sich wie alle anderen prüfen, beschriften und speichern. Fest **in die IO-Liste übernehmen**: in der Signalliste markieren (z. B. Filter auf die Spalte *Steuerung* oder die Adressen), Rechtsklick › **In die IO-Liste übernehmen**. Übernommene Signale bleiben auch, wenn der Scan-Bereich entfernt wird, und ihre Adresse lässt sich ändern.
 
 ## Speichern und Ergebnis
 
@@ -119,7 +129,7 @@ Der Reiter **Matrix** zeigt alle Binärsignale als **LEDs**: Siemens-Bitadressen
 
 Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; mehrere Geräte können gleichzeitig prüfen. **📱 Mobil …** in der Werkzeugleiste zeigt die Adresse (z. B. `https://192.168.0.20:8080/io`) mit einem **QR-Code** zum Scannen und kopiert sie in die Zwischenablage. Läuft im Logger bereits der Webserver, wird dieser verwendet (Link *IO-Check* oben auf der Diagrammseite); sonst startet der IO-Check einen eigenen mit den Einstellungen der Konfiguration (Reiter *Webserver & headless*: Port, HTTPS, Benutzer, Zugriffscode; ist der Port belegt, der nächste freie).
 
-- Reiter **Liste** (Suche, Filter nach Gruppe und Status), **Matrix** (LEDs wie am PC) und **Bewegt** (letzte Wechsel). Ein Antippen wählt ein Signal; unten erscheinen Wert, **✓ OK**, **✗ Fehler** (mit Bemerkung), **Übersprungen**, **Zurück**, das Bemerkungsfeld und bei Analogeingängen die Drahtbruchprüfung und die Prüfpunkte (automatische Übernahme wie am PC, solange das Signal auf dem Gerät gewählt ist).
+- Reiter **Liste** (Suche, Filter nach Gruppe und Status), **Matrix** (LEDs wie am PC) und **Bewegt** (letzte Wechsel). Ein Antippen wählt ein Signal; unten erscheinen Wert, **✓ OK**, **✗ Fehler** (mit Bemerkung), **Übersprungen**, **Wiederholen**, **Zurück**, das Bemerkungsfeld und bei Analogeingängen die Drahtbruchprüfung und die Prüfpunkte (automatische Übernahme wie am PC, solange das Signal auf dem Gerät gewählt ist).
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_mobil_matrix.png" style="width:45.0%" alt="images/iocheck_mobil_matrix.png" />
@@ -127,6 +137,7 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 </figure>
 
 - Das gewählte Signal gilt auf diesem Gerät als *erwartet*: Wechselt ein anderer Digitaleingang, erscheint die Warnung „Vertauschung?“ und das Gerät vibriert.
+- **🔕/🔔** oben rechts schaltet den **Signalton** ein: Hat das gewählte Digitalsignal 0→1→0 bzw. 1→0→1 gewechselt, ertönt ein kurzer Zweiklang – der Monteur hört, dass das Signal richtig ankommt, ohne auf das Display zu sehen. Die Wahl merkt sich der Browser.
 - **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen. Benutzer mit dem Recht **lesen** sehen Liste, Matrix, Werte, Fotos und das Protokoll, können aber nichts ändern (keine Statusknöpfe, Bemerkungen, Messpunkte oder Fotos).
 - **📷 Foto** nimmt mit der Kamera ein Foto zum gewählten Signal auf, **🖼 Bild wählen** nimmt eines aus der Galerie. Das Bild wird auf dem Gerät auf höchstens 1600 Pixel verkleinert (spart Datenvolumen) und im Fotoordner des Prüfstands am PC gespeichert; die Vorschaubilder erscheinen unter dem Bemerkungsfeld (Antippen: groß, **×**: entfernen). Der Prüfstand muss am PC gespeichert sein.
 - **PDF** oben rechts öffnet das Abnahmeprotokoll auf dem Gerät.

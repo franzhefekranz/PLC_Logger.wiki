@@ -51,7 +51,13 @@ Single changes can be made directly in the table without an import (see below).
 
 The table shows per signal the status, live value (digital: LED and 0/1; analog: value in engineering units and raw value), address, symbol, comment, device tag, group, type, check time, checker and remark. A change flashes yellow briefly. Above the table: search field, filters for group, type and status and the progress (“312 of 480 checked – 305 OK, 4 faults, 3 skipped”).
 
-- **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **Reset** (Ctrl+0) – for the selected rows. Time and checker are entered.
+**Sorting and column filters:** a click on a column header sorts (click again: descending). Addresses and texts are sorted naturally (`E0.2` before `E0.10`), the status in check order (open, fault, skipped, OK), values as numbers. **Right-click on the header** opens the filter of this column: text (*contains …*) and/or a selection of the values present (*All*, *None*, tick single ones), then **Filter**; **Clear** removes the filter of the column, **Clear all column filters** all of them. Filtered columns are bold and marked with “▾”; the progress then also shows how many signals are displayed. Column filters, search field and selection lists work together.
+
+**Read displayed only** (toolbar, saved with the test project): only the signals currently shown by the filters are read – e.g. just one cabinet or group; this relieves controller and network with large lists. When the filter changes, reading restarts with the new selection after a moment; signals not read show “–”.
+
+- **✓ OK** (Ctrl+1), **✗ Fault …** (Ctrl+2, asks for a remark), **– Skipped** (Ctrl+3), **↻ Repeat** (Ctrl+4), **Reset** (Ctrl+0) – for the selected rows (also via right-click in the list). Time and checker are entered. **Repeat** marks a signal that has to be checked again (e.g. after the wiring was repaired): it does not count as checked, is highlighted orange, listed with the open signals in the protocol and, like an open signal, checked off automatically or reported under “What has moved?”; time and checker show who ordered the repetition.
+- **＋ Signal …** (right below the list, also via right-click) adds a signal by hand: address, symbol, comment, device tag, group, type (default: derived from the address), for analog values the measuring range (e.g. `0..10 bar`) and with several controllers the controller. The signal goes into the IO list of the test project. If the address already exists, it is selected; if it comes from a scan range, it is added to the list with the texts entered.
+- **Right-click in the list:** set the status, add a signal, **Add to the IO list** (add signals from scan ranges permanently, see below) and **Remove from the IO list …** (with confirmation; a check entry is lost).
 - **Checked by: …** in the toolbar sets who is entered when signals are checked off on the PC: full name (e.g. “John Smith”) or initials (“JS”). The default is the Windows or Linux user logged in; an empty field restores it. The setting applies to all test progress files of this user; on smartphone and tablet the login name in the web server is used.
 - **Address, symbol, comment, device tag, group** and **remark** can be changed directly in the table by double-click (or F2), e.g. when a device tag has changed; the test entry is kept. A **new address** must not exist yet; if the area changes (e.g. `E` → `A`), type and data type are derived again. If the signal has already been checked, the IO check asks whether the test entry is reset (*Yes*: check again; *No*: keep it, e.g. for a typo in the list). Addresses from scan ranges result from the range. Edited signals from scan ranges are also saved with the test progress file.
 - **Photos …** (or double-click in the *Photos* column) shows the photos of the selected signal: **Add …** (JPEG, PNG and other image formats; images larger than 1920 pixels are scaled down), **Open**, **Remove** (deletes the file). The *Photos* column shows the number. The images are kept in the folder **\<test progress file\>\_fotos** next to the test progress file (`Plant.iocheck.json` → `Plant_fotos`), so the file must have been saved; *Save as* copies them to the new folder. On the phone the camera can be used directly (see below).
@@ -64,6 +70,8 @@ On the right the latest changes are listed, the newest in large print at the top
 The **selected signal** in the list or matrix is regarded as *expected*. If another digital input changes instead (and the expected one does not), a red warning “Swapped? Expected B12, got B13” appears with a beep; the entry is marked red.
 
 **Open signals only** (at the top of the side panel, on by default, saved with the test project): changes of signals with status *OK*, *error* or *skipped* are not reported – finished signals no longer get in the way, e.g. an analog input with a coded signal whose value jumps constantly: simply set it to *skipped* (or *OK* after the check). The selected signal is always reported; to check it again, reset its status to *open*.
+
+**Beep on correct change** (side panel, off; personal setting): when the selected digital signal has changed 0→1→0 or 1→0→1 (sensor actuated and released), a short two-tone sound plays. On Windows via the speaker, on Linux via `paplay`/`pw-play`/`aplay`, on macOS via `afplay`. The same sound is available on the smartphone (see below).
 
 The button **What has moved?** in the toolbar hides and shows the side panel (more room for the signal list; the choice is remembered). The swap warning then appears in the status bar.
 
@@ -90,7 +98,7 @@ If an analog signal is selected, the **Analog value** box shows the scaled value
 The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses by byte (row) and bit (column 0 … 7), separated into inputs, outputs and memory; other addresses in sequence.
 
 - LED green = input 1, orange = output 1, grey = 0, red = not readable.
-- Background green with ✓ = checked, red with ✗ = fault, grey with – = skipped. A blue dot means: 0→1 seen, but not yet 1→0 again. A yellow frame marks a change that has just happened, a blue frame the selected signal.
+- Background green with ✓ = checked, red with ✗ = fault, grey with – = skipped, orange with ↻ = repeat. A blue dot means: 0→1 seen, but not yet 1→0 again. A yellow frame marks a change that has just happened, a blue frame the selected signal.
 - Click selects the signal (also in the list), double-click switches OK on/off, right-click opens the status selection; the tooltip shows symbol, comment, device tag and status.
 
 <figure class="align-center">
@@ -99,6 +107,8 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 </figure>
 
 **Scan ranges …** reads contiguous bits also without an IO list, e.g. start address `E0.0` (I0.0) and 256 bits (= E0.0 … E31.7) or `A0.0` (Q0.0) and 64 bits – useful if there is no list yet. Addresses in the notation of the driver of the selected controller; signals that are in the IO list keep their symbol and status. For `s7` neighbouring addresses are read with one request per range.
+
+Scanned signals appear in the signal list at once and can be checked, labelled and saved like all others. To **add them to the IO list** permanently: select them in the signal list (e.g. filter on the column *Controller* or the addresses), right-click › **Add to the IO list**. Added signals stay even when the scan range is removed, and their address can be changed.
 
 ## Saving and result
 
@@ -113,7 +123,7 @@ The **Matrix** tab shows all binary signals as **LEDs**: Siemens bit addresses b
 
 The technician at the machine sees live what arrives and checks off right there; several devices can test at the same time. **📱 Mobile …** in the toolbar shows the address (e.g. `https://192.168.0.20:8080/io`) with a **QR code** for scanning and copies it to the clipboard. If the web server is already running in the logger, it is used (link *IO-Check* at the top of the chart page); otherwise the IO check starts its own one with the settings of the configuration (tab *Web server & headless*: port, HTTPS, users, access code; if the port is in use, the next free one).
 
-- Tabs **List** (search, filter by group and status), **Matrix** (LEDs as on the PC) and **Moved** (latest changes). Tapping selects a signal; at the bottom the value, **✓ OK**, **✗ Fault** (with remark), **Skipped**, **Back**, the remark field and for analog inputs the wire break test and the test points appear (automatic take-over as on the PC while the signal is selected on the device).
+- Tabs **List** (search, filter by group and status), **Matrix** (LEDs as on the PC) and **Moved** (latest changes). Tapping selects a signal; at the bottom the value, **✓ OK**, **✗ Fault** (with remark), **Skipped**, **Repeat**, **Back**, the remark field and for analog inputs the wire break test and the test points appear (automatic take-over as on the PC while the signal is selected on the device).
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_mobil_matrix.png" style="width:45.0%" alt="images/en/iocheck_mobil_matrix.png" />
@@ -121,6 +131,7 @@ The technician at the machine sees live what arrives and checks off right there;
 </figure>
 
 - The selected signal is *expected* on this device: if another digital input changes, the warning “Swapped?” appears and the device vibrates.
+- **🔕/🔔** at the top right switches on the **beep**: when the selected digital signal has changed 0→1→0 or 1→0→1, a short two-tone sound plays – the fitter hears that the signal arrives correctly without looking at the display. The browser remembers the choice.
 - The **checker** is the **login name** in the web server (create users in the configuration program, see [HTTPS and login](en-Web-server-charts-in-the-browser#https-and-login)); it appears in the list, the result and the protocol. Without login “Web (Zugriffscode)” or “Web (IP address)” is entered – then anybody in the network can change the status, so create users. Users with the right **read** see list, matrix, values, photos and the protocol but cannot change anything (no status buttons, remarks, test points or photos).
 - **📷 Photo** takes a photo of the selected signal with the camera, **🖼 Choose image** takes one from the gallery. The image is scaled down on the device to at most 1600 pixels (saves data volume) and saved in the photo folder of the test progress file on the PC; the thumbnails appear below the remark field (tap: large, **×**: remove). The test progress file must have been saved on the PC.
 - **PDF** at the top right opens the acceptance protocol on the device.
