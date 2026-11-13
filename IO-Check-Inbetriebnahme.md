@@ -100,6 +100,8 @@ Der Knopf **Was hat sich bewegt?** in der Werkzeugleiste blendet die Seitenleist
 
 Ist ein Analogsignal gewählt, zeigt das Feld **Analogwert** den skalierten Wert, den Rohwert und Fehlerwerte. Messbereich (Rohwert bei 0 und 100 %, technischer Bereich, Einheit) lässt sich dort anpassen.
 
+Der **Rohwert** steht dort dezimal, hexadezimal und binär nebeneinander, z. B. `27648 · 16#6C00 · 2#0110_1100_0000_0000` – praktisch, wenn der Analogwert Diagnosebits enthält. Breite nach Datentyp (INT/WORD 16 Bit, DINT/DWORD 32 Bit), negative Werte im Zweierkomplement; REAL-Werte nur dezimal. **Rohwert in der Liste** stellt ein, wie der Rohwert in der Spalte *Wert* der Signalliste erscheint (dezimal, hexadezimal oder binär; persönliche Einstellung).
+
 - **Drahtbruchprüfung** (Analogeingänge, üblicher Weg): Verdrahtung des Signals öffnen (Klemme lösen) – die Baugruppe meldet einen Fehlerwert, Schritt 1 wird abgehakt – und wieder schließen – der Wert ist wieder gültig, Schritt 2 wird abgehakt. Danach das Signal mit **✓ OK** bestätigen bzw. bei *Signale automatisch abhaken* automatisch. Wird dabei ein anderer Analogeingang unterbrochen als der gewählte, erscheint die Vertauschungswarnung. Als Unterbrechung gilt ein Fehlerwert (Siemens: über 32511,
 
   z\. B. 32767; unter −4864 bei 4 … 20 mA, z. B. bei 0 mA; −32768) bzw. bei anderen Rohwertbereichen ein Wert mehr als 17,6 % außerhalb. Bei 0 … 10 V und 0 … 20 mA ist eine Unterbrechung nicht vom Wert 0 zu unterscheiden – dann von Hand abhaken oder die Prüfpunkte verwenden.
