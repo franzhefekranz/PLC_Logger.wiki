@@ -37,6 +37,11 @@ Der IO-Check hilft bei der Inbetriebnahme, alle Ein- und Ausgänge einer Anlage 
 
 Fehlen Typ und Datentyp, werden sie aus der Adresse abgeleitet: `E0.0`/`%I0.0` = Digitaleingang, `A4.0`/`%Q4.0` = Digitalausgang, `EW256`/`%IW256`/`PEW256` = Analogeingang, `AW`/`%QW` = Analogausgang. Für den Treiber `s7` werden `%` und `P` entfernt, für `ads` die TwinCAT-Schreibweise (`%IX0.1`) und für `tia` der Symbolname (`IArea.<Name>`) verwendet. Zeilen ohne Adresse (Zwischenüberschriften) und doppelte Adressen entfallen. Die Meldung nach dem Import nennt die erkannten Spalten.
 
+**Allen-Bradley ControlLogix/CompactLogix (Treiber** `clx`\*\*):\*\* Als Adresse den Tag-Namen eintragen, wie er in Studio 5000 steht:
+
+- **Modul-Tags** der E/A-Baugruppen: `Local:1:I.Data.0` (Digitaleingang, Steckplatz 1, Bit 0), `Local:2:O.Data.5` (Digitalausgang), neuere Baugruppen `Local:1:I.Pt05.Data`, Analog `Local:3:I.Ch0Data` bzw. `Local:3:I.Ch00.Data`, Ausgang `Local:4:O.Ch0Data`; dezentrale E/A mit dem Namen des Adapters, z. B. `Rack2:3:I.Data.7`. Typ und Datentyp ergeben sich daraus: `:I` = Eingang, `:O` = Ausgang, Bitnummer bzw. `Pt…Data` = digital (BOOL), `Ch…` = analog (REAL). Analogbaugruppen im Ganzzahlmodus: Spalte *Datentyp* `INT`.
+- **Controller-Tags** (Alias-Tags, z. B. `B101_Endlage`, `Program:Main.Ventil[2].Auf`): Aus dem Namen lässt sich die Signalart nicht ableiten – dafür die Spalten *Typ* (DI/DO/AI/AO) und bei Analogwerten *Datentyp* (INT, DINT, REAL) mitliefern; ohne sie gilt ein Tag als Digitaleingang.
+
 **Geänderte IO-Liste übernehmen:** Gibt es schon eine Liste, fragt ein zweiter Import:
 
 - **Liste aktualisieren** (Vorgabe) – die neue Liste gilt: geänderte Symbole, Kommentare, BMK, Gruppen und Messbereiche, neue und entfallene Signale. **Status, Prüfzeit, Prüfer, Bemerkung und Messpunkte** bleiben bei allen Signalen mit gleicher Adresse (auch in anderer Schreibweise, z. B. `%I0.0` statt `E0.0`) erhalten. Die Meldung nennt die Zahl der übernommenen Prüfeinträge und die Signale, die nicht mehr in der Liste stehen.
