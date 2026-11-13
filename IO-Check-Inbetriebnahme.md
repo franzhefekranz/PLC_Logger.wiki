@@ -93,7 +93,13 @@ Das in der Liste oder Matrix **gewählte Signal** gilt als *erwartet*. Wechselt 
 
 **Nur offene Signale** (oben in der Seitenleiste, Vorgabe an, wird im Prüfstand gespeichert): Wechsel von Signalen mit Status *OK*, *Fehler* oder *übersprungen* werden nicht gemeldet – erledigte Signale stören dann nicht mehr, z. B. ein Analogeingang mit codiertem Signal, dessen Wert ständig springt: einfach auf *übersprungen* (oder nach der Prüfung *OK*) setzen. Das gewählte Signal wird immer gemeldet; zum erneuten Prüfen den Status auf *offen* zurücksetzen.
 
-**Signalton bei richtigem Wechsel** (Seitenleiste, aus; persönliche Einstellung): Hat das gewählte Digitalsignal 0→1→0 oder 1→0→1 gewechselt (Sensor betätigt und losgelassen), ertönt ein kurzer Zweiklang. Unter Windows über den Lautsprecher, unter Linux über `paplay`/`pw-play`/`aplay`, unter macOS über `afplay`. Auf dem Smartphone gibt es denselben Ton (siehe unten).
+**Signalton** (Seitenleiste, Vorgabe *aus*; persönliche Einstellung) für das gewählte Digitalsignal:
+
+- **bei richtigem Wechsel:** Hat das Signal 0→1→0 oder 1→0→1 gewechselt (Sensor betätigt und losgelassen), ertönt ein kurzer Zweiklang.
+- **Dauerton bei 1 (wie Durchgangsprüfer):** Ein Ton klingt, solange das Signal 1 ist –
+  26. 2.  beim Abklemmen oder Durchmessen einer Ader.
+
+Unter Windows über die Soundausgabe, unter Linux über `paplay`/`pw-play`/`aplay`, unter macOS über `afplay`. Auf dem Smartphone gibt es dieselben Töne (siehe unten).
 
 Der Knopf **Was hat sich bewegt?** in der Werkzeugleiste blendet die Seitenleiste aus und wieder ein (mehr Platz für die Signalliste; die Wahl wird gemerkt). Die Warnung bei einer Vertauschung erscheint dann in der Statuszeile.
 
@@ -161,7 +167,7 @@ Der Monteur an der Maschine sieht live, was ankommt, und hakt direkt dort ab; me
 </figure>
 
 - Das gewählte Signal gilt auf diesem Gerät als *erwartet*: Wechselt ein anderer Digitaleingang, erscheint die Warnung „Vertauschung?“ und das Gerät vibriert.
-- **🔕/🔔** oben rechts schaltet den **Signalton** ein: Hat das gewählte Digitalsignal 0→1→0 bzw. 1→0→1 gewechselt, ertönt ein kurzer Zweiklang – der Monteur hört, dass das Signal richtig ankommt, ohne auf das Display zu sehen. Die Wahl merkt sich der Browser.
+- **🔕/🔔/🔊** oben rechts schaltet den **Signalton** für das gewählte Digitalsignal um: 🔔 = kurzer Zweiklang nach 0→1→0 bzw. 1→0→1, 🔊 = Dauerton, solange das Signal 1 ist (wie ein Durchgangsprüfer) – der Monteur hört, dass das Signal richtig ankommt, ohne auf das Display zu sehen. Die Wahl merkt sich der Browser.
 - **Prüfer** ist der **Anmeldename** im Webserver (Benutzer im Konfigurationsprogramm anlegen, siehe [HTTPS und Anmeldung](Webserver-Diagramme-im-Browser#https-und-anmeldung)); er steht in Liste, Ergebnis und Protokoll. Ohne Anmeldung wird „Web (Zugriffscode)“ bzw. „Web (IP-Adresse)“ eingetragen – dann kann jeder im Netz den Status ändern, daher Benutzer anlegen. Benutzer mit dem Recht **lesen** sehen Liste, Matrix, Werte, Fotos und das Protokoll, können aber nichts ändern (keine Statusknöpfe, Bemerkungen, Messpunkte oder Fotos).
 - **📷 Foto** nimmt mit der Kamera ein Foto zum gewählten Signal auf, **🖼 Bild wählen** nimmt eines aus der Galerie. Das Bild wird auf dem Gerät auf höchstens 1600 Pixel verkleinert (spart Datenvolumen) und im Fotoordner des Prüfstands am PC gespeichert; die Vorschaubilder erscheinen unter dem Bemerkungsfeld (Antippen: groß, **×**: entfernen). Der Prüfstand muss am PC gespeichert sein.
 - **PDF** oben rechts öffnet das Abnahmeprotokoll auf dem Gerät.
