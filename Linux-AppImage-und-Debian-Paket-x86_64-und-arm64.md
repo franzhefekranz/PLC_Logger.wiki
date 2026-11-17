@@ -367,6 +367,8 @@ Eine Firewall wie `ufw` hilft hier nicht: Docker trägt freigegebene Ports selbs
 
 - Bild um 180° drehen: `Environment=QT_QPA_EGLFS_ROTATION=180` ergänzen. Startet das Panel nicht (`journalctl -u plc-netzwerk`), `Environment=QT_QPA_PLATFORM=linuxfb` ergänzen. Ohne Grafiktreiber (kein `/dev/dri/card…`) nimmt das Panel `linuxfb` von selbst, ebenso wenn die Bibliotheken für `eglfs` fehlen (Meldung „Failed to load EGL device integration eglfs_kms“ bzw. „Could not open display“ bei älteren Versionen; besser: `sudo apt install libgbm1 libdrm2 libegl1`). Von Hand (ohne Dienst): `sudo plc-netzwerk` – an der Textkonsole, per SSH oder aus einem Terminal im Remotedesktop, das Panel erscheint immer bildschirmfüllend auf dem Display des Pi (mit `sudo timeout 600 plc-netzwerk` endet es nach 10 Minuten von selbst). Als Fenster im Remotedesktop: `sudo plc-netzwerk --fenster`.
 
+- **Touch reagiert nicht oder fällt zeitweise aus** (das Bild ist da): meist ist die **Stromversorgung** zu schwach – die Spannung bricht ein, und der Touch-Controller fällt als Erstes aus; ein Kaltstart (Netzteil 30 s trennen) hilft dann nur vorübergehend. Abhilfe: Netzteil mit 5,1 V und mindestens 3 A (offizielles Pi-Netzteil), kurzes, kräftiges USB-C-Kabel, Display und SSD nicht zusätzlich aus einem schwachen USB-Port versorgen. Prüfen mit `vcgencmd get_throttled`: `throttled=0x0` = seit dem Start keine Unterspannung, jeder andere Wert (z. B. `0x50005`) = Spannung ist eingebrochen.
+
 **8. Betrieb:**
 
 - Updates: `sudo apt update && sudo apt full-upgrade`, neuer Logger mit der neueren `.deb`-Datei, Docker: `docker compose pull && docker compose up -d --no-deps victoriametrics` (Grafana übernimmt die neue Version beim nächsten `grafana.sh start`).
