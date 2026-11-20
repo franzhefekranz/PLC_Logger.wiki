@@ -24,4 +24,4 @@ Die Daten liegen in `~/PLCDatenlogger`. Die Menüleiste steht wie bei Mac-Progra
 
 ---
 
-← [Linux: AppImage und Debian-Paket (x86_64 und arm64)](Linux-AppImage-und-Debian-Paket-x86_64-und-arm64) · [Hilfe und Kontexthilfe (F1)](Hilfe-und-Kontexthilfe-F1) →
+← [Linux: AppImage und Debian-Paket (x86_64 und arm64)](Linux-AppImage-und-Debian-Paket-x86_64-und-arm64) · [Referenz: alle Menüs, Fenster und Bedienelemente](Referenz-alle-Menüs-Fenster-und-Bedienelemente) →

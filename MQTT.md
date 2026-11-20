@@ -1,6 +1,6 @@
 # MQTT
 
-Der Logger kann seine Werte an einen **MQTT-Broker** senden – für Home Assistant, Node-RED, IoT-Plattformen, Dashboards oder ein MES. Wie Webserver und OPC-UA-Server ist das optional und läuft, solange die Aufzeichnung läuft (auch headless). Werte **von** einem Broker aufzeichnen: Treiber `mqtt` (siehe [Steuerungen und Treiber](#steuerungen-und-treiber)).
+Der Logger kann seine Werte an einen **MQTT-Broker** senden – für Home Assistant, Node-RED, IoT-Plattformen, Dashboards oder ein MES. Wie Webserver und OPC-UA-Server ist das optional und läuft, solange die Aufzeichnung läuft (auch headless). Werte **von** einem Broker aufzeichnen: Treiber `mqtt` (siehe [Steuerungen und Treiber](##REF##treiber)).
 
 **Einschalten:** Konfigurationsprogramm, Reiter *Webserver & Headless*, **MQTT …**:
 

@@ -1,6 +1,6 @@
 # Help and context help (F1)
 
-Logger and configuration program have a **Help** menu:
+Logger and configuration program have a **Help** menu. All menus, buttons and fields with their meaning are listed in the chapter [Reference: all menus, windows and controls](en-Reference-all-menus-windows-and-controls).
 
 - **User manual** opens this manual (PDF or HTML) with the default program of the system. If the user interface is set to German, the German manual is opened, otherwise the English one.
 - **About PLC Datenlogger …** shows version, copyright, links to taxis-instruments.de and the source code on GitHub, the licence, the licences of the third-party components and the versions of the libraries used.
@@ -15,4 +15,4 @@ The context help needs the HTML version `user_manual.html` (German: `bedienungsa
 
 ---
 
-← [macOS (Apple Silicon and Intel)](en-macOS-Apple-Silicon-and-Intel) · [Troubleshooting](en-Troubleshooting) →
+← [Reference: all menus, windows and controls](en-Reference-all-menus-windows-and-controls) · [Troubleshooting](en-Troubleshooting) →

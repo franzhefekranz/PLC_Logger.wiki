@@ -130,7 +130,7 @@ Zeigt die Zahl der angelegten Trigger. **Trigger bearbeiten …** öffnet den Tr
 | Tagesbeginn | Uhrzeit, zu der Tag, Woche und Monat beginnen (z. B. `06:00` für einen Produktionstag). |
 | Ordner | Zielordner (Standard `berichte` im Datenordner). |
 
-Einzelheiten im Kapitel [PDF-Berichte](PDF-Berichte).
+Einzelheiten im Kapitel [PDF-Berichte](##REF##pdf-berichte).
 
 **Reiter „Webserver & Headless“**
 

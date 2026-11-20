@@ -104,7 +104,7 @@ For value, gauge, bar and trend, **upper and lower warning and alarm limits** ca
 
 ## Logger as client
 
-A logger can display the recording of **another** logger – for example a Raspberry Pi recording headless at the plant while a second logger in the office only displays and analyses. The client needs **no configuration of its own** and no connection to the PLC: charts, variables, page layout, window width and the names of the PLCs come from the recording logger, as do the values. On the server only the web server has to be enabled ([Web server (charts in the browser)](#web-server-charts-in-the-browser)).
+A logger can display the recording of **another** logger – for example a Raspberry Pi recording headless at the plant while a second logger in the office only displays and analyses. The client needs **no configuration of its own** and no connection to the PLC: charts, variables, page layout, window width and the names of the PLCs come from the recording logger, as do the values. On the server only the web server has to be enabled ([Web server (charts in the browser)](##REF##webserver)).
 
 **Connecting**
 

@@ -104,7 +104,7 @@ Für Zahlenwert, Zeiger, Balken und Verlauf lassen sich **obere und untere Warn-
 
 ## Logger als Client
 
-Ein Logger kann die Aufzeichnung eines **anderen** Loggers anzeigen – etwa eines Raspberry Pi, der headless an der Anlage aufzeichnet, während im Büro ein zweiter Logger nur anzeigt und auswertet. Der Client braucht **keine eigene Konfiguration** und keine Verbindung zur Steuerung: Diagramme, Variablen, Seitenanordnung, Fensterbreite und die Namen der Steuerungen kommen vom aufzeichnenden Logger, ebenso die Messwerte. Am Server muss nur der Webserver eingeschaltet sein ([Webserver (Diagramme im Browser)](#webserver-diagramme-im-browser)).
+Ein Logger kann die Aufzeichnung eines **anderen** Loggers anzeigen – etwa eines Raspberry Pi, der headless an der Anlage aufzeichnet, während im Büro ein zweiter Logger nur anzeigt und auswertet. Der Client braucht **keine eigene Konfiguration** und keine Verbindung zur Steuerung: Diagramme, Variablen, Seitenanordnung, Fensterbreite und die Namen der Steuerungen kommen vom aufzeichnenden Logger, ebenso die Messwerte. Am Server muss nur der Webserver eingeschaltet sein ([Webserver (Diagramme im Browser)](##REF##webserver)).
 
 **Verbinden**
 

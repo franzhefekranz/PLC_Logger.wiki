@@ -1,6 +1,6 @@
 # Hilfe und Kontexthilfe (F1)
 
-Logger und Konfigurationsprogramm haben ein Menü **Hilfe**:
+Logger und Konfigurationsprogramm haben ein Menü **Hilfe**. Alle Menüs, Knöpfe und Felder mit ihrer Bedeutung listet das Kapitel [Referenz: alle Menüs, Fenster und Bedienelemente](Referenz-alle-Menüs-Fenster-und-Bedienelemente) auf.
 
 - **Bedienungsanleitung** öffnet diese Anleitung (PDF bzw. HTML) mit dem Standardprogramm des Systems. Ist die Oberfläche nicht auf Deutsch eingestellt, öffnet sich die englische Fassung (*User Manual*).
 - **Über PLC Datenlogger …** zeigt Version, Copyright, Links auf taxis-instruments.de und den Quelltext auf GitHub, die Lizenz, die Lizenzen der Drittkomponenten und die Versionen der verwendeten Bibliotheken.
@@ -15,4 +15,4 @@ Für die Kontexthilfe wird die HTML-Fassung `bedienungsanleitung.html` (englisch
 
 ---
 
-← [macOS (Apple Silicon und Intel)](macOS-Apple-Silicon-und-Intel) · [Fehlersuche](Fehlersuche) →
+← [Referenz: alle Menüs, Fenster und Bedienelemente](Referenz-alle-Menüs-Fenster-und-Bedienelemente) · [Fehlersuche](Fehlersuche) →

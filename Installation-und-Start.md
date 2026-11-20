@@ -42,7 +42,7 @@ Ohne Dateiangabe wird die **zuletzt benutzte** Konfigurationsdatei geöffnet (St
 | `datei.json` oder `--config datei.json` | Konfigurationsdatei, die verwendet wird (und beim nächsten Start ohne Angabe wieder geöffnet wird). |
 | `--headless` | Ohne Oberfläche starten, nur aufzeichnen (überstimmt die Konfiguration). |
 | `--gui` | Oberfläche öffnen, auch wenn die Konfiguration *Headless* verlangt. |
-| `--demo` | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](Demo-Modus)). |
+| `--demo` | Simulierte Werte statt SPS-Verbindung (siehe [Demo-Modus](##REF##demo-modus)). |
 | `--iocheck` | Nur den [IO-Check](IO-Check-Inbetriebnahme) öffnen (Inbetriebnahme: Signalliste prüfen). |
 
 Der Logger kann das Konfigurationsprogramm auch selbst öffnen (**Konfig-Editor** in der Werkzeugleiste), und das Konfigurationsprogramm kann den Logger bzw. den IO-Check starten (**Datei › Logger mit dieser Konfiguration starten**, **Datei › IO-Check mit dieser Konfiguration starten**). Der IO-Check hat außerdem ein eigenes Startprogramm: `python src/plc_iocheck_start.py` (installiert: `PLCIOCheck.exe`).

@@ -20,7 +20,7 @@ Werkzeugleiste (oben):
 | **Y-Auto** | Aktiv: alle Y-Achsen werden automatisch skaliert und überschreiben feste Bereiche. Inaktiv: Es gelten die Einstellungen der Konfiguration. |
 | **Bool im Diagramm** | Zeichnet BOOL-Variablen zusätzlich als gefüllte Treppenlinie im Diagramm (abhängig von der Y-Achse). Standard: aus, BOOLs erscheinen nur als Streifen in der Legende. |
 | **Lineale zurücksetzen** | Setzt die beiden Lineale (Offline) auf ein Drittel und zwei Drittel des sichtbaren Zeitbereichs. |
-| **Demo** | Simulierte Werte statt SPS (siehe [Demo-Modus](Demo-Modus)). |
+| **Demo** | Simulierte Werte statt SPS (siehe [Demo-Modus](##REF##demo-modus)). |
 | **Zoom-Rechteck** | Aktiv: Mit der linken Maustaste einen Bereich aufziehen; Zeit und Werte dieses Diagramms werden darauf vergrößert (siehe [Zoomen und Zeitachsen](#zoomen)). |
 | **Zeitachsen angleichen** | Alle Diagramme zeigen wieder den Zeitausschnitt des zuletzt bedienten Diagramms. |
 | **Zoom zurücksetzen** | Y-Achsen wieder wie konfiguriert skalieren und die Zeitachsen angleichen. |
@@ -41,7 +41,7 @@ Bei Verbindungsverlust versucht der Logger selbstständig, die Verbindung wieder
 
 Das Lesen, die Berechnung der Formeln und das Schreiben der CSV-Datei laufen in eigenen Threads, getrennt von der Oberfläche. Die Anzeige holt sich nur etwa zehnmal pro Sekunde einen Ausschnitt der Daten und zeichnet unsichtbare Kurven nicht neu; dadurch bleibt die Bedienung auch bei vielen Variablen flüssig.
 
-Menü **Datei** des Loggers: **Config laden …** (`Strg+O`, Dateidialog für eine beliebig benannte Konfigurationsdatei), **Konfiguration neu laden** (`F5`), **Konfig-Editor**, **Mit Logger verbinden (Client) …** (`Strg+K`, [Logger als Client](#logger-als-client)), **CSV laden**, **Webserver-Adresse …** und **Beenden**. Der Fenstertitel zeigt den Projektnamen und die Konfigurationsdatei.
+Menü **Datei** des Loggers: **Config laden …** (`Strg+O`, Dateidialog für eine beliebig benannte Konfigurationsdatei), **Konfiguration neu laden** (`F5`), **Konfig-Editor**, **Mit Logger verbinden (Client) …** (`Strg+K`, [Logger als Client](##REF##logger-client)), **CSV laden**, **Webserver-Adresse …** und **Beenden**. Der Fenstertitel zeigt den Projektnamen und die Konfigurationsdatei.
 
 ## Status-LEDs der Verbindungen
 

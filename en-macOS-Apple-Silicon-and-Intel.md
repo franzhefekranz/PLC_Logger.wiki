@@ -24,4 +24,4 @@ The data is stored in `~/PLCDatenlogger`. As with Mac programs, the menu bar is 
 
 ---
 
-← [Linux: AppImage and Debian package (x86_64 and arm64)](en-Linux-AppImage-and-Debian-package-x86_64-and-arm64) · [Help and context help (F1)](en-Help-and-context-help-F1) →
+← [Linux: AppImage and Debian package (x86_64 and arm64)](en-Linux-AppImage-and-Debian-package-x86_64-and-arm64) · [Reference: all menus, windows and controls](en-Reference-all-menus-windows-and-controls) →

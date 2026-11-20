@@ -8,7 +8,7 @@
 6.  `plc_logger.py` starten und **▶ Start** drücken.
 
 > [!TIP]
-> Eine vorhandene Konfiguration des S7-, TIA- oder CLX-Datenloggers öffnen Sie einfach mit **Datei › Öffnen…** (siehe [Übernahme von Konfigurationen der Einzelprogramme](Übernahme-von-Konfigurationen-der-Einzelprogramme)). Ohne SPS können Sie das Programm mit dem **Demo**-Modus ausprobieren (siehe [Demo-Modus](Demo-Modus)).
+> Eine vorhandene Konfiguration des S7-, TIA- oder CLX-Datenloggers öffnen Sie einfach mit **Datei › Öffnen…** (siehe [Übernahme von Konfigurationen der Einzelprogramme](Übernahme-von-Konfigurationen-der-Einzelprogramme)). Ohne SPS können Sie das Programm mit dem **Demo**-Modus ausprobieren (siehe [Demo-Modus](##REF##demo-modus)).
 
 ---
 
