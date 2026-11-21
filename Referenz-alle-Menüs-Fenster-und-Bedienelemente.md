@@ -106,7 +106,7 @@ Beide Programme haben die Menüs *Sprache* und *Hilfe*; der IO-Check übernimmt 
 | Zeitachsen angleichen |  | Alle Diagramme auf den Zeitausschnitt des zuletzt bedienten Diagramms setzen (Mausrad und Zoom wirken nur auf das Diagramm unter dem Mauszeiger) |
 | Zoom zurücksetzen |  | Y-Achsen wieder wie konfiguriert skalieren und die Zeitachsen angleichen |
 
-*Mehr dazu:* [Bedienelemente](##REF##bedienelemente), [Demo-Modus](##REF##demo-modus), [Zoomen und Zeitachsen](#zoomen)
+*Mehr dazu:* [Bedienelemente](##REF##bedienelemente), [Demo-Modus](##REF##demo-modus), [Zoomen und Zeitachsen](Logger#zoomen)
 
 ### Fenster und Statusleiste
 
@@ -131,7 +131,7 @@ Beide Programme haben die Menüs *Sprache* und *Hilfe*; der IO-Check übernimmt 
 | Rechtsklick auf einen Namen der Legende | Kurve aus- bzw. einblenden; alle Kurven des Diagramms wieder einblenden |
 | Rechtsklick im Diagramm | Menü des Diagramms (Achsen, Export); bei eingeschalteter PID-Optimierung auch **PID-Regler optimieren …** |
 
-*Mehr dazu:* [Zoomen und Zeitachsen](#zoomen), [Seiten, Diagramme und Anordnung](Logger#seiten-diagramme-und-anordnung)
+*Mehr dazu:* [Zoomen und Zeitachsen](Logger#zoomen), [Seiten, Diagramme und Anordnung](Logger#seiten-diagramme-und-anordnung)
 
 ## Startbild: Bedienelemente
 

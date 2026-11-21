@@ -106,7 +106,7 @@ Both programs have the menus *Language* and *Help*; the IO check takes language 
 | Align time axes |  | Set all charts to the time range of the chart used last (mouse wheel and zoom only affect the chart under the mouse pointer) |
 | Reset zoom |  | Scale the Y axes as configured again and align the time axes |
 
-*More:* [Controls](en-Logger#controls), [Demo mode](en-Demo-mode), [Zooming and time axes](#zoomen)
+*More:* [Controls](en-Logger#controls), [Demo mode](en-Demo-mode), [Zooming and time axes](en-Logger#zoomen)
 
 ### Window and status bar
 
@@ -131,7 +131,7 @@ Both programs have the menus *Language* and *Help*; the IO check takes language 
 | Right-click on a name in the legend | Hide or show the curve; show all curves of the chart again |
 | Right-click in the chart | Chart menu (axes, export); with PID tuning enabled also **Tune PID controller …** |
 
-*More:* [Zooming and time axes](#zoomen), [Pages, charts and layout](en-Logger#pages-charts-and-layout)
+*More:* [Zooming and time axes](en-Logger#zoomen), [Pages, charts and layout](en-Logger#pages-charts-and-layout)
 
 ## Start screen: controls
 
