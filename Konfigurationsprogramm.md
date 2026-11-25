@@ -455,7 +455,7 @@ Der Titel des Fensters zeigt Projektname und Dateiname. Die zuletzt benutzte Dat
 
 ## Variablen importieren und exportieren
 
-Der Knopf **Import/Export** unter der Variablentabelle tauscht die Variablenliste mit einer **Excel-** (`.xlsx`) oder **CSV-Datei** aus – praktisch, um lange Listen in Excel zu bearbeiten oder aus einer Adressliste der Steuerung zu übernehmen. Eingelesen werden zusätzlich **ODS-Dateien** (LibreOffice/OpenOffice Calc, `.ods`).
+Der Knopf **Import/Export** unter der Variablentabelle tauscht die Variablenliste mit einer **Excel-** (`.xlsx`) oder **CSV-Datei** aus – praktisch, um lange Listen in Excel zu bearbeiten oder aus einer Adressliste der Steuerung zu übernehmen. Eingelesen werden zusätzlich **ODS-Dateien** (LibreOffice/OpenOffice Calc, `.ods`). Bei mehreren Tabellenblättern gilt das mit der Spalte `Name`.
 
 - **Variablen exportieren (CSV/Excel) …** schreibt alle Variablen der Tabelle (ohne Block-Elemente, siehe [Blocklesemodus](##REF##blocklesemodus)) mit den Spalten `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Aufzeichnen`, `Anzeigen`, `Werteanzeige`, `Balken` und `Formel`.
 - **Variablen importieren (CSV/Excel/ODS) …** liest eine solche Datei. Die erste Zeile enthält die Spaltennamen; Pflicht ist nur `Name`, Reihenfolge und Groß-/Kleinschreibung sind egal. CSV-Dateien dürfen Semikolon, Komma oder Tabulator als Trennzeichen haben.

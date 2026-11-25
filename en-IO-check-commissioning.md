@@ -21,7 +21,7 @@ Opening:
 
 ## Importing the IO list
 
-**Import IO list …** reads a CSV, Excel or ODS table (LibreOffice), e.g. from EPLAN, the TIA Portal tag table (export to Excel) or an own list. The columns are recognized by their heading (case does not matter):
+**Import IO list …** reads a CSV, Excel or ODS table (LibreOffice), e.g. from EPLAN, the TIA Portal tag table (export to Excel) or an own list. If the workbook has several sheets, the one with the recognized columns (address, symbol, comment) is read; the message after the import names it. The columns are recognized by their heading (case does not matter):
 
 | Field | Recognized headings (selection) |
 |----|----|

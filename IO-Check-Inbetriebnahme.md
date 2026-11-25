@@ -21,7 +21,7 @@ Der IO-Check hilft bei der Inbetriebnahme, alle Ein- und Ausgänge einer Anlage 
 
 ## IO-Liste importieren
 
-**IO-Liste importieren …** übernimmt eine CSV-, Excel- oder ODS-Tabelle (LibreOffice), z. B. aus EPLAN, die Variablentabelle des TIA Portals (Export nach Excel) oder eine eigene Liste. Die Spalten werden an ihrer Überschrift erkannt (Groß-/Kleinschreibung egal):
+**IO-Liste importieren …** übernimmt eine CSV-, Excel- oder ODS-Tabelle (LibreOffice), z. B. aus EPLAN, die Variablentabelle des TIA Portals (Export nach Excel) oder eine eigene Liste. Hat die Mappe mehrere Tabellenblätter, wird das mit den erkannten Spalten (Adresse, Symbol, Kommentar) gelesen; die Meldung nach dem Import nennt es. Die Spalten werden an ihrer Überschrift erkannt (Groß-/Kleinschreibung egal):
 
 | Feld | Erkannte Überschriften (Auswahl) |
 |----|----|

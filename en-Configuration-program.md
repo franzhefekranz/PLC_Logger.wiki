@@ -455,7 +455,7 @@ The window title shows project name and file name. The last used file is remembe
 
 ## Importing and exporting variables
 
-The **Import/Export** button below the variable table exchanges the variable list with an **Excel** (`.xlsx`) or **CSV file** – useful for editing long lists in Excel or for taking over an address list of the controller. **ODS files** (LibreOffice/OpenOffice Calc, `.ods`) can be read as well.
+The **Import/Export** button below the variable table exchanges the variable list with an **Excel** (`.xlsx`) or **CSV file** – useful for editing long lists in Excel or for taking over an address list of the controller. **ODS files** (LibreOffice/OpenOffice Calc, `.ods`) can be read as well. With several sheets, the one with the column `Name` is used.
 
 - **Export variables (CSV/Excel) …** writes all variables of the table (without block elements, see [Block read mode](#block-read-mode)) with the columns `Name`, `Steuerung`, `Diagramm`, `Y-Achse`, `Adresse`, `Typ`, `Farbe`, `Aufzeichnen`, `Anzeigen`, `Werteanzeige`, `Balken` and `Formel`. The column names are always German, so files can be exchanged between languages.
 - **Import variables (CSV/Excel/ODS) …** reads such a file. The first row contains the column names; only `Name` is mandatory, order and case do not matter. CSV files may use semicolon, comma or tab as separator.
