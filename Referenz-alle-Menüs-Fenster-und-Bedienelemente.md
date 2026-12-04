@@ -327,9 +327,9 @@ Oben stehen die Reiter mit den Einstellungen des Projekts, darunter die Variable
 |----|----|----|
 | IO-Liste importieren … |  | Signalliste aus CSV, Excel oder ODS übernehmen (EPLAN, TIA-Portal-Variablentabelle, eigene Liste) |
 | Spalten … |  | Spaltenüberschriften der IO-Liste festlegen; leere Felder werden nicht eingelesen und nicht angezeigt. Pfeil: Spalten der Signalliste ein- und ausblenden |
-| Öffnen … | `Strg+O` | Gespeicherten IO-Check öffnen |
-| Speichern | `Strg+S` | Prüfstand speichern (\*.iocheck.json); Pfeil: automatisch speichern ein/aus |
-| Speichern › Automatisch speichern |  | Jede Änderung sofort in die Prüfstand-Datei schreiben (sobald der Prüfstand einmal gespeichert ist) |
+| Öffnen … | `Strg+O` | Prüfstand öffnen: Konfiguration (mit Prüfstand) oder ältere IO-Check-Datei (\*.iocheck.json) |
+| Speichern | `Strg+S` | Prüfstand in der Konfigurationsdatei speichern; Pfeil: automatisch speichern ein/aus |
+| Speichern › Automatisch speichern |  | Jede Änderung sofort in die Konfigurationsdatei schreiben (sobald der Prüfstand einen Dateinamen hat) |
 | Speichern unter … |  | Prüfstand unter neuem Namen speichern |
 | Ergebnis exportieren … |  | Prüfergebnis als CSV oder Excel speichern |
 | Protokoll (PDF) … |  | Abnahmeprotokoll mit Zusammenfassung, Fehlerliste, allen Signalen und Unterschriftsfeldern; Pfeil: Hoch- oder Querformat, Fotos anhängen |

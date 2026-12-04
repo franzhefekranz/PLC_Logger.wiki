@@ -327,9 +327,9 @@ At the top are the tabs with the project settings, below them the variables and 
 |----|----|----|
 | Import IO list … |  | Take over the signal list from CSV, Excel or ODS (EPLAN, TIA Portal tag table, own list) |
 | Columns … |  | Define the column headings of the IO list; empty fields are neither read nor displayed. Arrow: show and hide columns of the signal list |
-| Open … | `Ctrl+O` | Open a saved IO check |
-| Save | `Ctrl+S` | Save test progress file (\*.iocheck.json); arrow: save automatically on/off |
-| Save › Save automatically |  | Write every change to the test progress file immediately (once it has been saved) |
+| Open … | `Ctrl+O` | Open test progress: configuration (with test progress) or older IO check file (\*.iocheck.json) |
+| Save | `Ctrl+S` | Save test progress in the configuration file; arrow: save automatically on/off |
+| Save › Save automatically |  | Write every change to the configuration file immediately (once the test progress has a file name) |
 | Save as … |  | Save the test under a new name |
 | Export result … |  | Save the test result as CSV or Excel |
 | Protocol (PDF) … |  | Acceptance protocol with summary, fault list, all signals and signature fields; arrow: portrait or landscape, attach photos |
