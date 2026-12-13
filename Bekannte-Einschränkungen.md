@@ -17,7 +17,6 @@
 - Berechnete Variablen kennen nur Werte der aktuellen Messung (außer `ddt`, `integ` und `avg`); beim Laden einer CSV-Datei werden sie aus der Datei übernommen.
 - Diagramme lassen sich per Drag & Drop nur innerhalb ihrer Seite umordnen.
 - Die minimale Abtastzeit hängt von der Kommunikation mit der Steuerung ab; bei vielen Variablen kann das eingestellte Intervall nicht eingehalten werden.
-- Der Demo-Schalter und die Fensteranordnung werden nicht in der Konfigurationsdatei gespeichert.
 
 ---
 

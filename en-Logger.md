@@ -162,7 +162,7 @@ The layout can be adjusted further by **drag & drop**:
 - **Pages:** grab the title bar of a page and drag it to the edge of another page (next to or above it) or onto its centre (as tab). Double-clicking the title bar detaches the page as a floating window.
 - **Charts within a page:** grab the title line of a chart (bold, above the chart) and drag it onto the title line of another chart on the same page. The chart is inserted at that position.
 
-Pages can be hidden and shown again via **View › Pages / charts**. The page layout adjusted by drag & drop is kept when starting again within the same program session, as long as the page names and the mode stay the same. After restarting the program the default layout applies again.
+Pages can be hidden and shown again via **View › Pages / charts**. The page layout adjusted by drag & drop is saved together with the size and position of the window in the **configuration file** (section `fenster`) when closing (and when changing the configuration) and restored at the next start – per page structure and mode: if page names or the mode change, the default layout or the one remembered for it applies. In client mode and with a write-protected file nothing is saved.
 
 All charts share the same time axis.
 

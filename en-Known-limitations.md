@@ -17,7 +17,6 @@
 - Calculated variables only know values of the current measurement (except `ddt`, `integ` and `avg`); when loading a CSV file they are taken from the file.
 - Charts can only be rearranged by drag & drop within their page.
 - The minimum sampling time depends on the communication with the controller; with many variables the set interval may not be kept.
-- The demo switch and the window layout are not stored in the configuration file.
 
 ---
 

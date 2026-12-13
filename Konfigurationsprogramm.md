@@ -634,6 +634,8 @@ Aufbau:
 | `variablen` | Normale und berechnete Variablen (`formel` nicht leer). |
 | `bloecke` | Blöcke des Blocklesemodus; `elementnamen` = eigene Namen einzelner Elemente (`{"1": "Druck Vorlauf"}`), `elementziele` = abweichendes Diagramm und Achse einzelner Elemente (`{"3": [2, 1]}`). |
 | `trigger` | Trigger des Ereignisprotokolls. |
+| `iocheck` | Prüfstand des IO-Checks (schreibt der IO-Check; siehe [Speichern und Ergebnis](IO-Check-Inbetriebnahme#speichern-und-ergebnis)). |
+| `fenster` | Fensteranordnung und Demo-Schalter des Loggers (schreibt der Logger beim Beenden). |
 
 Zahlen und Wahrheitswerte stehen mit ihrem Typ in der Datei (`200`, `1.5`, `true`/`false`). Fehlende Schlüssel erhalten beim Laden ihren Standardwert, unbekannte werden ignoriert. Ist die Datei kein gültiges JSON (z. B. ein vergessenes Komma), meldet das Programm die Zeile der Fehlerstelle.
 

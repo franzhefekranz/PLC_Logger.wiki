@@ -634,6 +634,8 @@ Structure:
 | `variablen` | Normal and calculated variables (`formel` not empty). |
 | `bloecke` | Blocks of the block read mode; `elementnamen` = own names of single elements (`{"1": "Supply pressure"}`), `elementziele` = different chart and axis of single elements (`{"3": [2, 1]}`). |
 | `trigger` | Triggers of the event log. |
+| `iocheck` | Test progress of the IO check (written by the IO check; see [Saving and result](en-IO-check-commissioning#saving-and-result)). |
+| `fenster` | Window layout and demo switch of the logger (written by the logger when closing). |
 
 Numbers and booleans are stored with their type (`200`, `1.5`, `true`/`false`). Missing keys get their default value when loading, unknown ones are ignored. If the file is not valid JSON (e.g. a forgotten comma), the program reports the line of the error.
 
