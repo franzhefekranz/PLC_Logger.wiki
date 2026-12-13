@@ -1,6 +1,6 @@
 # Importing configurations of the single programs
 
-Configuration files of the **S7 Datenlogger**, **TIA Datenlogger** and **CLX Datenlogger** are taken over – as JSON file directly with **File › Open…**, as older INI file after the one-time conversion (**File › Convert INI file …**, see [Converting older INI files](en-Configuration-program#converting-older-ini-files)). The following applies:
+Configuration files of the **S7 Datenlogger**, **TIA Datenlogger** and **CLX Datenlogger** (JSON files) are taken over directly with **File › Open…**. Older INI files are no longer read; they can be converted once with a version up to 3.26. The following applies:
 
 - The driver of each controller is recognized from its entries: `rack`/`slot` → `s7`, `pfad`/`cpu` → `clx`, `tls`/`rolle`/`port` → `tia`.
 - S7 variables (`bereich`, `db`, `byte`, `bit`) are converted into addresses, e.g. `DB10.DBD4` or `M5.0`; S7 blocks get their start address. Tag names of TIA and CLX are taken over unchanged.

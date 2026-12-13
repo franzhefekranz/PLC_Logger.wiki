@@ -157,7 +157,6 @@ Beide Programme haben die Menüs *Sprache* und *Hilfe*; der IO-Check übernimmt 
 | Öffnen … | `Strg+O` | Konfigurationsdatei öffnen |
 | Speichern | `Strg+S` | Konfiguration speichern |
 | Speichern unter … | `Strg+Umschalt+S` | Unter neuem Namen speichern |
-| INI-Datei umwandeln … |  | Konfiguration einer älteren Version (INI) in das JSON-Format umwandeln |
 | Logger mit dieser Konfiguration starten | `Strg+R` | Logger mit der gespeicherten Konfiguration starten |
 | IO-Check mit dieser Konfiguration starten |  | IO-Check mit den Steuerungen dieser Konfiguration öffnen |
 | Headless-Logger anzeigen/beenden … |  | Laufende Headless-Logger anzeigen und sauber beenden |
@@ -173,7 +172,7 @@ Beide Programme haben die Menüs *Sprache* und *Hilfe*; der IO-Check übernimmt 
 
 Die Menüs *Sprache* und *Hilfe* sind dieselben wie im Logger.
 
-*Mehr dazu:* [Ältere INI-Dateien umwandeln](Konfigurationsprogramm#ältere-ini-dateien-umwandeln), [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung), [Steuerungen und Treiber](Steuerungen-und-Treiber), [Treiber entwickeln](Treiber-entwickeln)
+*Mehr dazu:* [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung), [Steuerungen und Treiber](Steuerungen-und-Treiber), [Treiber entwickeln](Treiber-entwickeln)
 
 ## Konfigurationsprogramm: Reiter und Variablen
 

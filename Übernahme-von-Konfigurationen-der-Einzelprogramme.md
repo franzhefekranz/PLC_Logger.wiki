@@ -1,6 +1,6 @@
 # Übernahme von Konfigurationen der Einzelprogramme
 
-Konfigurationsdateien des **S7 Datenloggers**, **TIA Datenloggers** und **CLX Datenloggers** werden übernommen – als JSON-Datei direkt mit **Datei › Öffnen…**, als ältere INI-Datei nach der einmaligen Umwandlung (**Datei › INI-Datei umwandeln …**, siehe [Ältere INI-Dateien umwandeln](Konfigurationsprogramm#ältere-ini-dateien-umwandeln)). Dabei gilt:
+Konfigurationsdateien des **S7 Datenloggers**, **TIA Datenloggers** und **CLX Datenloggers** (JSON-Dateien) werden direkt mit **Datei › Öffnen…** übernommen. Ältere INI-Dateien werden nicht mehr gelesen; sie lassen sich mit einer Version bis 3.26 einmalig umwandeln. Dabei gilt:
 
 - Der Treiber jeder Steuerung wird aus ihren Einträgen erkannt: `rack`/`slot` → `s7`, `pfad`/`cpu` → `clx`, `tls`/`rolle`/`port` → `tia`.
 - S7-Variablen (`bereich`, `db`, `byte`, `bit`) werden in Adressen umgerechnet, z. B. `DB10.DBD4` oder `M5.0`; S7-Blöcke erhalten ihre Startadresse. Tag-Namen von TIA und CLX werden unverändert übernommen.

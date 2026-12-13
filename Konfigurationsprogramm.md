@@ -440,7 +440,6 @@ Das Menü **Datei** des Konfigurationsprogramms enthält:
 - **Neu** – leere Konfiguration mit einer Steuerung; der Dateiname wird beim ersten Speichern abgefragt.
 - **Öffnen…** (`Strg+O`) – lädt eine Konfigurationsdatei (JSON) mit **beliebigem Namen**, auch Konfigurationen des S7-, TIA- und CLX-Datenloggers (siehe [Übernahme von Konfigurationen der Einzelprogramme](Übernahme-von-Konfigurationen-der-Einzelprogramme)).
 - **Speichern** (`Strg+S`) und **Speichern unter…** (`Strg+Umschalt+S`) – schreiben in die aktuelle bzw. eine neue Datei (die Endung ist immer `.json`). Vor dem Speichern wird geprüft, dass Steuerungs- und Variablennamen eindeutig und nicht leer sind, die Verbindungsparameter und Adressen für den jeweiligen Treiber gültig sind, die Formeln stimmen und bei festen Y-Achsen *Y max* größer als *Y min* ist.
-- **INI-Datei umwandeln …** – ältere INI-Konfigurationen einmalig in JSON umwandeln (siehe [Ältere INI-Dateien umwandeln](#ältere-ini-dateien-umwandeln)).
 - **Logger mit dieser Konfiguration starten** (`Strg+R`) – speichert und startet den Logger mit dieser Datei.
 - **IO-Check mit dieser Konfiguration starten** – speichert und startet den [IO-Check](IO-Check-Inbetriebnahme) mit den Steuerungen dieser Datei (eigenes Programm).
 - **Headless-Logger anzeigen/beenden …** – laufende Headless-Logger anzeigen und sauber beenden (siehe [Headless-Betrieb (nur Aufzeichnung)](Headless-Betrieb-nur-Aufzeichnung)).
@@ -647,23 +646,6 @@ Erläuterungen:
 - `seite_anordnung` ist leer (automatisch), `untereinander`, `nebeneinander` oder `raster`; `raster_spalten: 0` wählt die Spaltenzahl automatisch.
 - Die Variablen eines Blocks (`Messwerte[0]` …) werden beim Laden erzeugt und stehen nicht unter `variablen` in der Datei.
 - Das TIA-Passwort steht im **Klartext** in der Datei.
-
-## Ältere INI-Dateien umwandeln
-
-Frühere Versionen speicherten die Konfiguration als INI-Datei. Diese werden **nicht mehr direkt geöffnet**, sondern einmalig in eine JSON-Datei umgewandelt; die INI-Datei selbst bleibt dabei unverändert:
-
-- **Konfigurationsprogramm › Datei › INI-Datei umwandeln …** – eine oder mehrere INI-Dateien wählen; neben jeder entsteht eine gleichnamige `.json`-Datei. Bei einer einzelnen Datei wird das Ergebnis gleich geöffnet.
-
-- Wird im Konfigurationsprogramm (Öffnen, Startbild) eine INI-Datei gewählt, bietet es die Umwandlung direkt an.
-
-- Für viele Dateien auf einmal (Python-Quellen):
-
-  ``` console
-  python tools/ini2json.py anlage1.ini anlage2.ini        # -> anlage1.json, anlage2.json
-  python tools/ini2json.py alt.ini -o neu.json -f        # anderer Name, überschreiben
-  ```
-
-Der Logger meldet beim Start mit einer INI-Datei, dass sie umgewandelt werden muss. War zuletzt eine INI-Datei geöffnet und gibt es daneben bereits die umgewandelte `.json`-Datei, wird diese automatisch verwendet. Alle Inhalte – auch Trigger, PID-Einstellungen und Blöcke – werden übernommen.
 
 ---
 

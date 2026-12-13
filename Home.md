@@ -74,7 +74,7 @@ Funktionsumfang:
 - **Status-LEDs** für jede Verbindung (grau, gelb, grün, rot)
 - Variablenauswahl direkt aus der Steuerung (TIA: Variablenliste der CPU, CLX: Tag-Liste) bzw. aus exportierten DB-Quellen (S7)
 - Blocklesemodus: viele Werte mit einer Anfrage lesen (Array-Ausschnitte, zusammenhängende Adressbereiche)
-- Konfigurationen der Einzelprogramme (S7, TIA, CLX) werden übernommen; ältere INI-Dateien einmalig umgewandelt
+- Konfigurationen der Einzelprogramme (S7, TIA, CLX) werden übernommen
 - Projektname und Konfigurationsdateien mit beliebigem Namen (Öffnen-Dialog)
 - **Webserver** zum Ansehen der Diagramme im Browser (Tablet, Smartphone)
 - **Headless-Betrieb** (ohne Diagramme, nur Aufzeichnung)

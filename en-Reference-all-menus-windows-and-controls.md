@@ -157,7 +157,6 @@ Both programs have the menus *Language* and *Help*; the IO check takes language 
 | Open … | `Ctrl+O` | Open a configuration file |
 | Save | `Ctrl+S` | Save the configuration |
 | Save as … | `Ctrl+Shift+S` | Save under a new name |
-| Convert INI file … |  | Convert a configuration of an older version (INI) to the JSON format |
 | Start logger with this configuration | `Ctrl+R` | Start the logger with the saved configuration |
 | Start IO check with this configuration |  | Open the IO check with the PLCs of this configuration |
 | Show/stop headless loggers … |  | Show running headless loggers and stop them cleanly |
@@ -173,7 +172,7 @@ Both programs have the menus *Language* and *Help*; the IO check takes language 
 
 The menus *Language* and *Help* are the same as in the logger.
 
-*More:* [Converting older INI files](en-Configuration-program#converting-older-ini-files), [Headless operation (recording only)](en-Headless-operation-recording-only), [Controllers and drivers](en-Controllers-and-drivers), [Developing drivers](en-Developing-drivers)
+*More:* [Headless operation (recording only)](en-Headless-operation-recording-only), [Controllers and drivers](en-Controllers-and-drivers), [Developing drivers](en-Developing-drivers)
 
 ## Configuration program: tabs and variables
 

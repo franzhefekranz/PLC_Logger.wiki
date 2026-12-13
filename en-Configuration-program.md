@@ -440,7 +440,6 @@ The **File** menu of the configuration program contains:
 - **New** – empty configuration with one controller; the file name is asked for when saving for the first time.
 - **Open…** (`Ctrl+O`) – loads a configuration file (JSON) with **any name**, including configurations of the S7, TIA and CLX data loggers (see [Importing configurations of the single programs](en-Importing-configurations-of-the-single-programs)).
 - **Save** (`Ctrl+S`) and **Save as…** (`Ctrl+Shift+S`) – write to the current or a new file (the extension is always `.json`). Before saving it is checked that controller and variable names are unique and not empty, the connection parameters and addresses are valid for the respective driver, the formulas are correct and, for fixed Y axes, *Y max* is greater than *Y min*.
-- **Convert INI file …** – convert older INI configurations once to JSON (see [Converting older INI files](#converting-older-ini-files)).
 - **Start logger with this configuration** (`Ctrl+R`) – saves and starts the logger with this file.
 - **Start IO check with this configuration** – saves and starts the [IO check](en-IO-check-commissioning) with the controllers of this file (separate program).
 - **Show/stop headless loggers …** – show running headless loggers and stop them cleanly (see [Headless operation (recording only)](en-Headless-operation-recording-only)).
@@ -647,23 +646,6 @@ Explanations:
 - `seite_anordnung` is empty (automatic), `untereinander` (stacked), `nebeneinander` (side by side) or `raster` (grid); `raster_spalten: 0` chooses the number of columns automatically.
 - The variables of a block (`Messwerte[0]` …) are created when loading and are not listed under `variablen` in the file.
 - The TIA password is stored in **plain text** in the file.
-
-## Converting older INI files
-
-Earlier versions stored the configuration as an INI file. These files are **no longer opened directly** but converted once into a JSON file; the INI file itself remains unchanged:
-
-- **Configuration program › File › Convert INI file …** – choose one or more INI files; a `.json` file with the same name is created next to each. For a single file the result is opened immediately.
-
-- If an INI file is chosen in the configuration program (Open, start screen), it offers the conversion directly.
-
-- For many files at once (Python sources):
-
-  ``` console
-  python tools/ini2json.py plant1.ini plant2.ini        # -> plant1.json, plant2.json
-  python tools/ini2json.py old.ini -o new.json -f       # other name, overwrite
-  ```
-
-When started with an INI file, the logger reports that it has to be converted. If an INI file was opened last and the converted `.json` file already exists next to it, that file is used automatically. All contents – including triggers, PID settings and blocks – are taken over.
 
 ---
 

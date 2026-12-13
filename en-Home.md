@@ -74,7 +74,7 @@ Features:
 - **Status LEDs** for every connection (grey, yellow, green, red)
 - Selection of variables directly from the controller (TIA: variable list of the CPU, CLX: tag list) or from exported DB sources (S7)
 - Block read mode: read many values with one request (array sections, contiguous address ranges)
-- Configurations of the single programs (S7, TIA, CLX) are imported; older INI files are converted once
+- Configurations of the single programs (S7, TIA, CLX) are imported
 - Project name and configuration files with any name (open dialog)
 - **Web server** for viewing the charts in the browser (tablet, smartphone)
 - **Headless operation** (without charts, recording only)
