@@ -21,7 +21,7 @@ Ein Bericht fasst einen Zeitraum auf wenigen Seiten zusammen:
 
 **Von Hand:** **Analyse › PDF-Bericht erstellen …** – Zeitbereich wählen (zwischen den Linealen, sichtbar, alles), Dateinamen bestätigen; der Bericht öffnet sich anschließend im PDF-Betrachter.
 
-Die PDF-Dateien entstehen ohne Zusatzprogramm (Standardschrift Helvetica, Vektorgrafik).
+Die PDF-Dateien entstehen ohne Zusatzprogramm (Vektorgrafik). Als Schrift wird die mitgelieferte **DejaVu Sans Condensed** eingebettet – nur die benutzten Zeichen, die Datei bleibt klein –, so erscheinen auch Zeichen außerhalb des westeuropäischen Zeichensatzes (✓, Ω, Δ, Ł, ž …); der Text lässt sich im PDF kopieren und durchsuchen.
 
 ---
 

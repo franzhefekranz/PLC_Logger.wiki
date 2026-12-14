@@ -12,7 +12,7 @@
 - Ein Block hat höchstens 1000 Elemente und genau ein Format. Ist ein Teil des Bereichs nicht lesbar, schlägt der gesamte Block fehl.
 - Eigene Treiber laufen mit den Rechten des Programms; nur Treiber aus vertrauenswürdiger Quelle in den Treiber-Ordner legen.
 - Der Webserver ist nur lesend; ohne HTTPS unverschlüsselt.
-- PDF-Berichte verwenden die Standardschrift Helvetica: Zeichen außerhalb des westeuropäischen Zeichensatzes (Windows-1252) erscheinen als „?“.
+- PDF-Berichte: Zeichen, die die mitgelieferte Schrift nicht enthält (z. B. chinesische oder japanische), erscheinen als „?“.
 - Automatische Berichte und die Aufzeichnung per Trigger beziehen sich auf eine laufende Aufzeichnung; nach einem Neustart beginnt der Berichtszeitraum mit den neuen Daten (Teilbericht beim Stoppen).
 - Berechnete Variablen kennen nur Werte der aktuellen Messung (außer `ddt`, `integ` und `avg`); beim Laden einer CSV-Datei werden sie aus der Datei übernommen.
 - Diagramme lassen sich per Drag & Drop nur innerhalb ihrer Seite umordnen.

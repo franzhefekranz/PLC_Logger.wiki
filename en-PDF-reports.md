@@ -21,7 +21,7 @@ A report summarizes a period on a few pages:
 
 **Manually:** **Analysis › Create PDF report …** – choose the time range (between the rulers, visible, all), confirm the file name; the report then opens in the PDF viewer.
 
-The PDF files are created without additional programs (standard font Helvetica, vector graphics). The texts in the report follow the language of the program.
+The PDF files are created without additional programs (vector graphics). The supplied font **DejaVu Sans Condensed** is embedded – only the characters used, the file stays small –, so characters outside the Western European character set (✓, Ω, Δ, Ł, ž …) appear as well; the text can be copied and searched in the PDF. The texts in the report follow the language of the program.
 
 ---
 

@@ -12,7 +12,7 @@
 - A block has at most 1000 elements and exactly one format. If part of the range cannot be read, the whole block fails.
 - Own drivers run with the rights of the program; only put drivers from a trustworthy source into the driver folder.
 - The web server is read-only; without HTTPS unencrypted.
-- PDF reports use the standard font Helvetica: characters outside the Western European character set (Windows-1252) appear as “?”.
+- PDF reports: characters not contained in the supplied font (e.g. Chinese or Japanese) appear as “?”.
 - Automatic reports and recording by trigger refer to a running recording; after a restart the report period begins with the new data (partial report when stopping).
 - Calculated variables only know values of the current measurement (except `ddt`, `integ` and `avg`); when loading a CSV file they are taken from the file.
 - Charts can only be rearranged by drag & drop within their page.
