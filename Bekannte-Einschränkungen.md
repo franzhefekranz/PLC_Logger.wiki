@@ -15,7 +15,6 @@
 - PDF-Berichte: Zeichen, die die mitgelieferte Schrift nicht enthält (z. B. chinesische oder japanische), erscheinen als „?“.
 - Automatische Berichte und die Aufzeichnung per Trigger beziehen sich auf eine laufende Aufzeichnung; nach einem Neustart beginnt der Berichtszeitraum mit den neuen Daten (Teilbericht beim Stoppen).
 - Berechnete Variablen kennen nur Werte der aktuellen Messung (außer `ddt`, `integ` und `avg`); beim Laden einer CSV-Datei werden sie aus der Datei übernommen.
-- Diagramme lassen sich per Drag & Drop nur innerhalb ihrer Seite umordnen.
 - Die minimale Abtastzeit hängt von der Kommunikation mit der Steuerung ab; bei vielen Variablen kann das eingestellte Intervall nicht eingehalten werden.
 
 ---

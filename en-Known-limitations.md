@@ -15,7 +15,6 @@
 - PDF reports: characters not contained in the supplied font (e.g. Chinese or Japanese) appear as “?”.
 - Automatic reports and recording by trigger refer to a running recording; after a restart the report period begins with the new data (partial report when stopping).
 - Calculated variables only know values of the current measurement (except `ddt`, `integ` and `avg`); when loading a CSV file they are taken from the file.
-- Charts can only be rearranged by drag & drop within their page.
 - The minimum sampling time depends on the communication with the controller; with many variables the set interval may not be kept.
 
 ---

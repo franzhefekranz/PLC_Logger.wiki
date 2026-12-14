@@ -159,7 +159,7 @@ Die Diagramme liegen auf **Seiten**. Eine Seite ist ein Dock-Fenster bzw. ein Ta
 Per **Drag & Drop** lässt sich die Anordnung weiter anpassen:
 
 - **Seiten:** An der Titelleiste einer Seite anfassen und an den Rand einer anderen Seite ziehen (daneben bzw. darüber) oder auf deren Mitte ziehen (als Tab). Ein Doppelklick auf die Titelleiste löst die Seite als frei schwebendes Fenster.
-- **Diagramme innerhalb einer Seite:** Die Titelzeile eines Diagramms (fett, über dem Diagramm) fassen und auf die Titelzeile eines anderen Diagramms derselben Seite ziehen. Das Diagramm wird an dieser Position eingefügt.
+- **Diagramme:** Die Titelzeile eines Diagramms (fett, über dem Diagramm) fassen und auf die Titelzeile eines anderen Diagramms ziehen. Das Diagramm wird an dieser Position eingefügt – auf derselben Seite oder auf einer anderen; auf die freie Fläche einer Seite gezogen, kommt es ans Ende. Für Seiten in anderen Tabs: Rechtsklick auf die Titelzeile › **Auf Seite verschieben**. Kurven, Daten und Zoom bleiben erhalten; eine leer gewordene Seite wird ausgeblendet. Die neue Seite gilt für diese Sitzung – dauerhaft legt sie das Feld *Seite* des Diagramms im Konfigurationsprogramm fest.
 
 Seiten lassen sich über **Ansicht › Seiten / Diagramme** aus- und wieder einblenden. Die per Drag & Drop angepasste Anordnung der Seiten wird beim Beenden (und beim Wechsel der Konfiguration) zusammen mit Größe und Lage des Fensters in der **Konfigurationsdatei** gespeichert (Abschnitt `fenster`) und beim nächsten Start wiederhergestellt – je Seitenstruktur und Modus: Ändern sich Seitennamen oder Modus, gilt die Standard-Anordnung bzw. die dafür gemerkte. Im Betrieb als Client und bei schreibgeschützter Datei wird nichts gespeichert.
 
