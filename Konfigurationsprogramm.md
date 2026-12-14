@@ -241,6 +241,7 @@ Variablen können im Baum mit der Maus verschoben werden:
 - **Auf eine Y-Achse ziehen:** Die Variable gehört danach zu dieser Achse.
 - **Auf eine andere Variable ziehen:** Die Variable übernimmt die Y-Achse (und damit das Diagramm) der Zielvariable.
 - **Auf ein Diagramm ziehen:** Die Variable wird der ersten Y-Achse dieses Diagramms zugeordnet.
+- **Mit gedrückter Strg-Taste ziehen:** Die Variable wird dort **zusätzlich** angezeigt; ihre Zuordnung bleibt. Der Baum zeigt sie unter der weiteren Achse kursiv mit dem Zusatz *(zusätzlich)*. Ebenso über Rechtsklick auf die Variable › **Zusätzlich anzeigen in** (Häkchen je Diagramm und Achse); Rechtsklick auf den kursiven Eintrag › **Hier nicht mehr anzeigen** (oder *Entfernen*) nimmt sie dort wieder heraus. Ein Signal lässt sich so in beliebig vielen Diagrammen zeigen; es wird nur einmal gelesen und aufgezeichnet. Die Variablenliste (Export/Import) führt die weiteren Ziele in der Spalte *Weitere Diagramme* (`Diagramm › Achse; …`).
 
 Die Auswahlliste *Diagramm › Y-Achse* in der Tabelle und der Baum sind immer synchron.
 
@@ -644,7 +645,8 @@ Erläuterungen:
 - `treiber` ist das Kürzel des Treibers; die übrigen Schlüssel eines Eintrags in `steuerungen` (außer `name`, `intervall_ms`, `aktiv`) sind dessen Verbindungsparameter (siehe [Steuerungen und Treiber](Steuerungen-und-Treiber)). Unbekannte Schlüssel werden ignoriert, fehlende erhalten den Standardwert des Treibers.
 - `adresse` ist die Adresse in der Schreibweise des Treibers der Steuerung. Bei Blöcken ist `adresse` die Startadresse bzw. der Array-Name und `start` der erste Index (nur `tia`/`clx`).
 - `treiberdaten` enthält treibereigene Angaben als Objekt (z. B. die Pfade der S7-DB-Quellen).
-- `diagramm`, `achse` und `steuerung` sind Nummern ab 1.
+- `diagramm`, `achse` und `steuerung` sind Nummern ab 1; `weitere_diagramme` (nur wenn gesetzt) nennt weitere Ziele als `"Diagramm,Achse; Diagramm,Achse"`,
+  26. 2.  `"2,1; 3,2"`.
 - `seite_anordnung` ist leer (automatisch), `untereinander`, `nebeneinander` oder `raster`; `raster_spalten: 0` wählt die Spaltenzahl automatisch.
 - Die Variablen eines Blocks (`Messwerte[0]` …) werden beim Laden erzeugt und stehen nicht unter `variablen` in der Datei.
 - Das TIA-Passwort steht im **Klartext** in der Datei.

@@ -179,6 +179,8 @@ The legend in each chart shows the **current value** after the name of each vari
 
 **Hiding and showing a curve:** right-clicking the name of a curve in the legend opens a menu with *Hide curve* or *Show curve* and *Show all curves of this chart*. Hidden curves appear grey in the legend with the addition *(off)*. The tick in the value table stays in sync. The choice is kept when the layout changes.
 
+**Signal additionally in another chart:** drag a row of the **value display** (at the name) or an entry of the **legend** with the mouse onto another chart – the variable appears there additionally, with an own Y axis (name and scaling as in its chart), and runs along at once; offline the section and the rulers are kept. Right-click on the legend entry › **Remove from this chart** takes it out again. Only variables of the configuration can be dragged; the assignments are remembered in the configuration file when closing (section `fenster`). Permanently and on a specific axis they are set in the configuration program ([Assignment by drag & drop](en-Configuration-program#assignment-by-drag--drop), with Ctrl). Web server and PDF report show each variable only in its own chart.
+
 ## Screenshots of charts
 
 <figure class="align-center">

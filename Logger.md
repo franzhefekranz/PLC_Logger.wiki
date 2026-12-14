@@ -178,6 +178,8 @@ Die Legende in jedem Diagramm zeigt hinter dem Namen jeder Variable den **aktuel
 
 **Kurve aus- und einblenden:** Rechtsklick auf den Namen einer Kurve in der Legende öffnet ein Menü mit *Kurve ausblenden* bzw. *Kurve einblenden* sowie *Alle Kurven dieses Diagramms einblenden*. Ausgeblendete Kurven erscheinen in der Legende grau mit dem Zusatz *(aus)*. Das Häkchen in der Wertetabelle bleibt damit synchron. Die Auswahl bleibt beim Wechseln der Anordnung erhalten.
 
+**Signal zusätzlich in einem anderen Diagramm:** Eine Zeile der **Werteanzeige** (am Namen) oder einen Eintrag der **Legende** mit der Maus auf ein anderes Diagramm ziehen – die Variable erscheint dort zusätzlich, mit einer eigenen Y-Achse (Name und Skalierung wie in ihrem Diagramm), und läuft sofort mit; offline bleiben Ausschnitt und Lineale erhalten. Rechtsklick auf den Legendeneintrag › **Aus diesem Diagramm entfernen** nimmt sie wieder heraus. Gezogen werden nur Variablen der Konfiguration; die Zuordnungen werden beim Beenden in der Konfigurationsdatei gemerkt (Abschnitt `fenster`). Dauerhaft und auf eine bestimmte Achse legt man sie im Konfigurationsprogramm fest ([Zuordnung per Drag & Drop](Konfigurationsprogramm#zuordnung-per-drag--drop), mit Strg). Webserver und PDF-Bericht zeigen jede Variable nur in ihrem eigenen Diagramm.
+
 ## Screenshots von Diagrammen
 
 <figure class="align-center">

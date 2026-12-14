@@ -241,6 +241,7 @@ Variables can be moved in the tree with the mouse:
 - **Drop onto a Y axis:** the variable then belongs to this axis.
 - **Drop onto another variable:** the variable takes over the Y axis (and thus the chart) of the target variable.
 - **Drop onto a chart:** the variable is assigned to the first Y axis of this chart.
+- **Drag with the Ctrl key held:** the variable is shown there **additionally**; its assignment stays. The tree shows it below the further axis in italics with the addition *(additionally)*. The same via right-click on the variable › **Additionally show in** (tick per chart and axis); right-click on the italic entry › **No longer show here** (or *Remove*) takes it out again. A signal can thus be shown in any number of charts; it is read and recorded only once. The variable list (export/import) holds the further targets in the column *Weitere Diagramme* (`Chart › Axis; …`).
 
 The choice list *Chart › Y axis* in the table and the tree are always in sync.
 
@@ -644,7 +645,7 @@ Explanations:
 - `treiber` is the ID of the driver; the other keys of an entry in `steuerungen` (except `name`, `intervall_ms`, `aktiv`) are its connection parameters (see [Controllers and drivers](en-Controllers-and-drivers)). Unknown keys are ignored, missing ones get the driver's default value.
 - `adresse` is the address in the notation of the controller's driver. For blocks, `adresse` is the start address or the array name and `start` the first index (drivers with arrays only).
 - `treiberdaten` contains driver-specific data as an object (e.g. the paths of the S7 DB sources).
-- `diagramm`, `achse` and `steuerung` are numbers starting at 1.
+- `diagramm`, `achse` and `steuerung` are numbers starting at 1; `weitere_diagramme` (only if set) names further targets as `"chart,axis; chart,axis"`, e.g. `"2,1; 3,2"`.
 - `seite_anordnung` is empty (automatic), `untereinander` (stacked), `nebeneinander` (side by side) or `raster` (grid); `raster_spalten: 0` chooses the number of columns automatically.
 - The variables of a block (`Messwerte[0]` …) are created when loading and are not listed under `variablen` in the file.
 - The TIA password is stored in **plain text** in the file.
