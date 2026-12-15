@@ -4,6 +4,11 @@ Die **Steuertabelle** beobachtet beliebige Adressen und schreibt Werte in die St
 
 **Zeilen:** *Steuerung*, *Adresse* (z. B. `MW10`, `DB5.DBX2.1`, `DB5.DBD4`, `A4.0`, `AW256`), *Typ* (wird aus `MW`/`DBD` … vorgeschlagen), *Messbereich*, *Kommentar*, *Beobachtungswert*, *Steuerwert* und der Haken *Steuern*. **+ Zeile** und **Zeile entfernen** (Entf) ändern die Liste; mehrere Tabellen lassen sich anlegen (**+ Tabelle**, Auswahl oben links). Die Tabellen werden beim Schließen in der Konfigurationsdatei gespeichert (Abschnitt `steuertabellen`).
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/steuertabelle.png" style="width:95.0%" alt="images/steuertabelle.png" />
+<figcaption>Steuertabelle: beobachten (mit Messbereich in der Prozessgröße), Schreiben freigegeben.</figcaption>
+</figure>
+
 **Messbereich (Analogwerte):** Mit z. B. `0..100 bar` werden Beobachtungs- und Steuerwert in der **Prozessgröße** angegeben: `25 bar` schreibt den SPS-Wert 6912 (Nennbereich 0…27648 der S7-Analogbaugruppen). Ein anderer Rohbereich wird mit `=` angehängt: `4..20 mA = 0..16384`. Der Beobachtungswert zeigt dann `50 bar (13824)`.
 
 **Beobachten** liest alle Zeilen zyklisch (alle 0,5 s, eine eigene Verbindung je Steuerung).

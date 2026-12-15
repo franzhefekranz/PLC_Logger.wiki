@@ -63,6 +63,16 @@ Der obere Fensterbereich ist in mehrere Reiter gegliedert.
 - Reiter **Hardware (CPU)** – liest aus einer **S7-300/400** (IP, Rack, Steckplatz der CPU; S7-300 meist Steckplatz 2, S7-400 meist 3) den Aufbau als Baum: CPU mit Bestellnummer und Firmware, die zentralen Baugruppenträger mit jeder Baugruppe (Steckplatz, Adresse wie `E 0` / `A 4`, Zustand), die DP-Mastersysteme und PROFINET-IO-Systeme mit jeder projektierten Station und deren Baugruppen. Der Zustand steht farbig daneben: *OK*, *gestört* (Baugruppe meldet einen Fehler, bei PROFINET auch *falscher Typ*), *ausgefallen* (Station nicht erreichbar), *deaktiviert*, *nicht verfügbar*. Gestörte und ausgefallene Stationen sind aufgeklappt, die Statuszeile nennt ihre Anzahl. Grundlage sind die Systemzustandslisten der CPU (Baugruppenzustand `xy91`, Stationszustand `xy94`); Namen von PROFINET-Geräten stehen dort nicht, die Stationen erscheinen mit ihrer Nummer. **S7-1200/1500** liefern diese Listen weder über PUT/GET noch über den Treiber `tia` – dort erscheint nur die CPU mit einem Hinweis.
 - Reiter **PROFINET-Teilnehmer (DCP)** – sucht über die angegebene eigene Schnittstelle alle PROFINET-Geräte im Netzsegment (Gerätename, IP, MAC, Gerätefamilie), auch solche, deren IP-Adresse nicht ins eigene Netz passt, und für alle CPU-Familien. Doppelklick übernimmt die Adresse in den ersten Reiter. Die Suche braucht Zugriff auf Rohdaten im Netzwerk: unter **Windows** das Programm **Npcap** (<https://npcap.com>, nicht im Installationspaket enthalten), unter **Linux** Administratorrechte bzw. die Fähigkeit `CAP_NET_RAW`; fehlt beides, nennt der Dialog den Grund.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/hardware.png" style="width:85.0%" alt="images/hardware.png" />
+<figcaption>Hardware einer S7-300: Baugruppenträger, PROFINET-IO-System mit gestörter, ausgefallener und deaktivierter Station, DP-Mastersystem.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/hardware_dcp.png" style="width:85.0%" alt="images/hardware_dcp.png" />
+<figcaption>PROFINET-Teilnehmer im Netzsegment (DCP).</figcaption>
+</figure>
+
 **Als Text kopieren** und **Speichern …** geben Aufbau und Teilnehmerliste als Text aus (z. B. für das Inbetriebnahmeprotokoll).
 
 **Einstellungsdialog der Verbindung.** Der Dialog wird aus den Parametern des Treibers aufgebaut (Textfelder, Zahlen, Auswahllisten, Passwortfelder). Selten benötigte Parameter stehen im Bereich *Erweitert*. Unten zeigt der Dialog, ob die benötigte Bibliothek installiert ist (✓ bzw. ✗ mit Fehlermeldung). Beim **OK** prüft der Treiber die Eingaben (z. B. leere IP-Adresse). Die Parameter der eingebauten Treiber sind im Kapitel [Steuerungen und Treiber](Steuerungen-und-Treiber) beschrieben.

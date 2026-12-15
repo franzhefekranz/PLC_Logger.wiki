@@ -98,12 +98,27 @@ Digital- und Analogausgänge lassen sich aus dem IO-Check heraus setzen, um Akto
 - **Rechtsklick in die Liste** auf markierte Ausgänge: **✋ Ausgang setzen: 1** bzw. **: 0** (alle markierten Digitalausgänge) und **✋ Analogwert schreiben …** (genau ein Analogausgang): Der Wert wird in der **Prozessgröße** eingegeben (z. B. *25 bar*) und über den Messbereich des Signals auf den SPS-Wert umgerechnet (0 … 100 bar → 0 … 27648, also 6912). Vor jedem Schreiben zeigt eine Rückfrage Adressen, Werte und Weg (Vorgabe *Nein*).
 - Ein gesetzter Ausgang zeigt in der Wertspalte ✋, der Tooltip den geschriebenen Wert. Jeder Schreibvorgang steht mit Prüfer im **Ereignisprotokoll**.
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_ausgaenge.png" style="width:85.0%" alt="images/iocheck_ausgaenge.png" />
+<figcaption>Rechtsklick auf markierte Ausgänge; gesetzte Ausgänge sind mit ✋ gekennzeichnet.</figcaption>
+</figure>
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_ausgang_rueckfrage.png" style="width:60.0%" alt="images/iocheck_ausgang_rueckfrage.png" />
+<figcaption>Rückfrage vor dem Schreiben mit Adressen, Werten und Weg.</figcaption>
+</figure>
+
 Ein **laufendes SPS-Programm** schreibt das Prozessabbild der Ausgänge in jedem Zyklus neu – ein direkt geschriebener Ausgang hält dann nur bis zum nächsten Zyklus. Unter **Ausgänge …** wird deshalb der Weg gewählt (wird im Prüfstand gespeichert):
 
 - **Direkt ins Prozessabbild:** für eine CPU ohne bzw. mit leerem Programm oder Ausgänge, die das Programm nicht beschreibt.
 - **Über Override-DB:** Der IO-Check schreibt Wert und Freigabe in einen Datenbaustein; ein kleiner Baustein, **am Ende von OB1** aufgerufen, überschreibt die freigegebenen Ausgänge nach dem Anwenderprogramm. **Override aufheben** (Rechtsklick) bzw. **Alle Overrides aufheben** (Menü *Ausgänge …*) setzt die Freigabe zurück; das geschieht auch beim Ausschalten von *Ausgänge schreiben* und beim Schließen des IO-Checks.
 
 **Override-Baustein erzeugen …** (Menü *Ausgänge …*) legt aus den Ausgängen der IO-Liste eine Quelle an: Steuerung, Format (**SCL-Quelle für TIA Portal**, **SCL-** oder **AWL-Quelle für Step 7**), DB-Nummer (Vorgabe 100) und FC-Nummer (Step 7). Der DB enthält je Ausgang `…_EN` (Freigabe) und `…_VAL` (Wert, Kommentar mit Adresse und Symbol), der Baustein je Ausgang `IF …_EN THEN Ausgang := …_VAL`. Die Mnemonik (`A`/`Q`) richtet sich nach der IO-Liste. Quelle übersetzen, den Aufruf am Ende von OB1 ergänzen und beides laden. Im TIA Portal muss der DB **nicht optimiert** sein und die Nummer aus dem Dialog haben (*Eigenschaften › Allgemein*), außerdem *PUT/GET-Kommunikation zulassen*.
+
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_override.png" style="width:60.0%" alt="images/iocheck_override.png" />
+<figcaption>Override-Baustein erzeugen: Steuerung, Quellformat, DB- und FC-Nummer.</figcaption>
+</figure>
 
 Der Aufbau des DB (Reihenfolge der Ausgänge, DB-Nummer) wird beim Erzeugen im Prüfstand gespeichert; der IO-Check schreibt genau dorthin. Kommen neue Ausgänge in die IO-Liste, meldet er sie als *nicht im Override-DB* – dann den Baustein neu erzeugen und laden.
 

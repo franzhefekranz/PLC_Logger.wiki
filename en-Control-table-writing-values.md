@@ -4,6 +4,11 @@ The **control table** monitors any addresses and writes values to the controller
 
 **Rows:** *Controller*, *Address* (e.g. `MW10`, `DB5.DBX2.1`, `DB5.DBD4`, `A4.0`, `AW256`), *Type* (suggested from `MW`/`DBD` …), *Measuring range*, *Comment*, *Monitor value*, *Modify value* and the tick *Modify*. **+ Row** and **Remove row** (Del) change the list; several tables can be created (**+ Table**, choice at the top left). The tables are saved in the configuration file when closing (section `steuertabellen`).
 
+<figure class="align-center">
+<img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/steuertabelle.png" style="width:95.0%" alt="images/en/steuertabelle.png" />
+<figcaption>Control table: monitoring (with measuring range in the process value), writing enabled.</figcaption>
+</figure>
+
 **Measuring range (analog values):** with e.g. `0..100 bar` monitor and modify value are given in the **process value**: `25 bar` writes the PLC value 6912 (nominal range 0…27648 of the S7 analog modules). A different raw range is appended with `=`: `4..20 mA = 0..16384`. The monitor value then shows `50 bar (13824)`.
 
 **Monitor** reads all rows cyclically (every 0.5 s, an own connection per controller).
