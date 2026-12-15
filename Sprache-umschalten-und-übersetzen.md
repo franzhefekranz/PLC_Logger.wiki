@@ -50,4 +50,4 @@ Für Entwickler: Texte im Programm stehen als `tr("…")` bzw. `tr("… {0} …"
 
 ---
 
-← [IO-Check (Inbetriebnahme)](IO-Check-Inbetriebnahme) · [CSV-Dateien](CSV-Dateien) →
+← [Steuertabelle (Werte schreiben)](Steuertabelle-Werte-schreiben) · [CSV-Dateien](CSV-Dateien) →

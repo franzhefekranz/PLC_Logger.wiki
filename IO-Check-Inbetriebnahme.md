@@ -200,4 +200,4 @@ Aus Scan-Bereichen erscheinen nur bearbeitete Signale. Das Protokoll entsteht oh
 
 ---
 
-← [PDF-Berichte](PDF-Berichte) · [Sprache umschalten und übersetzen](Sprache-umschalten-und-übersetzen) →
+← [PDF-Berichte](PDF-Berichte) · [Steuertabelle (Werte schreiben)](Steuertabelle-Werte-schreiben) →

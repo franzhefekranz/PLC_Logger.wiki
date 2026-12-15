@@ -193,4 +193,4 @@ From scan ranges only edited signals appear. The protocol is created without add
 
 ---
 
-← [PDF reports](en-PDF-reports) · [Switching and translating the language](en-Switching-and-translating-the-language) →
+← [PDF reports](en-PDF-reports) · [Control table (writing values)](en-Control-table-writing-values) →
