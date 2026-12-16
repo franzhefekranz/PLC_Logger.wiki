@@ -364,7 +364,7 @@ Oben stehen die Reiter mit den Einstellungen des Projekts, darunter die Variable
 | Messpunkte löschen | Eingetragene Prüfpunkte des Signals löschen |
 | Rechtsklick in die Signalliste | Alle markieren (`Strg+A`), Status setzen, Signal hinzufügen, gescannte Signale in die IO-Liste übernehmen, Signale aus der IO-Liste entfernen |
 | Rechtsklick auf eine Spaltenüberschrift | Filter der Spalte: Text („enthält …“) oder einzelne Werte ankreuzen |
-| Matrix: Klick / Doppelklick / Rechtsklick | Signal wählen / OK setzen bzw. zurücknehmen / Status wählen |
+| Matrix: Klick / Doppelklick / Rechtsklick | Signal wählen / OK setzen bzw. zurücknehmen / Status wählen, Ausgang setzen |
 
 *Mehr dazu:* [Signalliste und Prüfstatus](IO-Check-Inbetriebnahme#signalliste-und-prüfstatus)
 

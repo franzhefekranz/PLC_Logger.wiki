@@ -364,7 +364,7 @@ At the top are the tabs with the project settings, below them the variables and 
 | Clear test points | Delete the test points of the signal |
 | Right-click in the signal list | Select all (`Ctrl+A`), set the status, add a signal, take scanned signals into the IO list, remove signals from the IO list |
 | Right-click on a column heading | Column filter: text (“contains …”) or tick individual values |
-| Matrix: click / double-click / right-click | Select the signal / set or undo OK / choose the status |
+| Matrix: click / double-click / right-click | Select the signal / set or undo OK / choose the status, set output |
 
 *More:* [Signal list and test status](en-IO-check-commissioning#signal-list-and-test-status)
 

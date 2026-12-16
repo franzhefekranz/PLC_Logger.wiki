@@ -96,7 +96,8 @@ Digital and analog outputs can be set from the IO check to test actuators (conta
 
 - **Write outputs** (toolbar, always off when opened) enables writing; when on it is shown in red. Writing uses the reading connection, so first **Start reading**.
 - **Right-click in the list** on selected outputs: **✋ Set output: 1** or **: 0** (all selected digital outputs) and **✋ Write analog value …** (exactly one analog output): the value is entered in the **process unit** (e.g. *25 bar*) and converted to the PLC value using the measuring range of the signal (0 … 100 bar → 0 … 27648, i.e. 6912). Before every write a confirmation shows addresses, values and method (default *No*).
-- An output that has been set shows ✋ in the value column, the tooltip shows the value written. Every write is recorded with the tester in the **event log**.
+- Digital outputs can also be set by **right-clicking in the matrix** (below the status entries).
+- An output that has been set shows ✋ in the value column and in the matrix, the tooltip shows the value written. Every write is recorded with the tester in the **event log**.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_ausgaenge.png" style="width:85.0%" alt="images/en/iocheck_ausgaenge.png" />

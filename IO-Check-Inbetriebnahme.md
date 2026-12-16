@@ -96,7 +96,8 @@ Digital- und Analogausgänge lassen sich aus dem IO-Check heraus setzen, um Akto
 
 - **Ausgänge schreiben** (Werkzeugleiste, beim Öffnen immer aus) gibt das Schreiben frei; eingeschaltet erscheint es rot. Geschrieben wird über die Verbindung zum Lesen, also erst **Lesen starten**.
 - **Rechtsklick in die Liste** auf markierte Ausgänge: **✋ Ausgang setzen: 1** bzw. **: 0** (alle markierten Digitalausgänge) und **✋ Analogwert schreiben …** (genau ein Analogausgang): Der Wert wird in der **Prozessgröße** eingegeben (z. B. *25 bar*) und über den Messbereich des Signals auf den SPS-Wert umgerechnet (0 … 100 bar → 0 … 27648, also 6912). Vor jedem Schreiben zeigt eine Rückfrage Adressen, Werte und Weg (Vorgabe *Nein*).
-- Ein gesetzter Ausgang zeigt in der Wertspalte ✋, der Tooltip den geschriebenen Wert. Jeder Schreibvorgang steht mit Prüfer im **Ereignisprotokoll**.
+- Digitalausgänge lassen sich genauso per **Rechtsklick in der Matrix** setzen (unter den Statuseinträgen).
+- Ein gesetzter Ausgang zeigt in der Wertspalte und in der Matrix ✋, der Tooltip den geschriebenen Wert. Jeder Schreibvorgang steht mit Prüfer im **Ereignisprotokoll**.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/iocheck_ausgaenge.png" style="width:85.0%" alt="images/iocheck_ausgaenge.png" />
