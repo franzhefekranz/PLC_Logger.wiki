@@ -120,6 +120,9 @@ Ein **laufendes SPS-Programm** schreibt das Prozessabbild der Ausgänge in jedem
 <figcaption>Override-Baustein erzeugen: Steuerung, Quellformat, DB- und FC-Nummer.</figcaption>
 </figure>
 
+> [!NOTE]
+> Der Override wirkt nur, wenn die Ausgänge über das Prozessabbild von OB1 ausgegeben werden: Das gesamte Prozessabbild der Ausgänge wird am Ende des OB1-Zyklus geschrieben (Prozessabbild-Partition „OB1-PA“ bzw. „Automatische Aktualisierung“), und es gibt **keine Teilprozessabbilder** (TPA), die in anderen OBs (z. B. Weckalarm-OB35/OB30 …) aktualisiert werden. Ausgänge in einem Teilprozessabbild oder direkte Peripheriezugriffe (`PAW`, `:P`) überschreibt der Baustein am Ende von OB1 nicht zuverlässig.
+
 **Logix (Treiber clx):** Für eine Logix-Steuerung bietet der Dialog **L5X-Routine für Studio 5000** und **Structured Text für Studio 5000** (Text zum Einfügen). Erzeugt werden die Controller-Tags `IO_Override_EN` und `IO_Override_DO` (DINT-Arrays, je Ausgang ein Bit für Freigabe und Digitalwert) und `IO_Override_AV` (REAL-Array, Analogwerte) sowie die Routine `IO_Override` mit je Ausgang `IF IO_Override_EN[..].b THEN <Ausgang> := …; END_IF;`. In Studio 5000: Rechtsklick auf das Programm der Haupt-Task › *Import Routine …*, die Tags dabei anlegen lassen, und die Routine **als letzte** per JSR aus der MainRoutine aufrufen. Analogwerte werden beim Zuweisen an INT-/DINT-Ausgänge gewandelt.
 
 Der Aufbau des DB (Reihenfolge der Ausgänge, DB-Nummer) wird beim Erzeugen im Prüfstand gespeichert; der IO-Check schreibt genau dorthin. Kommen neue Ausgänge in die IO-Liste, meldet er sie als *nicht im Override-DB* – dann den Baustein neu erzeugen und laden.

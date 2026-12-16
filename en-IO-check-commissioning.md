@@ -120,6 +120,9 @@ A **running PLC program** rewrites the process image of the outputs in every cyc
 <figcaption>Generate override block: controller, source format, DB and FC number.</figcaption>
 </figure>
 
+> [!NOTE]
+> The override only works if the outputs are output via the process image of OB1: the complete process image of the outputs is written at the end of the OB1 cycle (process image partition "OB1-PI" or "Automatic update") and there are **no process image partitions** (PIP) that are updated in other OBs (e.g. cyclic interrupt OB35/OB30 …). Outputs in a process image partition or direct peripheral accesses (`PQW`, `:P`) are not reliably overwritten by the block at the end of OB1.
+
 **Logix (driver clx):** for a Logix controller the dialog offers **L5X routine for Studio 5000** and **Structured Text for Studio 5000** (text to paste). It creates the controller tags `IO_Override_EN` and `IO_Override_DO` (DINT arrays, one bit per output for enable and digital value) and `IO_Override_AV` (REAL array, analog values) as well as the routine `IO_Override` with `IF IO_Override_EN[..].b THEN <output> := …; END_IF;` per output. In Studio 5000: right-click the program of the main task › *Import Routine …*, let it create the tags, and call the routine **last** with a JSR from the MainRoutine. Analog values are converted when assigned to INT/DINT outputs.
 
 The layout of the DB (order of the outputs, DB number) is saved with the test project when the block is generated; the IO check writes exactly there. If new outputs are added to the IO list, it reports them as *not in the override DB* – then generate and download the block again.
