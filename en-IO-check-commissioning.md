@@ -92,7 +92,7 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 
 ## Setting outputs
 
-Digital and analog outputs can be set from the IO check to test actuators (contactors, valves, positioners) – with the drivers `s7` (snap7) and `tia` (S7-1200/1500; written via the symbol `QArea.<symbol>`, without a symbol absolutely).
+Digital and analog outputs can be set from the IO check to test actuators (contactors, valves, positioners) – with the drivers `s7` (snap7) and `tia` (S7-1200/1500; written via the symbol `QArea.<symbol>`, without a symbol absolutely) and `clx` (Allen-Bradley Logix; the address is the tag of the output, e.g. `Local:2:O.Data.3` – a bit is written with *read-modify-write*, the other bits stay untouched). With Logix there is only the direct method: the output holds as long as the program does not write the tag itself; in program mode the output modules take the state configured for it (usually off), so written values have no effect.
 
 - **Write outputs** (toolbar, always off when opened) enables writing; when on it is shown in red. Writing uses the reading connection, so first **Start reading**.
 - **Right-click in the list** on selected outputs: **✋ Set output: 1** or **: 0** (all selected digital outputs) and **✋ Write analog value …** (exactly one analog output): the value is entered in the **process unit** (e.g. *25 bar*) and converted to the PLC value using the measuring range of the signal (0 … 100 bar → 0 … 27648, i.e. 6912). Before every write a confirmation shows addresses, values and method (default *No*).

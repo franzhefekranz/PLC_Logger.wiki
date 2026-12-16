@@ -92,7 +92,7 @@ Die Tabelle zeigt je Signal Status, Live-Wert (Digital: LED und 0/1; Analog: Wer
 
 ## Ausgänge setzen
 
-Digital- und Analogausgänge lassen sich aus dem IO-Check heraus setzen, um Aktoren (Schütze, Ventile, Stellglieder) zu prüfen – mit den Treibern `s7` (snap7) und `tia` (S7-1200/1500; geschrieben wird über das Symbol `QArea.<Symbol>`, ohne Symbol absolut).
+Digital- und Analogausgänge lassen sich aus dem IO-Check heraus setzen, um Aktoren (Schütze, Ventile, Stellglieder) zu prüfen – mit den Treibern `s7` (snap7) und `tia` (S7-1200/1500; geschrieben wird über das Symbol `QArea.<Symbol>`, ohne Symbol absolut) sowie `clx` (Allen-Bradley Logix; die Adresse ist der Tag des Ausgangs, z. B. `Local:2:O.Data.3` – ein Bit wird mit *Read-Modify-Write* geschrieben, die übrigen Bits bleiben unberührt). Bei Logix gibt es nur den direkten Weg: Der Ausgang hält, solange das Programm den Tag nicht selbst beschreibt; im Programm-Modus nehmen die Ausgangsbaugruppen den dafür eingestellten Zustand an (meist aus), geschriebene Werte wirken dann nicht.
 
 - **Ausgänge schreiben** (Werkzeugleiste, beim Öffnen immer aus) gibt das Schreiben frei; eingeschaltet erscheint es rot. Geschrieben wird über die Verbindung zum Lesen, also erst **Lesen starten**.
 - **Rechtsklick in die Liste** auf markierte Ausgänge: **✋ Ausgang setzen: 1** bzw. **: 0** (alle markierten Digitalausgänge) und **✋ Analogwert schreiben …** (genau ein Analogausgang): Der Wert wird in der **Prozessgröße** eingegeben (z. B. *25 bar*) und über den Messbereich des Signals auf den SPS-Wert umgerechnet (0 … 100 bar → 0 … 27648, also 6912). Vor jedem Schreiben zeigt eine Rückfrage Adressen, Werte und Weg (Vorgabe *Nein*).
