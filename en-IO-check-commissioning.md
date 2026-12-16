@@ -92,7 +92,7 @@ The table shows per signal the status, live value (digital: LED and 0/1; analog:
 
 ## Setting outputs
 
-Digital and analog outputs can be set from the IO check to test actuators (contactors, valves, positioners) – only with the `s7` driver (snap7).
+Digital and analog outputs can be set from the IO check to test actuators (contactors, valves, positioners) – with the drivers `s7` (snap7) and `tia` (S7-1200/1500; written via the symbol `QArea.<symbol>`, without a symbol absolutely).
 
 - **Write outputs** (toolbar, always off when opened) enables writing; when on it is shown in red. Writing uses the reading connection, so first **Start reading**.
 - **Right-click in the list** on selected outputs: **✋ Set output: 1** or **: 0** (all selected digital outputs) and **✋ Write analog value …** (exactly one analog output): the value is entered in the **process unit** (e.g. *25 bar*) and converted to the PLC value using the measuring range of the signal (0 … 100 bar → 0 … 27648, i.e. 6912). Before every write a confirmation shows addresses, values and method (default *No*).
@@ -110,10 +110,10 @@ Digital and analog outputs can be set from the IO check to test actuators (conta
 
 A **running PLC program** rewrites the process image of the outputs in every cycle – an output written directly then only holds until the next cycle. Therefore the method is chosen under **Outputs …** (saved with the test project):
 
-- **Directly into the process image:** for a CPU without a program or with an empty one, or outputs that the program does not write.
+- **Directly into the process image:** for a CPU without a program or with an empty one, or outputs that the program does not write. Setting outputs also works with a program loaded when the **CPU is in STOP** – the program then does not write the outputs.
 - **Via override DB:** the IO check writes value and enable into a data block; a small block, called **at the end of OB1**, overwrites the enabled outputs after the user program. **Release override** (right-click) or **Release all overrides** (menu *Outputs …*) resets the enable; this also happens when *Write outputs* is switched off and when the IO check is closed.
 
-**Generate override block …** (menu *Outputs …*) creates a source from the outputs of the IO list: controller, format (**SCL source for TIA Portal**, **SCL** or **STL source for Step 7**), DB number (default 100) and FC number (Step 7). The DB contains `…_EN` (enable) and `…_VAL` (value, comment with address and symbol) per output, the block `IF …_EN THEN output := …_VAL` per output. The mnemonics (`A`/`Q`) follow the IO list. Compile the source, add the call at the end of OB1 and download both. In TIA Portal the DB must **not be optimized** and must have the number from the dialog (*Properties › General*); also *permit PUT/GET communication*.
+**Generate override block …** (menu *Outputs …*) creates a source from the outputs of the IO list: controller, format (**SCL source for TIA Portal**, **SCL** or **STL source for Step 7**), DB number (default 100) and FC number (Step 7). The DB contains `…_EN` (enable) and `…_VAL` (value, comment with address and symbol) per output, the block `IF …_EN THEN output := …_VAL` per output. The mnemonics (`A`/`Q`) follow the IO list. Compile the source, add the call at the end of OB1 and download both. With the driver `s7` the DB in TIA Portal must **not be optimized** and must have the number from the dialog (*Properties › General*); also *permit PUT/GET communication*. With the driver `tia` (and *SCL source for TIA Portal*) the IO check writes symbolically into `IO_Override_DB` – the DB stays optimized, any number will do, PUT/GET is not needed.
 
 <figure class="align-center">
 <img src="https://raw.githubusercontent.com/wiki/franzhefekranz/PLC_Logger/images/en/iocheck_override.png" style="width:60.0%" alt="images/en/iocheck_override.png" />

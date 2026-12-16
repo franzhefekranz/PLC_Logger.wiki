@@ -1,6 +1,6 @@
 # Control table (writing values)
 
-The **control table** monitors any addresses and writes values to the controller – memory, data blocks, inputs and outputs –, similar to the watch and force table in the TIA Portal. Call: logger › **Analysis › Control table …** or in the configuration program the button **Control table …** with the controllers. So far, controllers with the driver `s7` (S7-300/400/1200/1500 with PUT/GET) can write; monitoring works with every driver.
+The **control table** monitors any addresses and writes values to the controller – memory, data blocks, inputs and outputs –, similar to the watch and force table in the TIA Portal. Call: logger › **Analysis › Control table …** or in the configuration program the button **Control table …** with the controllers. Controllers with the driver `s7` (S7-300/400/1200/1500 with PUT/GET) and `tia` (S7-1200/1500 via S7CommPlus: symbolic names such as `Anlage_DB.Sollwert` or `QArea.Lamp`, also in optimized blocks, or absolute addresses such as `MW10`, `A4.0`, `DB5.DBW2` – data blocks then not optimized) can write; monitoring works with every driver.
 
 **Rows:** *Controller*, *Address* (e.g. `MW10`, `DB5.DBX2.1`, `DB5.DBD4`, `A4.0`, `AW256`), *Type* (suggested from `MW`/`DBD` …), *Measuring range*, *Comment*, *Monitor value*, *Modify value* and the tick *Modify*. **+ Row** and **Remove row** (Del) change the list; several tables can be created (**+ Table**, choice at the top left). The tables are saved in the configuration file when closing (section `steuertabellen`).
 
